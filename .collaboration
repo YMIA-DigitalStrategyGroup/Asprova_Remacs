@@ -817,5 +817,15 @@
     "ToRemoveFiles": [
       "ServerCommands\\Asprova取込用\\引合情報連携_全件.json"
     ]
+  },
+  {
+    "ModuleName": "PageReport/QR帳票発行 (バクアップ)",
+    "State": 3,
+    "LockedBy": {
+      "UserName": "UNITY\\ME023221",
+      "Email": "example@example.com"
+    },
+    "LockDateTime": "2026-11-26T14:15:05.6080031+09:00",
+    "ModuleType": 17
   }
 ]
