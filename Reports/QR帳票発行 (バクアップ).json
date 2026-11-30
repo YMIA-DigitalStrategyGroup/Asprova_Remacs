@@ -1,9 +1,9 @@
 {
-  "Name": "作業用帳票",
+  "Name": "QR帳票発行 (バクアップ)",
   "DataSources": [
     {
       "Name": "作業用帳票テーブル",
-      "GUID": "d9f4b669-c5d5-447a-8351-bc86afd4d021",
+      "GUID": "40de97ef-71db-4c55-a1c1-8640d7ad9f2a",
       "DataSourceSetting": {
         "TableName": "ymia_t_asprova_qrdenpyo",
         "BindingInfos": [

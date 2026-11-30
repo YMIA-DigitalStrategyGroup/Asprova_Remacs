@@ -45,7 +45,7 @@
     },
     {
       "$type": "Forguncy.SaveLoad.FormulaColumnSaveData, ServerDesignerCommon",
-      "Formula": "[艇番]&\",\"&[品番]&\",\"&[工程CD]&\",\"&[伝票番号]",
+      "Formula": "[伝票番号]&\",\"&IF(ISBLANK([艇種]),\"\",[艇種])&\",\"&IF(ISBLANK([艇番]),\"\",[艇番])&\",\"&[工程CD]",
       "Name": "QRコード",
       "ColumnType": "System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e"
     },

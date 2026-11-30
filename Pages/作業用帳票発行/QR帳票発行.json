@@ -10,10 +10,12 @@
     "Count": 62
   },
   "Values": {
-    "3,2": "艇種",
-    "3,11": "艇番",
+    "3,2": "　製番",
     "3,20": "工程CD",
     "3,30": "検索",
+    "3,54": "製番_前",
+    "4,54": "製番_後",
+    "5,54": "艇番ありの行数",
     "6,2": "製番",
     "6,10": "品番",
     "6,17": "品名",
@@ -22,27 +24,25 @@
     "6,36": "伝票番号",
     "6,43": "艇種",
     "6,48": "艇番",
+    "6,54": "検索した製番",
+    "7,54": "製番を変えた",
+    "8,54": "大量発行の確認",
+    "9,54": "選んだ行",
     "37,1": "全工程-帳票発行",
     "37,14": "選択工程-帳票発行"
   },
   "Formulas": {
     "7,43": "IFERROR(TEXTBEFORE(TRIM(C8),\" \"),TRIM(C8))",
     "7,48": "IFERROR(TEXTAFTER(TRIM(C8),\" \"),\"\")",
-    "43,29": "Z44&\",\"&B44&\",\"&F44&\",\"&R44"
+    "43,29": "Z44&\",\"&B44&\",\"&F44&\",\"&R44",
+    "3,58": "IFERROR(TEXTBEFORE(TRIM(SUBSTITUTE(F4,\"　\",\" \")),\" \"),TRIM(SUBSTITUTE(F4,\"　\",\" \")))",
+    "4,58": "IFERROR(TEXTAFTER(TRIM(SUBSTITUTE(F4,\"　\",\" \")),\" \"),\"\")",
+    "5,58": "COUNTIF(AW8,\"?*\")",
+    "7,58": "IF(AND(BG4<>\"\",TRIM(BG4&\" \"&BG5)<>BG7),1,0)",
+    "8,58": "IF(AND(BG7<>\"\",ISERROR(FIND(\" \",BG7)),BG6>0),1,0)"
   },
   "AttachInfos": {
     "3,5": {
-      "CellType": {
-        "$type": "Forguncy.TextCellType, ServerDesignerCommon",
-        "SavedValidators": [
-          {
-            "$type": "Forguncy.CellTypes.Models.UniqueValidadator, ServerDesignerCommon"
-          }
-        ],
-        "TemplateKey": "_RS_LightLine_Translucent_SmallRoundCorner_Normal1"
-      }
-    },
-    "3,14": {
       "CellType": {
         "$type": "Forguncy.TextCellType, ServerDesignerCommon",
         "SavedValidators": [
@@ -96,6 +96,34 @@
         "$type": "Forguncy.ButtonCellType, ServerDesignerCommon",
         "CommandList": [
           {
+            "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+            "ConditionAndCommandPairList": [
+              {
+                "Condition": {
+                  "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                  "param": {
+                    "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                    "cellLocations": [
+                      {
+                        "SerializeProperty": "=QR帳票発行!BG4"
+                      }
+                    ]
+                  }
+                },
+                "CommandList": [
+                  {
+                    "$type": "Forguncy.Model.ShowMessageCommand, ServerDesignerCommon",
+                    "MessageFormula": "製番を入力してください。"
+                  },
+                  {
+                    "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
+                  }
+                ],
+                "ID": "0bc9c3f1-8a99-43a8-ad04-400df2fe9e7c"
+              }
+            ]
+          },
+          {
             "$type": "Forguncy.Model.QueryCommand, ServerDesignerCommon",
             "TargetTableName": "thatchum",
             "SqlCondition": {
@@ -111,7 +139,7 @@
                   },
                   "Value": {
                     "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                    "SerializeProperty": "=作業用帳票発行!F4"
+                    "SerializeProperty": "=QR帳票発行!BG4"
                   }
                 },
                 {
@@ -124,7 +152,7 @@
                   },
                   "Value": {
                     "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                    "SerializeProperty": "=作業用帳票発行!O4"
+                    "SerializeProperty": "=QR帳票発行!BG5"
                   }
                 },
                 {
@@ -137,7 +165,7 @@
                   },
                   "Value": {
                     "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                    "SerializeProperty": "=作業用帳票発行!X4"
+                    "SerializeProperty": "=QR帳票発行!X4"
                   }
                 },
                 {
@@ -187,10 +215,34 @@
                     }
                   ],
                   "RelationType": 1
+                },
+                {
+                  "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                  "ColumnBindingInfo": {
+                    "TableName": "thatchum",
+                    "ColumnName": "DELETE_FLG",
+                    "GUID": "3bb66da6-44ef-40f5-ab65-db4cbc524991"
+                  },
+                  "Value": "0"
                 }
               ]
             },
-            "ID": "8540a461f36c4465b34604adbd62e909"
+            "ID": "980548cf8cbd40308519b8b7bccbc6ed"
+          },
+          {
+            "$type": "Forguncy.Model.SetCellPropertyCommand, ServerDesignerCommon",
+            "PropertyItemsList": [
+              {
+                "TargetCells": {
+                  "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                  "SerializeProperty": "=QR帳票発行!BG7"
+                },
+                "Value": {
+                  "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                  "SerializeProperty": "=TRIM(QR帳票発行!BG4&\" \"&QR帳票発行!BG5)"
+                }
+              }
+            ]
           }
         ],
         "Text": "検索",
@@ -199,7 +251,7 @@
     },
     "6,1": {
       "ListViewInfo": {
-        "Name": "リストビュー1",
+        "Name": "発行帳票一覧",
         "TableName": "thatchum",
         "RowIndex": 6,
         "ColumnIndex": 1,
@@ -215,7 +267,16 @@
         "DoNotLoadDataWhenLoadPage": true
       }
     },
+    "7,1": {
+      "NameUsedInJavaScript": "HATCHU_NBR",
+      "BindingInfo": {
+        "TableName": "thatchum",
+        "ColumnName": "HATCHU_NBR",
+        "GUID": "9136ea1b-e274-4893-85c7-60024a9a475d"
+      }
+    },
     "7,2": {
+      "NameUsedInJavaScript": "製番",
       "BindingInfo": {
         "TableName": "thatchum",
         "ColumnName": "SEIBAN",
@@ -223,6 +284,7 @@
       }
     },
     "7,10": {
+      "NameUsedInJavaScript": "品番",
       "BindingInfo": {
         "TableName": "thatchum",
         "ColumnName": "HINBAN",
@@ -230,6 +292,7 @@
       }
     },
     "7,17": {
+      "NameUsedInJavaScript": "品名",
       "BindingInfo": {
         "TableName": "thatchum",
         "ColumnName": "HINMEI",
@@ -237,6 +300,7 @@
       }
     },
     "7,25": {
+      "NameUsedInJavaScript": "工程CD",
       "BindingInfo": {
         "TableName": "thatchum",
         "ColumnName": "KOTEI_CODE",
@@ -244,6 +308,7 @@
       }
     },
     "7,30": {
+      "NameUsedInJavaScript": "工程名",
       "BindingInfo": {
         "TableName": "thatchum",
         "ColumnName": "KOTEI_CODE",
@@ -256,11 +321,18 @@
       }
     },
     "7,36": {
+      "NameUsedInJavaScript": "伝票番号",
       "BindingInfo": {
         "TableName": "thatchum",
         "ColumnName": "DENPYO_NBR",
         "GUID": "b98dbb5a-a1ca-4f60-a616-77aea221c73c"
       }
+    },
+    "7,43": {
+      "NameUsedInJavaScript": "艇種"
+    },
+    "7,48": {
+      "NameUsedInJavaScript": "艇番"
     },
     "37,1": {
       "CellType": {
@@ -276,7 +348,7 @@
                     "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
                     "cellLocations": [
                       {
-                        "SerializeProperty": "=作業用帳票発行!O4"
+                        "SerializeProperty": "=QR帳票発行!BG7"
                       }
                     ]
                   }
@@ -284,13 +356,42 @@
                 "CommandList": [
                   {
                     "$type": "Forguncy.Model.ShowMessageCommand, ServerDesignerCommon",
-                    "MessageFormula": "製番で絞られていない可能性があります"
+                    "MessageFormula": "製番を入力して、[検索]を押してから発行してください。"
                   },
                   {
                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                   }
                 ],
-                "ID": "6e8e37e4-1944-413a-95a5-6ae2b01407d1"
+                "ID": "cdbb55c1-fffd-4dfe-b694-bdebb1beb278"
+              }
+            ]
+          },
+          {
+            "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+            "ConditionAndCommandPairList": [
+              {
+                "Condition": {
+                  "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                  "param": {
+                    "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                    "cellLocations": [
+                      {
+                        "SerializeProperty": "=QR帳票発行!BG8"
+                      }
+                    ]
+                  },
+                  "value": "1"
+                },
+                "CommandList": [
+                  {
+                    "$type": "Forguncy.Model.ShowMessageCommand, ServerDesignerCommon",
+                    "MessageFormula": "製番を変えたときは、[検索]を押してから発行してください。"
+                  },
+                  {
+                    "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
+                  }
+                ],
+                "ID": "034882c5-892b-46df-95d6-453327bd25e6"
               }
             ]
           },
@@ -299,8 +400,11 @@
             "ConditionAndCommandPairList": [
               {
                 "ConfirmDialogSettings": {
-                  "Title": "確認",
-                  "FormulaText": "帳票を発行しますか？",
+                  "Title": "QR発行内容の確認",
+                  "FormulaText": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=IF(QR帳票発行!BG9=1,\"製番「\"&QR帳票発行!BG7&\"」に艇番が入っていないため、一覧にある全部の艇の帳票が発行されます。よろしいですか？\",\"製番「\"&QR帳票発行!BG7&\"」の帳票を発行しますか？\")"
+                  },
                   "YesButtonText": "はい",
                   "NoButtonText": "いいえ",
                   "ConfirmIcon": 1
@@ -318,60 +422,60 @@
                       {
                         "SourceCell": {
                           "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                          "SerializeProperty": "=作業用帳票発行!AW8"
+                          "SerializeProperty": "=QR帳票発行!AW8"
                         },
                         "TargetCell": "艇番"
                       },
                       {
                         "SourceCell": {
                           "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                          "SerializeProperty": "=作業用帳票発行!K8"
+                          "SerializeProperty": "=QR帳票発行!K8"
                         },
                         "TargetCell": "品番"
                       },
                       {
                         "SourceCell": {
                           "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                          "SerializeProperty": "=作業用帳票発行!R8"
+                          "SerializeProperty": "=QR帳票発行!R8"
                         },
                         "TargetCell": "品名"
                       },
                       {
                         "SourceCell": {
                           "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                          "SerializeProperty": "=作業用帳票発行!Z8"
+                          "SerializeProperty": "=QR帳票発行!Z8"
                         },
                         "TargetCell": "工程CD"
                       },
                       {
                         "SourceCell": {
                           "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                          "SerializeProperty": "=作業用帳票発行!AE8"
+                          "SerializeProperty": "=QR帳票発行!AE8"
                         },
                         "TargetCell": "工程名"
                       },
                       {
                         "SourceCell": {
                           "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                          "SerializeProperty": "=作業用帳票発行!AK8"
+                          "SerializeProperty": "=QR帳票発行!AK8"
                         },
                         "TargetCell": "伝票番号"
                       },
                       {
                         "SourceCell": {
                           "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                          "SerializeProperty": "=作業用帳票発行!AR8"
+                          "SerializeProperty": "=QR帳票発行!AR8"
                         },
                         "TargetCell": "艇種"
                       }
                     ],
                     "Source": {
                       "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                      "SerializeProperty": "=作業用帳票発行!B9"
+                      "SerializeProperty": "=QR帳票発行!B9"
                     },
                     "Target": {
                       "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                      "SerializeProperty": "=作業用帳票発行!B45"
+                      "SerializeProperty": "=QR帳票発行!B45"
                     }
                   },
                   {
@@ -382,11 +486,11 @@
                   {
                     "$type": "Forguncy.Model.OpenActiveReportCommand, ServerDesignerCommon",
                     "SessionGuid": "68404937-6910-467c-8070-0acba81fa6a0",
-                    "OpenReportName": "作業用帳票",
+                    "OpenReportName": "QR帳票発行",
                     "SideBarPosition": 0
                   }
                 ],
-                "ID": "b82fc18b-e600-43d2-921b-5bbc9594953c"
+                "ID": "043578fb-647e-4a1a-9983-42ae0abe3101"
               }
             ]
           }
@@ -400,12 +504,20 @@
         "$type": "Forguncy.ButtonCellType, ServerDesignerCommon",
         "CommandList": [
           {
+            "$type": "Forguncy.Model.RunJavaScriptCommand, ServerDesignerCommon",
+            "JavaScript": "var p = Forguncy.Page;\r\nvar lv = p.getListView(\"発行帳票一覧\");\r\nvar sel = lv.getSelectedRowIndexs() || [];\r\nvar rows = sel.slice().sort(function (a, b) { return a - b; });\r\nvar n = lv.getRowCount();\r\nvar list = [];\r\nfor (var i = 0; i < rows.length; i++) {\r\n  var r = rows[i];\r\n  if (r >= 0 && r < n) {\r\n    list.push(lv.getText(r, \"工程CD\") + \"/\" + lv.getText(r, \"工程名\"));\r\n  }\r\n}\r\np.getCell(\"c選んだ行\").setValue(list.length > 0 ? list.length + \"件（\" + list.join(\"、\") + \"）\" : \"\");",
+            "ID": "2f8ccfa7daed47c693835d8d9c5fd2cc"
+          },
+          {
             "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
             "ConditionAndCommandPairList": [
               {
                 "ConfirmDialogSettings": {
                   "Title": "確認",
-                  "FormulaText": "帳票を発行しますか？",
+                  "FormulaText": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=IF(OR(QR帳票発行!BG7=\"\",QR帳票発行!BG10=\"\"),\"帳票を発行しますか？\",\"製番「\"&QR帳票発行!BG7&\"」の\"&QR帳票発行!BG10&\"の帳票を発行しますか？\")"
+                  },
                   "YesButtonText": "はい",
                   "NoButtonText": "いいえ",
                   "ConfirmIcon": 1
@@ -424,60 +536,60 @@
                       {
                         "SourceCell": {
                           "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                          "SerializeProperty": "=作業用帳票発行!AW8"
+                          "SerializeProperty": "=QR帳票発行!AW8"
                         },
                         "TargetCell": "艇番"
                       },
                       {
                         "SourceCell": {
                           "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                          "SerializeProperty": "=作業用帳票発行!K8"
+                          "SerializeProperty": "=QR帳票発行!K8"
                         },
                         "TargetCell": "品番"
                       },
                       {
                         "SourceCell": {
                           "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                          "SerializeProperty": "=作業用帳票発行!R8"
+                          "SerializeProperty": "=QR帳票発行!R8"
                         },
                         "TargetCell": "品名"
                       },
                       {
                         "SourceCell": {
                           "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                          "SerializeProperty": "=作業用帳票発行!Z8"
+                          "SerializeProperty": "=QR帳票発行!Z8"
                         },
                         "TargetCell": "工程CD"
                       },
                       {
                         "SourceCell": {
                           "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                          "SerializeProperty": "=作業用帳票発行!AE8"
+                          "SerializeProperty": "=QR帳票発行!AE8"
                         },
                         "TargetCell": "工程名"
                       },
                       {
                         "SourceCell": {
                           "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                          "SerializeProperty": "=作業用帳票発行!AK8"
+                          "SerializeProperty": "=QR帳票発行!AK8"
                         },
                         "TargetCell": "伝票番号"
                       },
                       {
                         "SourceCell": {
                           "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                          "SerializeProperty": "=作業用帳票発行!AR8"
+                          "SerializeProperty": "=QR帳票発行!AR8"
                         },
                         "TargetCell": "艇種"
                       }
                     ],
                     "Source": {
                       "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                      "SerializeProperty": "=作業用帳票発行!B9"
+                      "SerializeProperty": "=QR帳票発行!B9"
                     },
                     "Target": {
                       "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                      "SerializeProperty": "=作業用帳票発行!B45"
+                      "SerializeProperty": "=QR帳票発行!B45"
                     }
                   },
                   {
@@ -488,11 +600,11 @@
                   {
                     "$type": "Forguncy.Model.OpenActiveReportCommand, ServerDesignerCommon",
                     "SessionGuid": "2d7f8222-db62-45c8-86d1-b337b20d9e93",
-                    "OpenReportName": "作業用帳票",
+                    "OpenReportName": "QR帳票発行",
                     "SideBarPosition": 0
                   }
                 ],
-                "ID": "3614a79f-cba0-43a6-9966-2f317f564ed2"
+                "ID": "e30e0e25-6f5c-4263-8dc7-7c26549772f2"
               }
             ]
           }
@@ -599,32 +711,14 @@
       },
       {
         "Formatter": 2,
-        "BorderBottom": 0,
         "BorderTop": 0,
-        "BorderLeft": 0,
-        "BorderRight": 0
+        "BorderLeft": 0
       },
       {
-        "Background": 0,
-        "FontFamily": 3,
-        "BorderBottom": 0,
-        "BorderTop": 0,
-        "BorderLeft": 0,
-        "BorderRight": 0
+        "BorderTop": 0
       },
       {
-        "FontFamily": 3,
-        "BorderBottom": 0,
         "BorderTop": 0,
-        "BorderLeft": 0,
-        "BorderRight": 0
-      },
-      {
-        "FontFamily": 3,
-        "Formatter": 2,
-        "BorderBottom": 0,
-        "BorderTop": 0,
-        "BorderLeft": 0,
         "BorderRight": 0
       },
       {
@@ -635,6 +729,54 @@
         "BorderTop": 0,
         "BorderLeft": 0,
         "BorderRight": 0
+      },
+      {
+        "FontFamily": 3,
+        "BorderBottom": 0,
+        "BorderTop": 0,
+        "BorderLeft": 0,
+        "BorderRight": 0
+      },
+      {
+        "HorizontalAlignment": 5,
+        "BorderBottom": 0
+      },
+      {
+        "BorderBottom": 0
+      },
+      {
+        "FontSize": 12.0,
+        "BorderBottom": 0
+      },
+      {
+        "BorderBottom": 0,
+        "BorderLeft": 0
+      },
+      {
+        "BorderBottom": 0,
+        "BorderRight": 0
+      },
+      {
+        "FontFamily": 3,
+        "FontSize": 12.0,
+        "HorizontalAlignment": 5,
+        "BorderBottom": 0
+      },
+      {
+        "FontFamily": 3,
+        "BorderBottom": 0
+      },
+      {
+        "FontFamily": 3,
+        "FontSize": 12.0,
+        "BorderBottom": 0
+      },
+      {
+        "FontFamily": 3,
+        "FontSize": 10.666666666666666,
+        "Formatter": 4,
+        "HorizontalAlignment": 5,
+        "BorderBottom": 0
       },
       {
         "FontFamily": 3,
@@ -650,7 +792,8 @@
         "black",
         "@",
         "Body",
-        "[AUTO]General"
+        "[AUTO]General",
+        "Left"
       ],
       "Borders": [
         {
@@ -663,167 +806,204 @@
       "3,3": 1,
       "3,4": 1,
       "3,5": 2,
-      "3,6": 1,
-      "3,7": 1,
-      "3,8": 1,
-      "3,9": 1,
-      "3,10": 1,
+      "3,6": 3,
+      "3,7": 3,
+      "3,8": 3,
+      "3,9": 3,
+      "3,10": 3,
       "3,11": 3,
-      "3,12": 4,
-      "3,13": 4,
-      "3,14": 5,
-      "3,15": 4,
-      "3,16": 4,
-      "3,17": 4,
-      "3,18": 4,
+      "3,12": 3,
+      "3,13": 3,
+      "3,14": 3,
+      "3,15": 3,
+      "3,16": 3,
+      "3,17": 3,
+      "3,18": 3,
       "3,19": 4,
-      "3,20": 6,
-      "3,21": 4,
-      "3,22": 4,
-      "3,23": 4,
+      "3,20": 5,
+      "3,21": 6,
+      "3,22": 6,
+      "3,23": 6,
       "3,24": 1,
       "3,25": 1,
       "3,26": 1,
       "3,27": 1,
       "3,28": 1,
+      "3,54": 7,
+      "3,55": 8,
+      "3,56": 8,
+      "3,57": 8,
+      "3,58": 9,
+      "3,59": 8,
+      "3,60": 8,
+      "3,61": 8,
       "4,2": 1,
       "4,3": 1,
       "4,4": 1,
-      "4,5": 1,
-      "4,6": 1,
-      "4,7": 1,
-      "4,8": 1,
-      "4,9": 1,
-      "4,10": 1,
-      "4,11": 4,
-      "4,12": 4,
-      "4,13": 4,
-      "4,14": 4,
-      "4,15": 4,
-      "4,16": 4,
-      "4,17": 4,
-      "4,18": 4,
-      "4,19": 4,
-      "4,20": 4,
-      "4,21": 4,
-      "4,22": 4,
+      "4,5": 10,
+      "4,6": 8,
+      "4,7": 8,
+      "4,8": 8,
+      "4,9": 8,
+      "4,10": 8,
+      "4,11": 8,
+      "4,12": 8,
+      "4,13": 8,
+      "4,14": 8,
+      "4,15": 8,
+      "4,16": 8,
+      "4,17": 8,
+      "4,18": 8,
+      "4,19": 11,
+      "4,20": 6,
+      "4,21": 6,
+      "4,22": 6,
       "4,23": 1,
       "4,24": 1,
       "4,25": 1,
       "4,26": 1,
       "4,27": 1,
       "4,28": 1,
-      "37,1": 7,
-      "37,10": 8,
-      "37,11": 8,
-      "37,12": 8,
-      "37,13": 8,
-      "37,14": 7,
-      "37,15": 8,
-      "37,16": 8,
-      "37,17": 8,
-      "37,18": 8,
-      "37,19": 8,
-      "37,20": 8,
-      "37,21": 8,
-      "37,22": 8,
-      "37,28": 7,
-      "37,29": 8,
-      "37,30": 8,
-      "37,31": 8,
-      "37,32": 8,
-      "37,33": 8,
-      "37,34": 8,
-      "37,35": 8,
-      "37,36": 8,
-      "38,10": 8,
-      "38,11": 8,
-      "38,12": 8,
-      "38,13": 8,
-      "38,14": 8,
-      "38,15": 8,
-      "38,16": 8,
-      "38,17": 8,
-      "38,18": 8,
-      "38,19": 8,
-      "38,20": 8,
-      "38,21": 8,
-      "38,22": 8,
-      "38,28": 8,
-      "38,29": 8,
-      "38,30": 8,
-      "38,31": 8,
-      "38,32": 8,
-      "38,33": 8,
-      "38,34": 8,
-      "38,35": 8,
-      "38,36": 8,
-      "39,9": 8,
-      "39,10": 8,
-      "39,11": 8,
-      "39,12": 8,
-      "39,13": 8,
-      "39,14": 8,
-      "39,15": 8,
-      "39,16": 8,
-      "39,17": 8,
-      "39,18": 8,
-      "39,34": 8,
-      "43,5": 8,
-      "43,6": 8,
-      "43,7": 8,
-      "43,8": 8,
-      "43,9": 8,
-      "43,10": 8,
-      "43,11": 8,
-      "43,12": 8,
-      "43,13": 8,
-      "43,14": 8,
-      "43,15": 8,
-      "43,16": 8,
-      "43,17": 8,
-      "43,18": 8,
-      "43,19": 8,
-      "43,20": 8,
-      "43,21": 8,
-      "43,22": 8,
-      "43,23": 8,
-      "43,24": 8,
-      "43,25": 8,
-      "43,26": 8,
-      "43,27": 8,
-      "43,28": 8
+      "4,54": 7,
+      "4,55": 8,
+      "4,56": 8,
+      "4,57": 8,
+      "4,58": 9,
+      "4,59": 8,
+      "4,60": 8,
+      "4,61": 8,
+      "5,54": 12,
+      "5,55": 13,
+      "5,56": 13,
+      "5,57": 13,
+      "5,58": 14,
+      "5,59": 13,
+      "5,60": 13,
+      "5,61": 13,
+      "6,54": 12,
+      "6,55": 13,
+      "6,56": 13,
+      "6,57": 13,
+      "6,58": 14,
+      "6,59": 13,
+      "6,60": 13,
+      "6,61": 13,
+      "7,54": 12,
+      "7,55": 13,
+      "7,56": 13,
+      "7,57": 13,
+      "7,58": 14,
+      "7,59": 13,
+      "7,60": 13,
+      "7,61": 13,
+      "8,54": 15,
+      "8,55": 13,
+      "8,56": 13,
+      "8,57": 13,
+      "8,58": 14,
+      "8,59": 13,
+      "8,60": 13,
+      "8,61": 13,
+      "9,54": 15,
+      "9,55": 13,
+      "9,56": 13,
+      "9,57": 13,
+      "9,58": 14,
+      "9,59": 13,
+      "9,60": 13,
+      "9,61": 13,
+      "37,1": 16,
+      "37,10": 17,
+      "37,11": 17,
+      "37,12": 17,
+      "37,13": 17,
+      "37,14": 16,
+      "37,15": 17,
+      "37,16": 17,
+      "37,17": 17,
+      "37,18": 17,
+      "37,19": 17,
+      "37,20": 17,
+      "37,21": 17,
+      "37,22": 17,
+      "37,28": 16,
+      "37,29": 17,
+      "37,30": 17,
+      "37,31": 17,
+      "37,32": 17,
+      "37,33": 17,
+      "37,34": 17,
+      "37,35": 17,
+      "37,36": 17,
+      "38,10": 17,
+      "38,11": 17,
+      "38,12": 17,
+      "38,13": 17,
+      "38,14": 17,
+      "38,15": 17,
+      "38,16": 17,
+      "38,17": 17,
+      "38,18": 17,
+      "38,19": 17,
+      "38,20": 17,
+      "38,21": 17,
+      "38,22": 17,
+      "38,28": 17,
+      "38,29": 17,
+      "38,30": 17,
+      "38,31": 17,
+      "38,32": 17,
+      "38,33": 17,
+      "38,34": 17,
+      "38,35": 17,
+      "38,36": 17,
+      "39,9": 17,
+      "39,10": 17,
+      "39,11": 17,
+      "39,12": 17,
+      "39,13": 17,
+      "39,14": 17,
+      "39,15": 17,
+      "39,16": 17,
+      "39,17": 17,
+      "39,18": 17,
+      "39,34": 17,
+      "43,5": 17,
+      "43,6": 17,
+      "43,7": 17,
+      "43,8": 17,
+      "43,9": 17,
+      "43,10": 17,
+      "43,11": 17,
+      "43,12": 17,
+      "43,13": 17,
+      "43,14": 17,
+      "43,15": 17,
+      "43,16": 17,
+      "43,17": 17,
+      "43,18": 17,
+      "43,19": 17,
+      "43,20": 17,
+      "43,21": 17,
+      "43,22": 17,
+      "43,23": 17,
+      "43,24": 17,
+      "43,25": 17,
+      "43,26": 17,
+      "43,27": 17,
+      "43,28": 17
     },
     "SheetStyle": {
       "FontFamily": 3
     }
   },
   "Spans": [
-    "7,2,1,8",
-    "6,2,1,8",
-    "7,10,1,7",
-    "6,10,1,7",
-    "7,17,1,8",
-    "6,17,1,8",
-    "7,25,1,5",
-    "6,25,1,5",
-    "7,30,1,6",
-    "6,30,1,6",
-    "7,36,1,7",
-    "6,36,1,7",
     "3,2,2,3",
-    "3,5,2,6",
-    "3,11,2,3",
-    "3,14,2,6",
     "3,20,2,3",
     "3,23,2,6",
     "3,30,2,6",
     "44,1,2,43",
     "8,1,27,52",
-    "7,43,1,5",
-    "6,43,1,5",
-    "7,48,1,4",
-    "6,48,1,4",
     "37,1,2,9",
     "37,14,2,9",
     "43,1,1,4",
@@ -841,7 +1021,38 @@
     "43,25,1,4",
     "42,25,1,4",
     "43,29,1,8",
-    "42,29,1,8"
+    "42,29,1,8",
+    "3,54,1,4",
+    "4,54,1,4",
+    "3,5,2,15",
+    "3,58,1,4",
+    "4,58,1,4",
+    "5,54,1,4",
+    "5,58,1,4",
+    "6,54,1,4",
+    "6,58,1,4",
+    "7,54,1,4",
+    "7,58,1,4",
+    "8,54,1,4",
+    "8,58,1,4",
+    "7,2,1,8",
+    "6,2,1,8",
+    "7,10,1,7",
+    "6,10,1,7",
+    "7,17,1,8",
+    "6,17,1,8",
+    "7,25,1,5",
+    "6,25,1,5",
+    "7,30,1,6",
+    "6,30,1,6",
+    "7,36,1,7",
+    "6,36,1,7",
+    "7,43,1,5",
+    "6,43,1,5",
+    "7,48,1,4",
+    "6,48,1,4",
+    "9,54,1,4",
+    "9,58,1,4"
   ],
   "PageInfo": {
     "$type": "Forguncy.Model.Pages.NormalPage, ServerDesignerCommon",
@@ -865,5 +1076,11 @@
   "PrintInfo": {
     "PaperSize": {},
     "Margin": {}
-  }
-}//42LaXECPO+iWLa+IJF90c9k3wSnRX/AOkZYBZA5Bjp1XxiCeaYIBBKowlFC9n7xJFGPcpdVVCfH/hb/4UwTJOENvpgyBNuoAbSbwLvkl6jUquyX7ZpJzg7cMHYBr1SopSs0KMxbcrt7QEye8Ovf/uqnshYXwsQb+WJhfoYdFx8T0xWA6aOoz3USC1YYpj2YErDbCjY8mw1oPO0hxdy0sRvoeagj5RH8fbSlz6VU5EXDx5m1GGGRxFdqje/T29fquSqMuZpmFJ2dY0UcGrmuL34yo8b9E2PZLOshTaimg4XcN1TlASc27EkEuYPyIIQRKsYGi0BWBeAj7XciaWxJeZgebNGd95Ez9lS56tvzfL3l72XL4rCVHvK5ZQBWFUZFWVhvXiPdQ//AGYIHHo3BhuUAM2XxTa6FH4AZc+FZfj+9ltTlAtEqPCuhYH+hohSUy5zN3Hug5N99WIBJGBAdqICegkUlaR63y+fSKdriJ2SIrfj7Rd79oKPcg4CrXrF+cW4dndgmo/B5V9qRdoAUEiDV1Bq5qvqNmeUhNtsdJ+TQg/waCSj8yVrYP8+I160vy2pnaUSFNouK2YEcOU6FSlRE+RmyuLkrR+B7jkUMrO+SEqRhxvRnsaB6xSHYb2gFYB1seOyloIz1z0Xkea/LtNL2IJFtFldb7VTk9AjfQE2UFHqXV1ks135LmKPvh3CHfZ5bUdUEH42OEiWMetSei5x+69zcOjE/JmZIxIw3DMQ+yoA/NsCL5whItWjhcIvfejcsK/g1OGpFKo4DY61hbYEKBRWnh2N3lK32U/unWCWuJC9Nt/LbEb1U5LLWP8Hf8AI5n1nPf89tnvy5jnvHYNfLyANYyU7kCIDx1wYnmc9nmvJ3gnP0zZkNtF14FdbG3pJTbyiBReVXdh7ecUBdbng==|920
+  },
+  "CustomNames": [
+    {
+      "Name": "c選んだ行",
+      "Formula": "QR帳票発行!$BG$10"
+    }
+  ]
+}//3FjkiZDJ6T3rUjyq9EzE6LTpAsfbbJ3xBknWtz77NbfA/Pc1SFJxsVIDyuui3LmpULOJNjfqVGWxCQwB8z4AsgGbt5N0pZ8F1Y9vzHgHD9qDYdz68zfoWRvy2K4GkZHkGcCQFcThl0wb6lo2+wxofAc46hfoNPIpAhAs8dFAV/Y6udk6GVA1Uo2vfrZ2L/HXk45aO2Vw9Mq+iZVu8ZKQ0J3V/5QruEeAF9089Cw3S09mj3rrZ+yG+GqMeH1CqjEZhEfXq5gLTchmaAlp3W5vP2MmjT0Q8k6GbaZb5r1m2b5t20A23Q7TGQkqcf659207gaLJ6minsz3Nn/LYF0DivztZnuHa39yCvvRLC1IcVfe2EQv/uUyP1x6aO5TGcn4rkSj4/tHdZEkDRwKDerGejf7iRFk7RV+Fjdu8WNTVho7CM0hftCoKmfa8GjpSCGjEyzKaRnA948Fslz4toOsRjfNY4EQxE78V+mmAyM/JwybHndOiT33MWyfbfAcrkMST/zPiZSeLYkY60G/eVMBeLWWG7945H8GmgkfeoQNfI1w8XN1podSwyZckibj86c17+t1vuEIPocWYHM1bz7lNnqtYFQjKEfJwNC6OKgxTDuSs3yT0sw/taysYFIq6I2TJTMcaSgXdSt6xwdC9MDkK21Okwhn1ndkCVCW8Bz7piDkm1JLiQbki5nFujfk57LbDoXI17kCchL0N59w5z+r4ZO/rpmraSOPlyWcDFuc81gDICVZ0KrOxjcdsP+G6HW0iA9XiyzYDrloBaYqYyHBNs8zd+rZnDJPtcnutxwYMRn3ghkDwLX6JmHEQM1fT3VlbSdh2bP3lgv6nz+iUOcfXPArNF0ZcX07b3A+POYociP8sQvvgVMoCZS/0p6on0n8+MYRxy44wYA3LLvmpOj7GPA==|920

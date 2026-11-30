@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2005/01/reportdefinition">
-	<dd:Name xmlns:dd="http://schemas.datadynamics.com/reporting/2005/02/reportdefinition">Report1111</dd:Name>
+	<dd:Name xmlns:dd="http://schemas.datadynamics.com/reporting/2005/02/reportdefinition">Report11111111111</dd:Name>
 	<Body>
 		<Height>29.7cm</Height>
 		<ReportItems>
@@ -164,7 +164,7 @@
 	<StyleName>Dark 1 Major</StyleName>
 </ReportStyle></Custom>
 										<DataElementName>TextBox7</DataElementName>
-										<Value>=Fields.Item("品番").Value</Value>
+										<Value>=Fields!品番.Value</Value>
 									</Textbox>
 									<Textbox Name="TextBox16">
 										<Top>1.5in</Top>
@@ -193,14 +193,14 @@
 	<StyleName>Dark 1 Major</StyleName>
 </ReportStyle></Custom>
 										<DataElementName>TextBox8</DataElementName>
-										<Value>=Fields.Item("品名").Value</Value>
+										<Value>=Fields!品名.Value</Value>
 									</Textbox>
 									<CustomReportItem Name="Barcode2">
 										<Type>Barcode</Type>
-										<Top>2in</Top>
+										<Top>2.5in</Top>
 										<Left>0cm</Left>
 										<Width>3.5in</Width>
-										<Height>3in</Height>
+										<Height>2.5in</Height>
 										<Style>
 											<FontFamily>Courier New</FontFamily>
 											<FontSize>8pt</FontSize>
@@ -269,7 +269,7 @@
 	<StyleName>Dark 1 Major</StyleName>
 </ReportStyle></Custom>
 										<DataElementName>TextBox2</DataElementName>
-										<Value>=Fields!艇種.Value &amp; "-" &amp; Fields!艇番.Value</Value>
+										<Value>=Fields!艇種.Value &amp; " " &amp; Fields!艇番.Value</Value>
 									</Textbox>
 									<Textbox Name="TextBox2">
 										<Top>0.5in</Top>
@@ -299,6 +299,64 @@
 </ReportStyle></Custom>
 										<DataElementName>TextBox4</DataElementName>
 										<Value>=Fields!工程CD.Value &amp; "/" &amp; Fields!工程名.Value</Value>
+									</Textbox>
+									<Textbox Name="TextBox3">
+										<Top>2in</Top>
+										<Width>1in</Width>
+										<Height>0.5in</Height>
+										<Style>
+											<BackgroundColor>=Theme.Colors!Light1</BackgroundColor>
+											<Color>=Theme.Colors!Dark1</Color>
+											<FontFamily>=Theme.Fonts!MajorFont.Family</FontFamily>
+											<FontSize>12pt</FontSize>
+											<FontStyle>=Theme.Fonts!MajorFont.Style</FontStyle>
+											<FontWeight>=Theme.Fonts!MajorFont.Weight</FontWeight>
+											<PaddingBottom>2pt</PaddingBottom>
+											<PaddingLeft>2pt</PaddingLeft>
+											<PaddingRight>2pt</PaddingRight>
+											<PaddingTop>2pt</PaddingTop>
+											<TextAlign>Center</TextAlign>
+											<VerticalAlign>Middle</VerticalAlign>
+											<BorderStyle>
+												<Default>Solid</Default>
+											</BorderStyle>
+										</Style>
+										<ZIndex>11</ZIndex>
+										<Custom><ReportStyle>
+	<StyleId>0b65e860-6c8c-4d79-9c06-69f939517ae6</StyleId>
+	<StyleName>Dark 1 Major</StyleName>
+</ReportStyle></Custom>
+										<DataElementName>TextBox9</DataElementName>
+										<Value>PC読取用</Value>
+									</Textbox>
+									<Textbox Name="TextBox4">
+										<Top>2in</Top>
+										<Left>1in</Left>
+										<Width>2.5in</Width>
+										<Height>0.5in</Height>
+										<Style>
+											<BackgroundColor>=Theme.Colors!Light1</BackgroundColor>
+											<Color>=Theme.Colors!Dark1</Color>
+											<FontFamily>=Theme.Fonts!MajorFont.Family</FontFamily>
+											<FontSize>12pt</FontSize>
+											<FontStyle>=Theme.Fonts!MajorFont.Style</FontStyle>
+											<FontWeight>=Theme.Fonts!MajorFont.Weight</FontWeight>
+											<PaddingBottom>2pt</PaddingBottom>
+											<PaddingLeft>2pt</PaddingLeft>
+											<PaddingRight>2pt</PaddingRight>
+											<PaddingTop>2pt</PaddingTop>
+											<VerticalAlign>Middle</VerticalAlign>
+											<BorderStyle>
+												<Default>Solid</Default>
+											</BorderStyle>
+										</Style>
+										<ZIndex>12</ZIndex>
+										<Custom><ReportStyle>
+	<StyleId>0b65e860-6c8c-4d79-9c06-69f939517ae6</StyleId>
+	<StyleName>Dark 1 Major</StyleName>
+</ReportStyle></Custom>
+										<DataElementName>TextBox10</DataElementName>
+										<Value>=Fields!QRコード.Value</Value>
 									</Textbox>
 								</ReportItems>
 							</List>

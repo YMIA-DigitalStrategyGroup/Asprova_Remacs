@@ -141,32 +141,12 @@
   },
   {
     "ModuleName": "TableView/ユーザー情報ビュー",
-    "State": 1,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-11-18T15:39:38.3379312+09:00",
     "ModuleType": 23,
-    "ToRemoveFiles": [
-      "Tables\\ユーザー情報ビュー.json",
-      "ForguncyDB.sqlite3"
-    ],
     "ExclusiveType": 0
   },
   {
     "ModuleName": "Table/T_担当工程マスタ",
-    "State": 1,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-11-18T15:39:38.3379357+09:00",
     "ModuleType": 7,
-    "ToRemoveFiles": [
-      "Tables\\T_担当工程マスタ.json",
-      "ForguncyDB.sqlite3"
-    ],
     "ExclusiveType": 0
   },
   {
@@ -575,17 +555,7 @@
   },
   {
     "ModuleName": "PCPage/生産実績入力 ver2",
-    "State": 1,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-11-16T15:00:43.4288335+09:00",
-    "ModuleType": 1,
-    "ToRemoveFiles": [
-      "Pages\\生産実績情報(舟艇_濾過槽)\\生産実績入力 ver2.json",
-      "Pages\\生産実績情報(舟艇_濾過槽)\\生産実績入力 ver2.rd"
-    ]
+    "ModuleType": 1
   },
   {
     "ModuleName": "PCPage/生産実績入力（バックアップ用）",
@@ -609,74 +579,15 @@
   },
   {
     "ModuleName": "Table/ymia_t_asprova_qrdenpyo",
-    "State": 1,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-11-20T09:30:38.7276207+09:00",
-    "ModuleType": 7,
-    "ToRemoveFiles": [
-      "Tables\\Remacsテーブル(MySQL本番環境)\\作業用帳票発行\\ymia_t_asprova_qrdenpyo.json"
-    ]
+    "ModuleType": 7
   },
   {
     "ModuleName": "Pages/作業用帳票発行",
     "ModuleType": 6
   },
   {
-    "ModuleName": "PCPage/作業用帳票発行",
-    "State": 2,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-11-17T15:34:43.735155+09:00",
-    "ModuleType": 1,
-    "ToRemoveFiles": [
-      "Pages\\作業用帳票発行\\作業用帳票発行.json",
-      "Pages\\作業用帳票発行\\作業用帳票発行.rd"
-    ]
-  },
-  {
-    "ModuleName": "PageReport/作業用帳票",
-    "State": 2,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-11-18T12:15:49.5369717+09:00",
-    "ModuleType": 17,
-    "ToRemoveFiles": [
-      "Reports\\作業用帳票.json",
-      "Reports\\作業用帳票.rdlx"
-    ]
-  },
-  {
-    "ModuleName": "ServerCommands/作業用帳票発行",
-    "State": 2,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-11-18T11:41:58.7203057+09:00",
-    "ModuleType": 20,
-    "ToRemoveFiles": [
-      "ServerCommands\\作業用帳票発行"
-    ]
-  },
-  {
     "ModuleName": "ServerCommand/帳票用テーブルの削除",
-    "State": 4,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-11-18T11:42:10.2729341+09:00",
-    "ModuleType": 15,
-    "ToRemoveFiles": [
-      "ServerCommands\\作業用帳票発行\\帳票用テーブルの削除.json"
-    ]
+    "ModuleType": 15
   },
   {
     "ModuleName": "PCPage/生産実績入力 ver2 (バックアップ用)",
@@ -735,32 +646,8 @@
     "ModuleType": 6
   },
   {
-    "ModuleName": "MobilePage/モバイル_その他作業",
-    "State": 2,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-11-30T11:40:52.384747+09:00",
-    "ModuleType": 2,
-    "ToRemoveFiles": [
-      "Pages\\モバイル版実績入力ページ\\モバイル_その他作業.json",
-      "Pages\\モバイル版実績入力ページ\\モバイル_その他作業.rd"
-    ]
-  },
-  {
     "ModuleName": "MobilePage/実績入力_モバイル",
-    "State": 1,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-11-30T11:40:52.3860539+09:00",
-    "ModuleType": 2,
-    "ToRemoveFiles": [
-      "Pages\\モバイル版実績入力ページ\\実績入力_モバイル.json",
-      "Pages\\モバイル版実績入力ページ\\実績入力_モバイル.rd"
-    ]
+    "ModuleType": 2
   },
   {
     "ModuleName": "MobilePage/モバイル_生産実績",
@@ -776,16 +663,7 @@
   },
   {
     "ModuleName": "Table/ymia_t_asprova_2remacs2",
-    "State": 1,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-11-18T15:39:38.3379127+09:00",
-    "ModuleType": 7,
-    "ToRemoveFiles": [
-      "Tables\\Remacsテーブル(MySQL本番環境)\\連携テーブル\\ymia_t_asprova_2remacs2.json"
-    ]
+    "ModuleType": 7
   },
   {
     "ModuleName": "MobilePage/モバイル_生産実績 (使わない削除対象)",
@@ -797,32 +675,14 @@
   },
   {
     "ModuleName": "PCPage/QR帳票発行",
-    "State": 3,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-11-18T12:15:49.5377233+09:00",
     "ModuleType": 1
   },
   {
     "ModuleName": "ServerCommands/QR帳票発行",
-    "State": 3,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-11-18T11:42:10.2728741+09:00",
     "ModuleType": 20
   },
   {
     "ModuleName": "PageReport/QR帳票発行",
-    "State": 3,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-11-18T12:15:49.5370226+09:00",
     "ModuleType": 17
   },
   {
@@ -840,22 +700,10 @@
   },
   {
     "ModuleName": "PageReport/QR帳票発行 (バクアップ)",
-    "State": 3,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-11-26T14:15:05.6080031+09:00",
     "ModuleType": 17
   },
   {
     "ModuleName": "MobilePage/モバイル_その他作業(使わない)",
-    "State": 3,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-11-30T11:40:52.3848059+09:00",
     "ModuleType": 2
   }
 ]
