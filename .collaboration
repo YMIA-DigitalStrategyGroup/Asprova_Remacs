@@ -705,5 +705,15 @@
   {
     "ModuleName": "MobilePage/モバイル_その他作業(使わない)",
     "ModuleType": 2
+  },
+  {
+    "ModuleName": "MobilePage/モバイル_その他作業",
+    "State": 3,
+    "LockedBy": {
+      "UserName": "UNITY\\ME023221",
+      "Email": "example@example.com"
+    },
+    "LockDateTime": "2026-11-30T11:42:55.4018615+09:00",
+    "ModuleType": 2
   }
 ]
