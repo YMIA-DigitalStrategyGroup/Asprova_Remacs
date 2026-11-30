@@ -647,7 +647,17 @@
   },
   {
     "ModuleName": "MobilePage/実績入力_モバイル",
-    "ModuleType": 2
+    "State": 1,
+    "LockedBy": {
+      "UserName": "UNITY\\ME023221",
+      "Email": "example@example.com"
+    },
+    "LockDateTime": "2026-11-30T11:43:12.2024735+09:00",
+    "ModuleType": 2,
+    "ToRemoveFiles": [
+      "Pages\\モバイル版実績入力ページ\\実績入力_モバイル.json",
+      "Pages\\モバイル版実績入力ページ\\実績入力_モバイル.rd"
+    ]
   },
   {
     "ModuleName": "MobilePage/モバイル_生産実績",
