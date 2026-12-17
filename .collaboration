@@ -709,7 +709,17 @@
   },
   {
     "ModuleName": "PCPage/その他有償工事 （バックアップ）",
-    "ModuleType": 1
+    "State": 4,
+    "LockedBy": {
+      "UserName": "UNITY\\ME023221",
+      "Email": "example@example.com"
+    },
+    "LockDateTime": "2026-12-17T15:40:25.9573429+09:00",
+    "ModuleType": 1,
+    "ToRemoveFiles": [
+      "Pages\\その他実績情報(有償工事)\\その他有償工事 （バックアップ）.json",
+      "Pages\\その他実績情報(有償工事)\\その他有償工事 （バックアップ）.rd"
+    ]
   },
   {
     "ModuleName": "PCPage/海洋実績入力 (バックアップ)",
