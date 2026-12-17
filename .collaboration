@@ -412,7 +412,7 @@
       "UserName": "UNITY\\ME023221",
       "Email": "example@example.com"
     },
-    "LockDateTime": "2026-12-17T15:45:51.8433817+09:00",
+    "LockDateTime": "2026-12-17T15:47:10.3437696+09:00",
     "ModuleType": 3,
     "ToRemoveFiles": [
       "MasterPages\\生産実績入力メニュー.json",
@@ -923,13 +923,13 @@
     "ModuleType": 6
   },
   {
-    "ModuleName": "PCPage/海洋実績入力　Ver2（作成中...必要ないかも）",
+    "ModuleName": "PCPage/海洋実績入力　Ver2（作成中...必要なくなるかも）",
     "State": 3,
     "LockedBy": {
       "UserName": "UNITY\\ME023221",
       "Email": "example@example.com"
     },
-    "LockDateTime": "2026-12-17T15:45:51.8432418+09:00",
+    "LockDateTime": "2026-12-17T15:47:10.3436208+09:00",
     "ModuleType": 1
   }
 ]
