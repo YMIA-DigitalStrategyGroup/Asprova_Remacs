@@ -407,7 +407,17 @@
   },
   {
     "ModuleName": "MasterPCPage/生産実績入力メニュー",
-    "ModuleType": 3
+    "State": 1,
+    "LockedBy": {
+      "UserName": "UNITY\\ME023221",
+      "Email": "example@example.com"
+    },
+    "LockDateTime": "2026-12-17T15:44:24.4357933+09:00",
+    "ModuleType": 3,
+    "ToRemoveFiles": [
+      "MasterPages\\生産実績入力メニュー.json",
+      "MasterPages\\生産実績入力メニュー.rd"
+    ]
   },
   {
     "ModuleName": "ServerCommands/※MySQL仕様に変更する必要あり",
