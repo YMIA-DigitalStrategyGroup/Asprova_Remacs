@@ -412,7 +412,7 @@
       "UserName": "UNITY\\ME023221",
       "Email": "example@example.com"
     },
-    "LockDateTime": "2026-12-17T15:44:24.4357933+09:00",
+    "LockDateTime": "2026-12-17T15:45:51.8433817+09:00",
     "ModuleType": 3,
     "ToRemoveFiles": [
       "MasterPages\\生産実績入力メニュー.json",
@@ -767,7 +767,17 @@
   },
   {
     "ModuleName": "PCPage/海洋実績入力　Ver2",
-    "ModuleType": 1
+    "State": 2,
+    "LockedBy": {
+      "UserName": "UNITY\\ME023221",
+      "Email": "example@example.com"
+    },
+    "LockDateTime": "2026-12-17T15:45:51.8431864+09:00",
+    "ModuleType": 1,
+    "ToRemoveFiles": [
+      "Pages\\海洋実績情報(せんすいくん)※Remacs仕様にする\\海洋実績入力　Ver2.json",
+      "Pages\\海洋実績情報(せんすいくん)※Remacs仕様にする\\海洋実績入力　Ver2.rd"
+    ]
   },
   {
     "ModuleName": "Pages/モバイル版実績入力ページ",
@@ -911,5 +921,15 @@
     },
     "LockDateTime": "2026-12-17T15:42:22.9502155+09:00",
     "ModuleType": 6
+  },
+  {
+    "ModuleName": "PCPage/海洋実績入力　Ver2（作成中...必要ないかも）",
+    "State": 3,
+    "LockedBy": {
+      "UserName": "UNITY\\ME023221",
+      "Email": "example@example.com"
+    },
+    "LockDateTime": "2026-12-17T15:45:51.8432418+09:00",
+    "ModuleType": 1
   }
 ]
