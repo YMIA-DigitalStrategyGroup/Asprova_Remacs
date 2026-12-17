@@ -862,15 +862,5 @@
     },
     "LockDateTime": "2026-12-17T15:40:15.8888861+09:00",
     "ModuleType": 6
-  },
-  {
-    "ModuleName": "Pages/バックアップ",
-    "State": 3,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-12-17T15:41:07.4304448+09:00",
-    "ModuleType": 6
   }
 ]
