@@ -326,7 +326,7 @@
       "UserName": "UNITY\\ME023221",
       "Email": "example@example.com"
     },
-    "LockDateTime": "2026-12-17T15:41:48.4428702+09:00",
+    "LockDateTime": "2026-12-17T15:42:22.9516763+09:00",
     "ModuleType": 1,
     "ToRemoveFiles": [
       "Pages\\生産実績情報(舟艇_濾過槽)\\生産実績入力 (Remacs対応).json",
@@ -617,7 +617,17 @@
   },
   {
     "ModuleName": "PCPage/生産実績入力（バックアップ用）",
-    "ModuleType": 1
+    "State": 4,
+    "LockedBy": {
+      "UserName": "UNITY\\ME023221",
+      "Email": "example@example.com"
+    },
+    "LockDateTime": "2026-12-17T15:42:22.951383+09:00",
+    "ModuleType": 1,
+    "ToRemoveFiles": [
+      "Pages\\生産実績情報(舟艇_濾過槽)\\生産実績入力バックアップ\\生産実績入力（バックアップ用）.json",
+      "Pages\\生産実績情報(舟艇_濾過槽)\\生産実績入力バックアップ\\生産実績入力（バックアップ用）.rd"
+    ]
   },
   {
     "ModuleName": "Pages/海洋実績情報(せんすいくん)※Remacs仕様にする",
@@ -649,7 +659,17 @@
   },
   {
     "ModuleName": "PCPage/生産実績入力 ver2 (バックアップ用)",
-    "ModuleType": 1
+    "State": 4,
+    "LockedBy": {
+      "UserName": "UNITY\\ME023221",
+      "Email": "example@example.com"
+    },
+    "LockDateTime": "2026-12-17T15:42:22.9510223+09:00",
+    "ModuleType": 1,
+    "ToRemoveFiles": [
+      "Pages\\生産実績情報(舟艇_濾過槽)\\生産実績入力バックアップ\\生産実績入力 ver2 (バックアップ用).json",
+      "Pages\\生産実績情報(舟艇_濾過槽)\\生産実績入力バックアップ\\生産実績入力 ver2 (バックアップ用).rd"
+    ]
   },
   {
     "ModuleName": "PCPage/工程社員マスタ管理 (バックアップ)",
@@ -767,7 +787,16 @@
   },
   {
     "ModuleName": "Pages/生産実績情報(舟艇_濾過槽)/生産実績入力バックアップ",
-    "ModuleType": 6
+    "State": 2,
+    "LockedBy": {
+      "UserName": "UNITY\\ME023221",
+      "Email": "example@example.com"
+    },
+    "LockDateTime": "2026-12-17T15:42:22.9502113+09:00",
+    "ModuleType": 6,
+    "ToRemoveFiles": [
+      "Pages\\生産実績情報(舟艇_濾過槽)\\生産実績入力バックアップ"
+    ]
   },
   {
     "ModuleName": "Table/ymia_t_asprova_2remacs2",
@@ -861,6 +890,16 @@
       "Email": "example@example.com"
     },
     "LockDateTime": "2026-12-17T15:40:15.8888861+09:00",
+    "ModuleType": 6
+  },
+  {
+    "ModuleName": "Pages/生産実績情報(舟艇_濾過槽)/バックアップ",
+    "State": 3,
+    "LockedBy": {
+      "UserName": "UNITY\\ME023221",
+      "Email": "example@example.com"
+    },
+    "LockDateTime": "2026-12-17T15:42:22.9502155+09:00",
     "ModuleType": 6
   }
 ]
