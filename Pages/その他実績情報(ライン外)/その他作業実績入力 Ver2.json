@@ -11,7 +11,27 @@
   },
   "Cols": {
     "InLogicalVisibleIndexes": [
-      42
+      42,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63
     ],
     "Count": 64
   },
@@ -19,17 +39,48 @@
     "1,1": "その他作業実績入力画面",
     "1,13": "更新",
     "3,1": "作業種別",
+    "3,22": "Remacs情報",
+    "3,33": "QR読取",
     "3,46": "⇧工程自動入力に必要な箱",
-    "4,1": "工程",
-    "4,11": "作業者",
+    "4,1": "作業者",
+    "4,11": "工程",
+    "4,22": "工程コード",
     "4,46": "　消さないで！！！！",
     "5,1": "日付",
     "5,11": "作業時間",
+    "5,22": "QRデータ",
     "7,1": "追加",
+    "8,44": "1つ目カンマ",
     "9,1": "※\"リストビューで直接変更”を行った場合は必ず更新ボタンで情報の更新を行ってください※",
+    "9,44": "2つ目カンマ",
+    "10,34": "Remacs",
+    "10,44": "3つ目カンマ",
+    "11,44": "伝票番号",
+    "12,44": "艇種",
+    "13,44": "艇番",
+    "14,44": "工程コード",
+    "16,44": "QRの形",
+    "18,44": "探した伝票番号",
+    "19,44": "探した製番",
+    "20,44": "探した部品",
+    "21,44": "削除フラグ",
+    "22,44": "伝票番号の判定",
+    "23,44": "削除の判定",
     "43,1": "戻る",
     "43,31": "インポート",
     "43,37": "エクスポート"
+  },
+  "Formulas": {
+    "8,48": "IFERROR(FIND(\",\",AA6),0)",
+    "9,48": "IF(AW9=0,0,IFERROR(FIND(\",\",AA6,AW9+1),0))",
+    "10,48": "IF(AW10=0,0,IFERROR(FIND(\",\",AA6,AW10+1),0))",
+    "11,48": "IF(AW9>0,LEFT(AA6,AW9-1),\"\")",
+    "12,48": "IF(AW10>0,MID(AA6,AW9+1,AW10-AW9-1),\"\")",
+    "13,48": "IF(AW11>0,MID(AA6,AW10+1,AW11-AW10-1),\"\")",
+    "14,48": "IF(AW11>0,MID(AA6,AW11+1,20),\"\")",
+    "16,48": "IF(AA6=\"\",\"\",IF(OR(AW11=0,IFERROR(FIND(\",\",AA6,AW11+1),0)>0),\"形式エラー\",IF(TRIM(AW15)=\"X9901\",\"X9901\",\"X9901以外\")))",
+    "22,48": "IF(OR(AA4=\"\",AA4=AW12),\"\",IF(IFERROR(AW19,\"\")=\"\",\"見つからない\",IF(TRIM(AW21)=\"X9901\",\"X9901\",\"X9901以外\")))",
+    "23,48": "IF(OR(AA4=\"\",AA4=AW12),\"\",IFERROR(IF(OR(UPPER(AW22&\"\")=\"TRUE\",AW22&\"\"=\"1\"),\"削除あり\",\"\"),\"\"))"
   },
   "AttachInfos": {
     "1,13": {
@@ -58,7 +109,7 @@
                     "MessageFormula": "データを更新しました！！"
                   }
                 ],
-                "ID": "209689aa-5569-459a-9414-d82081a30be3"
+                "ID": "1b4346a4-266e-44e6-bd26-24c373cf8e92"
               }
             ]
           }
@@ -76,7 +127,6 @@
     "3,5": {
       "CellType": {
         "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
-        "SelectOnly": false,
         "TemplateKey": "_RS_LightLine_Translucent_SmallRoundCorner_Normal1",
         "WaterMark": "選択してください",
         "Items": [
@@ -191,79 +241,528 @@
         ]
       }
     },
-    "4,5": {
+    "3,26": {
       "CellType": {
-        "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
-        "SelectOnly": false,
-        "ValidateItem": true,
-        "MaxDropDownItemCount": 10,
-        "TemplateKey": "_RS_LightLine_Translucent_SmallRoundCorner_Normal1",
-        "IsBounding": true,
-        "DataSource": "ymia_m_seisan_kouteigroup",
-        "ValueColumnBindingInfo": {
-          "TableName": "ymia_m_seisan_kouteigroup",
-          "ColumnName": "工程コード",
-          "GUID": "5533134d-093d-48c9-af40-c4db0bb9a157"
-        },
-        "DisplayColumnBindingInfo": {
-          "TableName": "ymia_m_seisan_kouteigroup",
-          "ColumnName": "グループ",
-          "GUID": "1983ae5a-6384-4ed1-9d8b-2aa3e5d96ab5"
-        },
-        "DropDownSubItems": [
+        "$type": "Forguncy.TextCellType, ServerDesignerCommon",
+        "SavedValidators": [
           {
-            "GUID": "7861a71f66dc4562b95b048be40ff6bb",
-            "BindingInfo": {
-              "TableName": "ymia_m_seisan_kouteigroup",
-              "ColumnName": "工程コード",
-              "GUID": "97ed85d2-96d7-43a7-9d32-022b31925426"
-            },
-            "ColumnName": "工程コード"
-          },
-          {
-            "GUID": "9a06e8f2b2f9432888a0eb6acc5e5797",
-            "BindingInfo": {
-              "TableName": "ymia_m_seisan_kouteigroup",
-              "ColumnName": "工程コード",
-              "GUID": "63236a34-770d-41a7-acd1-4af159542214",
-              "RelationBinding": {
-                "RelatedTable": "mkoteiname",
-                "RelatedColumn": "KOTEI_CODE",
-                "DisplayColumn": "KOTEI_NAME"
-              }
-            },
-            "ColumnName": "工程名"
-          },
-          {
-            "GUID": "1a6df6046b654896b31faed742e8a338",
-            "BindingInfo": {
-              "TableName": "ymia_m_seisan_kouteigroup",
-              "ColumnName": "グループ",
-              "GUID": "40107618-0de4-42c2-b38d-2d2f865c8598"
-            },
-            "ColumnName": "グループ"
+            "$type": "Forguncy.CellTypes.Models.UniqueValidadator, ServerDesignerCommon"
           }
         ],
+        "TemplateKey": "_RS_LightLine_Translucent_SmallRoundCorner_Normal1",
         "CommandList": [
           {
-            "$type": "Forguncy.Model.SetCellPropertyCommand, ServerDesignerCommon",
-            "PropertyItemsList": [
+            "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+            "ConditionAndCommandPairList": [
               {
-                "TargetCells": {
-                  "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                  "SerializeProperty": "='その他作業実績入力 Ver2'!AU3"
+                "Condition": {
+                  "$type": "ForguncyDataAccess.RelationSqlCondition, ForguncyDataAccess",
+                  "SubConditions": [
+                    {
+                      "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                      "param": {
+                        "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                        "cellLocations": [
+                          {
+                            "SerializeProperty": "='その他作業実績入力 Ver2'!AA4"
+                          }
+                        ]
+                      },
+                      "compareType": 1
+                    },
+                    {
+                      "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                      "param": {
+                        "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                        "cellLocations": [
+                          {
+                            "SerializeProperty": "='その他作業実績入力 Ver2'!AA4"
+                          }
+                        ]
+                      },
+                      "value": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "='その他作業実績入力 Ver2'!AW12"
+                      },
+                      "compareType": 1
+                    }
+                  ]
                 },
-                "Value": {
-                  "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                  "SerializeProperty": "='その他作業実績入力 Ver2'!F5"
-                }
+                "CommandList": [
+                  {
+                    "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+                    "ParameterName": "探した伝票番号",
+                    "TableValue": {
+                      "TableName": "thatchum",
+                      "OnlyGetValue": true,
+                      "TableValueType": 0,
+                      "BindingInfos": [
+                        {
+                          "GUID": "eb693ba9-9f33-4ee7-aaff-a595ceef9c16",
+                          "BindingInfo": {
+                            "TableName": "thatchum",
+                            "ColumnName": "DENPYO_NBR",
+                            "GUID": "4a74e565-62b5-4ba3-aab6-e8f87fa15db6"
+                          },
+                          "ColumnName": "DENPYO_NBR"
+                        }
+                      ],
+                      "SqlCondition": {
+                        "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                        "ColumnBindingInfo": {
+                          "TableName": "thatchum",
+                          "ColumnName": "DENPYO_NBR",
+                          "GUID": "b18e9ff4-0d1b-4556-930e-b8dffd9bb3ff"
+                        },
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!AA4"
+                        }
+                      },
+                      "NullFormulaValueQueryPolicy": 0
+                    },
+                    "ID": "fadd7bee373849eb992a4f0befb0a7ab"
+                  },
+                  {
+                    "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+                    "ParameterName": "探した製番",
+                    "TableValue": {
+                      "TableName": "thatchum",
+                      "OnlyGetValue": true,
+                      "TableValueType": 0,
+                      "BindingInfos": [
+                        {
+                          "GUID": "7400a30b-50a6-4e41-9858-61c330e5ae38",
+                          "BindingInfo": {
+                            "TableName": "thatchum",
+                            "ColumnName": "SEIBAN",
+                            "GUID": "40ebbfde-9252-4862-9e52-8485d560b599"
+                          },
+                          "ColumnName": "SEIBAN"
+                        }
+                      ],
+                      "SqlCondition": {
+                        "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                        "ColumnBindingInfo": {
+                          "TableName": "thatchum",
+                          "ColumnName": "DENPYO_NBR",
+                          "GUID": "bbc0272e-c223-4300-97c8-ad8b0272d101"
+                        },
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!AA4"
+                        }
+                      },
+                      "NullFormulaValueQueryPolicy": 0
+                    },
+                    "ID": "78ba81edf4a9404b83ceb53dc2fe7df3"
+                  },
+                  {
+                    "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+                    "ParameterName": "探した部品",
+                    "TableValue": {
+                      "TableName": "thatchum",
+                      "OnlyGetValue": true,
+                      "TableValueType": 0,
+                      "BindingInfos": [
+                        {
+                          "GUID": "06a6d0e8-4997-4a18-bfc7-683dd58afa54",
+                          "BindingInfo": {
+                            "TableName": "thatchum",
+                            "ColumnName": "KOTEI_CODE",
+                            "GUID": "b768e6c3-b2ea-4b14-ae4c-49a04540f037"
+                          },
+                          "ColumnName": "KOTEI_CODE"
+                        }
+                      ],
+                      "SqlCondition": {
+                        "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                        "ColumnBindingInfo": {
+                          "TableName": "thatchum",
+                          "ColumnName": "DENPYO_NBR",
+                          "GUID": "617f18b4-f777-46ea-a04c-c92106699d68"
+                        },
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!AA4"
+                        }
+                      },
+                      "NullFormulaValueQueryPolicy": 0
+                    },
+                    "ID": "ed9ea0e993194e209784f8da5ac070a7"
+                  },
+                  {
+                    "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+                    "ParameterName": "削除フラグ",
+                    "TableValue": {
+                      "TableName": "thatchum",
+                      "OnlyGetValue": true,
+                      "TableValueType": 0,
+                      "BindingInfos": [
+                        {
+                          "GUID": "45254486-2e21-4eee-879c-e5d6eb102b9b",
+                          "BindingInfo": {
+                            "TableName": "thatchum",
+                            "ColumnName": "DELETE_FLG",
+                            "GUID": "fe6204f4-1b33-48ad-b036-8e93da030b0f"
+                          },
+                          "ColumnName": "DELETE_FLG"
+                        }
+                      ],
+                      "SqlCondition": {
+                        "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                        "ColumnBindingInfo": {
+                          "TableName": "thatchum",
+                          "ColumnName": "DENPYO_NBR",
+                          "GUID": "73f5306b-7bb1-4d30-af05-3f9fc5fe128a"
+                        },
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!AA4"
+                        }
+                      },
+                      "NullFormulaValueQueryPolicy": 0
+                    },
+                    "ID": "b9a9857017d844a2afc3f5dcbb3d2cc0"
+                  },
+                  {
+                    "$type": "Forguncy.Model.SetCellPropertyCommand, ServerDesignerCommon",
+                    "PropertyItemsList": [
+                      {
+                        "TargetCells": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!AW19"
+                        },
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!探した伝票番号"
+                        }
+                      },
+                      {
+                        "TargetCells": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!AW20"
+                        },
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!探した製番"
+                        }
+                      },
+                      {
+                        "TargetCells": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!AW21"
+                        },
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!探した部品"
+                        }
+                      },
+                      {
+                        "TargetCells": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!AW22"
+                        },
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!削除フラグ"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+                    "ConditionAndCommandPairList": [
+                      {
+                        "Condition": {
+                          "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                          "param": {
+                            "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                            "cellLocations": [
+                              {
+                                "SerializeProperty": "='その他作業実績入力 Ver2'!AW24"
+                              }
+                            ]
+                          },
+                          "value": "削除あり"
+                        },
+                        "CommandList": [
+                          {
+                            "$type": "Forguncy.Model.ShowMessageCommand, ServerDesignerCommon",
+                            "MessageFormula": "削除フラグが1のデータです。\r\nこのデータ自体取り消されている可能性が高い為、職制へ確認してください。"
+                          },
+                          {
+                            "$type": "Forguncy.Model.SetCellPropertyCommand, ServerDesignerCommon",
+                            "PropertyItemsList": [
+                              {
+                                "TargetCells": {
+                                  "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                                  "SerializeProperty": "='その他作業実績入力 Ver2'!AA5"
+                                }
+                              }
+                            ]
+                          }
+                        ],
+                        "ID": "847da6b0-4353-4ed9-a23c-bc59df3a9de7"
+                      },
+                      {
+                        "CommandList": [
+                          {
+                            "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+                            "ConditionAndCommandPairList": [
+                              {
+                                "Condition": {
+                                  "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                                  "param": {
+                                    "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                                    "cellLocations": [
+                                      {
+                                        "SerializeProperty": "='その他作業実績入力 Ver2'!AW23"
+                                      }
+                                    ]
+                                  },
+                                  "value": "X9901"
+                                },
+                                "CommandList": [
+                                  {
+                                    "$type": "Forguncy.Model.SetCellPropertyCommand, ServerDesignerCommon",
+                                    "PropertyItemsList": [
+                                      {
+                                        "TargetCells": {
+                                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                                          "SerializeProperty": "='その他作業実績入力 Ver2'!AA5"
+                                        },
+                                        "Value": {
+                                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                                          "SerializeProperty": "='その他作業実績入力 Ver2'!AW21"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "ID": "3d3311a5-41e0-431f-8e00-f9776b15e8c9"
+                              },
+                              {
+                                "Condition": {
+                                  "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                                  "param": {
+                                    "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                                    "cellLocations": [
+                                      {
+                                        "SerializeProperty": "='その他作業実績入力 Ver2'!AW23"
+                                      }
+                                    ]
+                                  },
+                                  "value": "X9901以外"
+                                },
+                                "CommandList": [
+                                  {
+                                    "$type": "Forguncy.Model.ShowMessageCommand, ServerDesignerCommon",
+                                    "MessageFormula": "この伝票番号は工程コード X9901 の伝票ではありません。\r\n入力するページを間違えていませんか？"
+                                  },
+                                  {
+                                    "$type": "Forguncy.Model.SetCellPropertyCommand, ServerDesignerCommon",
+                                    "PropertyItemsList": [
+                                      {
+                                        "TargetCells": {
+                                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                                          "SerializeProperty": "='その他作業実績入力 Ver2'!AA5"
+                                        }
+                                      },
+                                      {
+                                        "TargetCells": {
+                                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                                          "SerializeProperty": "='その他作業実績入力 Ver2'!AA4"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "ID": "325b62b4-492a-4f61-9de6-8551221da5ec"
+                              },
+                              {
+                                "Condition": {
+                                  "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                                  "param": {
+                                    "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                                    "cellLocations": [
+                                      {
+                                        "SerializeProperty": "='その他作業実績入力 Ver2'!AW23"
+                                      }
+                                    ]
+                                  },
+                                  "value": "見つからない"
+                                },
+                                "CommandList": [
+                                  {
+                                    "$type": "Forguncy.Model.ShowMessageCommand, ServerDesignerCommon",
+                                    "MessageFormula": "この伝票番号は見つかりませんでした。入力した伝票番号に誤りがないか確認してください。\r\n※分からない場合は職制に確認してください※"
+                                  },
+                                  {
+                                    "$type": "Forguncy.Model.SetCellPropertyCommand, ServerDesignerCommon",
+                                    "PropertyItemsList": [
+                                      {
+                                        "TargetCells": {
+                                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                                          "SerializeProperty": "='その他作業実績入力 Ver2'!AA5"
+                                        }
+                                      },
+                                      {
+                                        "TargetCells": {
+                                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                                          "SerializeProperty": "='その他作業実績入力 Ver2'!AA4"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "ID": "73abf86a-7023-475d-994b-9f93ada10147"
+                              }
+                            ]
+                          }
+                        ],
+                        "ID": "803c6c50-e1d8-4aaa-8795-0e6d08066e7b"
+                      }
+                    ]
+                  }
+                ],
+                "ID": "f10c48ef-eb71-44e7-9514-4c21b66a37b8"
               }
             ]
           }
         ]
       }
     },
-    "4,15": {
+    "3,33": {
+      "CellType": {
+        "$type": "Forguncy.ButtonCellType, ServerDesignerCommon",
+        "CommandList": [
+          {
+            "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+            "ConditionAndCommandPairList": [
+              {
+                "Condition": {
+                  "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                  "param": {
+                    "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                    "cellLocations": [
+                      {
+                        "SerializeProperty": "='その他作業実績入力 Ver2'!BB15"
+                      }
+                    ]
+                  },
+                  "compareType": 1
+                },
+                "CommandList": [
+                  {
+                    "$type": "Forguncy.Model.SetCellPropertyCommand, ServerDesignerCommon",
+                    "PropertyItemsList": [
+                      {
+                        "TargetCells": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "=#REF!"
+                        },
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!BB13"
+                        }
+                      },
+                      {
+                        "TargetCells": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "=#REF!"
+                        },
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!BB14"
+                        }
+                      },
+                      {
+                        "TargetCells": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!B5"
+                        },
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!BB12"
+                        }
+                      },
+                      {
+                        "TargetCells": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!Z5"
+                        },
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!BB15"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "ID": "faf260ec-7f35-4678-b937-7fafd88e91df"
+              },
+              {
+                "CommandList": [
+                  {
+                    "$type": "Forguncy.Model.ShowMessageCommand, ServerDesignerCommon",
+                    "MessageFormula": "QRコードを正しく読み取れませんでした"
+                  }
+                ],
+                "ID": "c2fcde9e-6346-4842-b5ac-ab05b8473e75"
+              }
+            ],
+            "Comments": "手動テストの際に使用した条件分岐。手動に戻す時はこの中のコマンドはこのコマンド以外を無効化にして、AL5の全コマンド無効化にする。",
+            "Disabled": true
+          },
+          {
+            "$type": "Forguncy.Model.SetCellPropertyCommand, ServerDesignerCommon",
+            "PropertyItemsList": [
+              {
+                "TargetCells": {
+                  "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                  "SerializeProperty": "='その他作業実績入力 Ver2'!AA6"
+                }
+              },
+              {
+                "TargetCells": {
+                  "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                  "SerializeProperty": "='その他作業実績入力 Ver2'!AA4"
+                }
+              },
+              {
+                "TargetCells": {
+                  "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                  "SerializeProperty": "='その他作業実績入力 Ver2'!AA5"
+                }
+              },
+              {
+                "TargetCells": {
+                  "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                  "SerializeProperty": "='その他作業実績入力 Ver2'!P6"
+                }
+              },
+              {
+                "TargetCells": {
+                  "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                  "SerializeProperty": "='その他作業実績入力 Ver2'!F4"
+                }
+              }
+            ]
+          },
+          {
+            "$type": "SetFocusCommand.SetFocusCommand, SetFocusCommand",
+            "TargetCell": {
+              "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+              "SerializeProperty": "='その他作業実績入力 Ver2'!AA6"
+            }
+          }
+        ],
+        "Text": "QR読取",
+        "TemplateKey": "_RS_Normal_Style2"
+      }
+    },
+    "4,5": {
       "CellType": {
         "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
         "SelectOnly": false,
@@ -375,7 +874,7 @@
                 },
                 "Value": {
                   "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                  "SerializeProperty": "='その他作業実績入力 Ver2'!P5"
+                  "SerializeProperty": "='その他作業実績入力 Ver2'!F5"
                 }
               }
             },
@@ -388,7 +887,7 @@
               {
                 "TargetCells": {
                   "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                  "SerializeProperty": "='その他作業実績入力 Ver2'!P5"
+                  "SerializeProperty": "='その他作業実績入力 Ver2'!F5"
                 },
                 "Value": {
                   "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -425,7 +924,7 @@
                 },
                 "Value": {
                   "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                  "SerializeProperty": "='その他作業実績入力 Ver2'!P5"
+                  "SerializeProperty": "='その他作業実績入力 Ver2'!F5"
                 }
               },
               "NullFormulaValueQueryPolicy": 0
@@ -438,11 +937,83 @@
               {
                 "TargetCells": {
                   "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                  "SerializeProperty": "='その他作業実績入力 Ver2'!F5"
+                  "SerializeProperty": "='その他作業実績入力 Ver2'!P5"
                 },
                 "Value": {
                   "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
                   "SerializeProperty": "='その他作業実績入力 Ver2'!主工程"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "4,15": {
+      "CellType": {
+        "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
+        "SelectOnly": false,
+        "ValidateItem": true,
+        "MaxDropDownItemCount": 10,
+        "TemplateKey": "_RS_LightLine_Translucent_SmallRoundCorner_Normal1",
+        "IsBounding": true,
+        "DataSource": "ymia_m_seisan_kouteigroup",
+        "ValueColumnBindingInfo": {
+          "TableName": "ymia_m_seisan_kouteigroup",
+          "ColumnName": "工程コード",
+          "GUID": "5533134d-093d-48c9-af40-c4db0bb9a157"
+        },
+        "DisplayColumnBindingInfo": {
+          "TableName": "ymia_m_seisan_kouteigroup",
+          "ColumnName": "グループ",
+          "GUID": "1983ae5a-6384-4ed1-9d8b-2aa3e5d96ab5"
+        },
+        "DropDownSubItems": [
+          {
+            "GUID": "7861a71f66dc4562b95b048be40ff6bb",
+            "BindingInfo": {
+              "TableName": "ymia_m_seisan_kouteigroup",
+              "ColumnName": "工程コード",
+              "GUID": "97ed85d2-96d7-43a7-9d32-022b31925426"
+            },
+            "ColumnName": "工程コード"
+          },
+          {
+            "GUID": "9a06e8f2b2f9432888a0eb6acc5e5797",
+            "BindingInfo": {
+              "TableName": "ymia_m_seisan_kouteigroup",
+              "ColumnName": "工程コード",
+              "GUID": "63236a34-770d-41a7-acd1-4af159542214",
+              "RelationBinding": {
+                "RelatedTable": "mkoteiname",
+                "RelatedColumn": "KOTEI_CODE",
+                "DisplayColumn": "KOTEI_NAME"
+              }
+            },
+            "ColumnName": "工程名"
+          },
+          {
+            "GUID": "1a6df6046b654896b31faed742e8a338",
+            "BindingInfo": {
+              "TableName": "ymia_m_seisan_kouteigroup",
+              "ColumnName": "グループ",
+              "GUID": "40107618-0de4-42c2-b38d-2d2f865c8598"
+            },
+            "ColumnName": "グループ"
+          }
+        ],
+        "CommandList": [
+          {
+            "$type": "Forguncy.Model.SetCellPropertyCommand, ServerDesignerCommon",
+            "PropertyItemsList": [
+              {
+                "TargetCells": {
+                  "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                  "SerializeProperty": "='その他作業実績入力 Ver2'!AU3"
+                },
+                "Value": {
+                  "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                  "SerializeProperty": "='その他作業実績入力 Ver2'!P5"
                 }
               }
             ]
@@ -475,6 +1046,108 @@
         "WaterMark": "分"
       }
     },
+    "5,26": {
+      "CellType": {
+        "$type": "Forguncy.TextCellType, ServerDesignerCommon",
+        "SavedValidators": [
+          {
+            "$type": "Forguncy.CellTypes.Models.UniqueValidadator, ServerDesignerCommon"
+          }
+        ],
+        "TemplateKey": "_RS_LightLine_Translucent_SmallRoundCorner_Normal1",
+        "CommandList": [
+          {
+            "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+            "ConditionAndCommandPairList": [
+              {
+                "Condition": {
+                  "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                  "param": {
+                    "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                    "cellLocations": [
+                      {
+                        "SerializeProperty": "='その他作業実績入力 Ver2'!AW17"
+                      }
+                    ]
+                  },
+                  "value": "X9901"
+                },
+                "CommandList": [
+                  {
+                    "$type": "Forguncy.Model.SetCellPropertyCommand, ServerDesignerCommon",
+                    "PropertyItemsList": [
+                      {
+                        "TargetCells": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!AA4"
+                        },
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!AW12"
+                        }
+                      },
+                      {
+                        "TargetCells": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!AA5"
+                        },
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!AW15"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "ID": "c1c19b7f-83e1-4e7c-b39a-edec65375eab"
+              },
+              {
+                "Condition": {
+                  "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                  "param": {
+                    "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                    "cellLocations": [
+                      {
+                        "SerializeProperty": "='その他作業実績入力 Ver2'!AW17"
+                      }
+                    ]
+                  },
+                  "value": "X9901以外"
+                },
+                "CommandList": [
+                  {
+                    "$type": "Forguncy.Model.ShowMessageCommand, ServerDesignerCommon",
+                    "MessageFormula": "このQRは工程コード X9901 の伝票ではありません。\r\n入力するページを間違えていませんか？"
+                  }
+                ],
+                "ID": "416f2545-2527-4259-9863-ea7a62a67527"
+              },
+              {
+                "Condition": {
+                  "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                  "param": {
+                    "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                    "cellLocations": [
+                      {
+                        "SerializeProperty": "='その他作業実績入力 Ver2'!AW17"
+                      }
+                    ]
+                  },
+                  "value": "形式エラー"
+                },
+                "CommandList": [
+                  {
+                    "$type": "Forguncy.Model.ShowMessageCommand, ServerDesignerCommon",
+                    "MessageFormula": "QRコードを正しく読み取れませんでした。\r\nQRラベルの中身に誤りがある可能性が高い為、読み取って表示されるQRデータを確認してください。\r\n※分からない場合は職制に確認してください※"
+                  }
+                ],
+                "ID": "bd38273b-5f37-4395-abca-d3702a51c65c"
+              }
+            ]
+          }
+        ]
+      }
+    },
     "7,1": {
       "CellType": {
         "$type": "Forguncy.ButtonCellType, ServerDesignerCommon",
@@ -504,7 +1177,7 @@
                         "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
                         "cellLocations": [
                           {
-                            "SerializeProperty": "='その他作業実績入力 Ver2'!F5"
+                            "SerializeProperty": "='その他作業実績入力 Ver2'!P5"
                           }
                         ]
                       },
@@ -517,6 +1190,30 @@
                         "cellLocations": [
                           {
                             "SerializeProperty": "='その他作業実績入力 Ver2'!P6"
+                          }
+                        ]
+                      },
+                      "compareType": 1
+                    },
+                    {
+                      "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                      "param": {
+                        "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                        "cellLocations": [
+                          {
+                            "SerializeProperty": "='その他作業実績入力 Ver2'!AA4"
+                          }
+                        ]
+                      },
+                      "compareType": 1
+                    },
+                    {
+                      "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                      "param": {
+                        "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                        "cellLocations": [
+                          {
+                            "SerializeProperty": "='その他作業実績入力 Ver2'!AA5"
                           }
                         ]
                       },
@@ -541,14 +1238,14 @@
                         "Column": "工程コード",
                         "Value": {
                           "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                          "SerializeProperty": "='その他作業実績入力 Ver2'!F5"
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!P5"
                         }
                       },
                       {
                         "Column": "社員コード",
                         "Value": {
                           "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                          "SerializeProperty": "='その他作業実績入力 Ver2'!P5"
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!F5"
                         }
                       },
                       {
@@ -564,6 +1261,20 @@
                           "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
                           "SerializeProperty": "='その他作業実績入力 Ver2'!P6"
                         }
+                      },
+                      {
+                        "Column": "Remacs",
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!AA5"
+                        }
+                      },
+                      {
+                        "Column": "伝票番号",
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='その他作業実績入力 Ver2'!AA4"
+                        }
                       }
                     ]
                   },
@@ -573,7 +1284,7 @@
                     "UpdateType": 3
                   }
                 ],
-                "ID": "e33dfda1-0201-48b4-a562-d545f5c57cda"
+                "ID": "0f505585-1bed-415f-a670-2fe01d53fc06"
               },
               {
                 "CommandList": [
@@ -582,7 +1293,7 @@
                     "MessageFormula": "未入力項目があります！"
                   }
                 ],
-                "ID": "f9a05dca-ea8b-44d5-9a39-ffdf99aa6ffe"
+                "ID": "1d736d95-343a-4377-9dfc-667caad25a1a"
               }
             ]
           }
@@ -610,7 +1321,7 @@
           "ColumnBindingInfo": {
             "TableName": "ymia_t_seisan_jissekielse",
             "ColumnName": "日付",
-            "GUID": "0015518e-d194-48f0-8c55-ed9e0a891971"
+            "GUID": "0852d5c4-79c8-4174-a021-f5c7ebcffb5b"
           },
           "Value": {
             "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -659,13 +1370,13 @@
         "GUID": "392fa6e6-f682-4568-94e9-bfe6349fea9a"
       }
     },
-    "11,18": {
+    "11,16": {
       "NameUsedInJavaScript": "社員コード",
       "TotalRowSetting": {},
       "BindingInfo": {
         "TableName": "ymia_t_seisan_jissekielse",
         "ColumnName": "社員コード",
-        "GUID": "6efc765b-c3c0-4160-ae09-21930ad857d8"
+        "GUID": "9a20c65d-99b3-4fdb-b8b9-29223b76f54d"
       },
       "CellType": {
         "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
@@ -775,7 +1486,7 @@
                 },
                 "Value": {
                   "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                  "SerializeProperty": "='その他作業実績入力 Ver2'!S12"
+                  "SerializeProperty": "='その他作業実績入力 Ver2'!Q12"
                 }
               },
               "NullFormulaValueQueryPolicy": 0
@@ -823,13 +1534,13 @@
         "IgnoreBlank": false
       }
     },
-    "11,24": {
+    "11,20": {
       "NameUsedInJavaScript": "工程コード",
       "TotalRowSetting": {},
       "BindingInfo": {
         "TableName": "ymia_t_seisan_jissekielse",
         "ColumnName": "工程コード",
-        "GUID": "d3187927-c6ec-4895-8a60-2f8e4f3478ca"
+        "GUID": "419d4186-c482-46b4-ba14-e575c0f27365"
       },
       "CellType": {
         "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
@@ -885,7 +1596,7 @@
         "IgnoreBlank": false
       }
     },
-    "11,32": {
+    "11,26": {
       "NameUsedInJavaScript": "日付",
       "TotalRowSetting": {},
       "BindingInfo": {
@@ -894,7 +1605,7 @@
         "GUID": "c8618dc8-8f83-4a10-847a-0f1514878f64"
       }
     },
-    "11,38": {
+    "11,30": {
       "NameUsedInJavaScript": "作業時間",
       "TotalRowSetting": {
         "FormulaType": 5
@@ -903,6 +1614,23 @@
         "TableName": "ymia_t_seisan_jissekielse",
         "ColumnName": "作業時間",
         "GUID": "51e6bb9f-52ae-43ce-80f7-d73b7a02121e"
+      }
+    },
+    "11,34": {
+      "NameUsedInJavaScript": "Remacs",
+      "TotalRowSetting": {},
+      "BindingInfo": {
+        "TableName": "ymia_t_seisan_jissekielse",
+        "ColumnName": "工程コード_Remacs用",
+        "GUID": "960e606f-bf88-484e-89b6-f65c8fd1745b"
+      }
+    },
+    "11,38": {
+      "NameUsedInJavaScript": "伝票番号",
+      "BindingInfo": {
+        "TableName": "ymia_t_seisan_jissekielse",
+        "ColumnName": "伝票番号",
+        "GUID": "cbecbd9a-db31-469a-9237-80c3a84b841c"
       }
     },
     "11,42": {
@@ -949,7 +1677,7 @@
               "DisplayName": "作業時間",
               "ColumnCell": {
                 "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                "SerializeProperty": "='その他作業実績入力 Ver2'!AM12"
+                "SerializeProperty": "='その他作業実績入力 Ver2'!AE12"
               },
               "Format": "#,##0",
               "Aggregator": 0,
@@ -969,28 +1697,28 @@
               "DatabaseColumnName": "工程コード",
               "ColumnCell": {
                 "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                "SerializeProperty": "='その他作業実績入力 Ver2'!Y12"
+                "SerializeProperty": "='その他作業実績入力 Ver2'!U12"
               }
             },
             {
               "DatabaseColumnName": "社員コード",
               "ColumnCell": {
                 "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                "SerializeProperty": "='その他作業実績入力 Ver2'!S12"
+                "SerializeProperty": "='その他作業実績入力 Ver2'!Q12"
               }
             },
             {
               "DatabaseColumnName": "日付",
               "ColumnCell": {
                 "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                "SerializeProperty": "='その他作業実績入力 Ver2'!AG12"
+                "SerializeProperty": "='その他作業実績入力 Ver2'!AA12"
               }
             },
             {
               "DatabaseColumnName": "作業時間",
               "ColumnCell": {
                 "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                "SerializeProperty": "='その他作業実績入力 Ver2'!AM12"
+                "SerializeProperty": "='その他作業実績入力 Ver2'!AE12"
               }
             },
             {
@@ -1093,7 +1821,7 @@
                     "PageName": "目次"
                   }
                 ],
-                "ID": "62ecfccb-120e-4f80-a406-5423a435a7cc"
+                "ID": "40cf5e38-d682-42f1-b98b-7f5a92ff4320"
               },
               {
                 "CommandList": [
@@ -1101,7 +1829,7 @@
                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                   }
                 ],
-                "ID": "f871315a-e682-4810-ab2c-06d67ab43384"
+                "ID": "95ef3f75-acbb-4cba-a999-1a7b185e452c"
               }
             ]
           }
@@ -1161,7 +1889,7 @@
                     ]
                   }
                 ],
-                "ID": "419179ab-049f-488f-be6e-6005d208a765"
+                "ID": "5c8090ad-0fb7-473e-99fc-45d0628c63f3"
               }
             ]
           }
@@ -1263,6 +1991,27 @@
         "BorderRight": 0
       },
       {
+        "Background": 8,
+        "FontFamily": 3,
+        "FontSize": 12.0,
+        "VerticalAlignment": 9,
+        "BorderBottom": 0,
+        "BorderTop": 0,
+        "BorderLeft": 0,
+        "BorderRight": 0
+      },
+      {
+        "FontFamily": 3,
+        "Formatter": 10,
+        "BorderBottom": 0,
+        "BorderTop": 0,
+        "BorderLeft": 0
+      },
+      {
+        "FontFamily": 3,
+        "Formatter": 5
+      },
+      {
         "FontFamily": 3,
         "FontWeight": 6,
         "Foreground": 4,
@@ -1272,20 +2021,6 @@
         "FontFamily": 3,
         "FontWeight": 6,
         "Foreground": 4
-      },
-      {
-        "FontFamily": 3,
-        "BorderBottom": 0,
-        "BorderLeft": 0
-      },
-      {
-        "FontFamily": 3,
-        "BorderBottom": 0
-      },
-      {
-        "FontFamily": 3,
-        "BorderBottom": 0,
-        "BorderRight": 0
       },
       {
         "Background": 0,
@@ -1301,27 +2036,24 @@
         "BorderRight": 0
       },
       {
+        "FontFamily": 3,
+        "BorderBottom": 0,
+        "BorderLeft": 0
+      },
+      {
+        "FontFamily": 3,
         "BorderBottom": 0
       },
       {
+        "FontFamily": 3,
         "BorderBottom": 0,
         "BorderRight": 0
       },
       {
+        "Background": 11,
         "FontFamily": 3,
-        "BorderBottom": 0,
-        "BorderTop": 0
-      },
-      {
-        "FontFamily": 3,
-        "BorderBottom": 0,
-        "BorderTop": 0,
-        "BorderRight": 0
-      },
-      {
-        "FontFamily": 3,
-        "Formatter": 8,
-        "HorizontalAlignment": 9,
+        "FontSize": 12.0,
+        "VerticalAlignment": 9,
         "BorderBottom": 0,
         "BorderTop": 0,
         "BorderLeft": 0,
@@ -1329,18 +2061,71 @@
       },
       {
         "FontFamily": 3,
-        "FontSize": 14.666666666666666,
+        "BorderBottom": 0,
+        "BorderTop": 0
+      },
+      {
+        "FontFamily": 3,
+        "BorderBottom": 0,
+        "BorderTop": 0,
+        "BorderRight": 0
+      },
+      {
+        "FontFamily": 3,
         "Formatter": 10,
-        "HorizontalAlignment": 11,
+        "HorizontalAlignment": 12,
+        "BorderBottom": 0,
+        "BorderTop": 0,
+        "BorderLeft": 0,
+        "BorderRight": 0
+      },
+      {
+        "Background": 13,
+        "FontFamily": 3,
+        "FontSize": 12.0,
+        "VerticalAlignment": 9,
+        "BorderBottom": 0,
+        "BorderTop": 0,
+        "BorderLeft": 0,
+        "BorderRight": 0
+      },
+      {
+        "FontFamily": 3,
+        "BorderTop": 0,
+        "BorderLeft": 0
+      },
+      {
+        "FontFamily": 3,
+        "BorderTop": 0
+      },
+      {
+        "FontFamily": 3,
+        "BorderTop": 0,
+        "BorderRight": 0
+      },
+      {
+        "FontSize": 13.333333333333332
+      },
+      {
+        "FontFamily": 3,
+        "FontSize": 13.333333333333332
+      },
+      {
+        "FontFamily": 3,
+        "FontSize": 13.333333333333332,
+        "Formatter": 14,
+        "HorizontalAlignment": 15,
         "ShrinkToFit": true
       },
       {
         "FontFamily": 3,
-        "Formatter": 12,
-        "HorizontalAlignment": 9
+        "Formatter": 16,
+        "HorizontalAlignment": 12
       },
       {
         "FontFamily": 3,
+        "FontSize": 10.666666666666666,
+        "BorderBottom": 0,
         "BorderTop": 0,
         "BorderLeft": 0
       },
@@ -1360,6 +2145,13 @@
       {
         "BorderBottom": 0,
         "BorderLeft": 0
+      },
+      {
+        "BorderBottom": 0
+      },
+      {
+        "BorderBottom": 0,
+        "BorderRight": 0
       },
       {
         "FontFamily": 3,
@@ -1377,8 +2169,12 @@
         "[AUTO]General",
         "Bold",
         "black",
+        "#FF93FF9E",
+        "Bottom",
         "@",
+        "Accent 4 80",
         "Right",
+        "Accent 1 80",
         "yyyy/m/d",
         "Center",
         "#,##0"
@@ -1431,13 +2227,18 @@
       "3,18": 11,
       "3,19": 11,
       "3,20": 11,
+      "3,22": 12,
+      "3,23": 9,
+      "3,24": 9,
+      "3,25": 9,
+      "3,26": 13,
+      "3,27": 6,
+      "3,28": 6,
+      "3,29": 6,
+      "3,30": 6,
+      "3,31": 7,
       "3,32": 2,
-      "3,33": 2,
-      "3,34": 2,
-      "3,35": 2,
-      "3,36": 2,
-      "3,37": 2,
-      "3,38": 2,
+      "3,33": 14,
       "3,39": 2,
       "3,40": 2,
       "3,41": 2,
@@ -1445,45 +2246,48 @@
       "3,43": 2,
       "3,44": 2,
       "3,45": 2,
-      "3,46": 12,
-      "3,47": 13,
-      "3,48": 13,
-      "3,49": 13,
-      "3,50": 13,
-      "3,51": 13,
-      "3,52": 13,
+      "3,46": 15,
+      "3,47": 16,
+      "3,48": 16,
+      "3,49": 16,
+      "3,50": 16,
+      "3,51": 16,
+      "3,52": 16,
       "3,53": 2,
       "3,54": 2,
       "3,62": 2,
       "3,63": 2,
-      "4,1": 8,
-      "4,2": 9,
-      "4,3": 9,
-      "4,4": 9,
-      "4,5": 14,
-      "4,6": 15,
-      "4,7": 15,
-      "4,8": 15,
-      "4,9": 15,
-      "4,10": 16,
-      "4,11": 17,
-      "4,12": 18,
-      "4,13": 18,
-      "4,14": 18,
-      "4,15": 14,
-      "4,16": 19,
-      "4,17": 19,
-      "4,18": 19,
-      "4,19": 19,
-      "4,20": 20,
-      "4,31": 2,
+      "4,1": 17,
+      "4,2": 18,
+      "4,3": 18,
+      "4,4": 18,
+      "4,5": 19,
+      "4,6": 20,
+      "4,7": 20,
+      "4,8": 20,
+      "4,9": 20,
+      "4,10": 21,
+      "4,11": 8,
+      "4,12": 9,
+      "4,13": 9,
+      "4,14": 9,
+      "4,15": 19,
+      "4,16": 20,
+      "4,17": 20,
+      "4,18": 20,
+      "4,19": 20,
+      "4,20": 21,
+      "4,22": 22,
+      "4,23": 9,
+      "4,24": 9,
+      "4,25": 9,
+      "4,26": 10,
+      "4,27": 6,
+      "4,28": 6,
+      "4,29": 6,
+      "4,30": 6,
+      "4,31": 7,
       "4,32": 2,
-      "4,33": 2,
-      "4,34": 2,
-      "4,35": 2,
-      "4,36": 2,
-      "4,37": 2,
-      "4,38": 2,
       "4,39": 2,
       "4,40": 2,
       "4,41": 2,
@@ -1491,13 +2295,13 @@
       "4,43": 2,
       "4,44": 2,
       "4,45": 2,
-      "4,46": 12,
-      "4,47": 13,
-      "4,48": 13,
-      "4,49": 13,
-      "4,50": 13,
-      "4,51": 13,
-      "4,52": 13,
+      "4,46": 15,
+      "4,47": 16,
+      "4,48": 16,
+      "4,49": 16,
+      "4,50": 16,
+      "4,51": 16,
+      "4,52": 16,
       "4,53": 2,
       "4,54": 2,
       "4,62": 2,
@@ -1507,29 +2311,32 @@
       "5,3": 9,
       "5,4": 9,
       "5,5": 10,
-      "5,6": 21,
-      "5,7": 21,
-      "5,8": 21,
-      "5,9": 21,
-      "5,10": 22,
+      "5,6": 23,
+      "5,7": 23,
+      "5,8": 23,
+      "5,9": 23,
+      "5,10": 24,
       "5,11": 8,
       "5,12": 9,
       "5,13": 9,
       "5,14": 9,
-      "5,15": 23,
+      "5,15": 25,
       "5,16": 9,
       "5,17": 9,
       "5,18": 9,
       "5,19": 9,
       "5,20": 9,
-      "5,31": 2,
+      "5,22": 26,
+      "5,23": 9,
+      "5,24": 9,
+      "5,25": 9,
+      "5,26": 13,
+      "5,27": 6,
+      "5,28": 6,
+      "5,29": 6,
+      "5,30": 6,
+      "5,31": 7,
       "5,32": 2,
-      "5,33": 2,
-      "5,34": 2,
-      "5,35": 2,
-      "5,36": 2,
-      "5,37": 2,
-      "5,38": 2,
       "5,39": 2,
       "5,40": 2,
       "5,41": 2,
@@ -1555,26 +2362,6 @@
       "5,61": 2,
       "5,62": 2,
       "5,63": 2,
-      "6,1": 2,
-      "6,2": 2,
-      "6,3": 2,
-      "6,4": 2,
-      "6,5": 2,
-      "6,6": 2,
-      "6,7": 2,
-      "6,8": 2,
-      "6,9": 2,
-      "6,10": 2,
-      "6,11": 2,
-      "6,12": 2,
-      "6,13": 2,
-      "6,14": 2,
-      "6,15": 2,
-      "6,16": 2,
-      "6,17": 2,
-      "6,18": 2,
-      "6,19": 2,
-      "6,20": 2,
       "6,21": 2,
       "6,22": 2,
       "6,23": 2,
@@ -1668,16 +2455,16 @@
       "8,24": 2,
       "8,42": 2,
       "8,43": 2,
-      "8,44": 2,
-      "8,45": 2,
-      "8,46": 2,
-      "8,47": 2,
-      "8,48": 2,
-      "8,49": 2,
-      "8,50": 2,
-      "8,51": 2,
-      "8,52": 2,
-      "8,53": 2,
+      "8,44": 27,
+      "8,45": 28,
+      "8,46": 28,
+      "8,47": 28,
+      "8,48": 27,
+      "8,49": 28,
+      "8,50": 28,
+      "8,51": 28,
+      "8,52": 28,
+      "8,53": 29,
       "8,54": 2,
       "8,55": 2,
       "8,56": 2,
@@ -1688,7 +2475,7 @@
       "8,61": 2,
       "8,62": 2,
       "8,63": 2,
-      "9,1": 12,
+      "9,1": 15,
       "9,2": 2,
       "9,3": 2,
       "9,4": 2,
@@ -1731,34 +2518,207 @@
       "9,41": 2,
       "9,42": 2,
       "9,43": 2,
+      "9,44": 27,
+      "9,45": 28,
+      "9,46": 28,
+      "9,47": 28,
+      "9,48": 27,
+      "9,49": 28,
+      "9,50": 28,
+      "9,51": 28,
+      "9,52": 28,
+      "9,53": 29,
+      "10,16": 2,
+      "10,17": 2,
       "10,18": 2,
+      "10,19": 2,
+      "10,20": 2,
+      "10,21": 2,
+      "10,22": 2,
+      "10,23": 2,
       "10,24": 2,
+      "10,25": 2,
+      "10,26": 2,
+      "10,27": 2,
+      "10,28": 2,
+      "10,29": 2,
+      "10,30": 2,
+      "10,31": 2,
+      "10,32": 2,
+      "10,33": 2,
       "10,43": 2,
+      "10,44": 27,
+      "10,45": 28,
+      "10,46": 28,
+      "10,47": 28,
+      "10,48": 27,
+      "10,49": 28,
+      "10,50": 28,
+      "10,51": 28,
+      "10,52": 28,
+      "10,53": 29,
+      "11,1": 30,
+      "11,16": 31,
+      "11,17": 2,
       "11,18": 2,
+      "11,19": 2,
+      "11,20": 31,
+      "11,21": 2,
+      "11,22": 2,
+      "11,23": 2,
       "11,24": 2,
-      "11,32": 24,
+      "11,25": 2,
+      "11,26": 32,
+      "11,27": 2,
+      "11,28": 2,
+      "11,29": 2,
+      "11,30": 33,
+      "11,31": 2,
+      "11,32": 2,
       "11,33": 2,
-      "11,34": 2,
-      "11,35": 2,
-      "11,36": 2,
-      "11,37": 2,
-      "11,38": 25,
-      "11,39": 2,
-      "11,40": 2,
-      "11,41": 2,
       "11,43": 2,
+      "11,44": 27,
+      "11,45": 28,
+      "11,46": 28,
+      "11,47": 28,
+      "11,48": 27,
+      "11,49": 28,
+      "11,50": 28,
+      "11,51": 28,
+      "11,52": 28,
+      "11,53": 29,
       "12,43": 2,
+      "12,44": 27,
+      "12,45": 28,
+      "12,46": 28,
+      "12,47": 28,
+      "12,48": 27,
+      "12,49": 28,
+      "12,50": 28,
+      "12,51": 28,
+      "12,52": 28,
+      "12,53": 29,
       "13,43": 2,
+      "13,44": 27,
+      "13,45": 28,
+      "13,46": 28,
+      "13,47": 28,
+      "13,48": 27,
+      "13,49": 28,
+      "13,50": 28,
+      "13,51": 28,
+      "13,52": 28,
+      "13,53": 29,
       "14,43": 2,
+      "14,44": 10,
+      "14,45": 23,
+      "14,46": 23,
+      "14,47": 23,
+      "14,48": 10,
+      "14,49": 23,
+      "14,50": 23,
+      "14,51": 23,
+      "14,52": 23,
+      "14,53": 24,
       "15,43": 2,
+      "15,44": 2,
+      "15,45": 2,
+      "15,46": 2,
+      "15,47": 2,
+      "15,48": 2,
+      "15,49": 2,
+      "15,50": 2,
+      "15,51": 2,
+      "15,52": 2,
+      "15,53": 2,
       "16,43": 2,
+      "16,44": 10,
+      "16,45": 23,
+      "16,46": 23,
+      "16,47": 23,
+      "16,48": 10,
+      "16,49": 23,
+      "16,50": 23,
+      "16,51": 23,
+      "16,52": 23,
+      "16,53": 24,
       "17,43": 2,
+      "17,44": 2,
+      "17,45": 2,
+      "17,46": 2,
+      "17,47": 2,
+      "17,48": 2,
+      "17,49": 2,
+      "17,50": 2,
+      "17,51": 2,
+      "17,52": 2,
+      "17,53": 2,
       "18,43": 2,
+      "18,44": 34,
+      "18,45": 23,
+      "18,46": 23,
+      "18,47": 23,
+      "18,48": 10,
+      "18,49": 23,
+      "18,50": 23,
+      "18,51": 23,
+      "18,52": 23,
+      "18,53": 24,
       "19,43": 2,
+      "19,44": 34,
+      "19,45": 23,
+      "19,46": 23,
+      "19,47": 23,
+      "19,48": 10,
+      "19,49": 23,
+      "19,50": 23,
+      "19,51": 23,
+      "19,52": 23,
+      "19,53": 24,
       "20,43": 2,
+      "20,44": 34,
+      "20,45": 23,
+      "20,46": 23,
+      "20,47": 23,
+      "20,48": 10,
+      "20,49": 23,
+      "20,50": 23,
+      "20,51": 23,
+      "20,52": 23,
+      "20,53": 24,
       "21,43": 2,
+      "21,44": 34,
+      "21,45": 23,
+      "21,46": 23,
+      "21,47": 23,
+      "21,48": 10,
+      "21,49": 23,
+      "21,50": 23,
+      "21,51": 23,
+      "21,52": 23,
+      "21,53": 24,
       "22,43": 2,
+      "22,44": 34,
+      "22,45": 23,
+      "22,46": 23,
+      "22,47": 23,
+      "22,48": 10,
+      "22,49": 23,
+      "22,50": 23,
+      "22,51": 23,
+      "22,52": 23,
+      "22,53": 24,
       "23,43": 2,
+      "23,44": 34,
+      "23,45": 23,
+      "23,46": 23,
+      "23,47": 23,
+      "23,48": 10,
+      "23,49": 23,
+      "23,50": 23,
+      "23,51": 23,
+      "23,52": 23,
+      "23,53": 24,
       "24,43": 2,
       "25,43": 2,
       "26,43": 2,
@@ -1806,126 +2766,126 @@
       "28,41": 2,
       "28,42": 2,
       "28,43": 2,
-      "29,1": 26,
-      "29,2": 27,
-      "29,3": 27,
-      "29,4": 27,
-      "29,5": 27,
-      "29,6": 27,
-      "29,7": 27,
-      "29,8": 27,
-      "29,9": 27,
-      "29,10": 27,
-      "29,11": 27,
-      "29,12": 27,
-      "29,13": 27,
-      "29,14": 27,
-      "29,15": 27,
-      "29,16": 27,
-      "29,17": 27,
-      "29,18": 27,
-      "29,19": 27,
-      "29,20": 27,
-      "29,21": 27,
-      "29,22": 27,
-      "29,23": 27,
-      "29,24": 27,
-      "29,25": 27,
-      "29,26": 27,
-      "29,27": 27,
-      "29,28": 27,
-      "29,29": 27,
-      "29,30": 27,
-      "29,31": 27,
-      "29,32": 27,
-      "29,33": 27,
-      "29,34": 27,
-      "29,35": 27,
-      "29,36": 27,
-      "29,37": 27,
-      "29,38": 27,
-      "29,39": 27,
-      "29,40": 27,
-      "29,41": 28,
+      "29,1": 27,
+      "29,2": 35,
+      "29,3": 35,
+      "29,4": 35,
+      "29,5": 35,
+      "29,6": 35,
+      "29,7": 35,
+      "29,8": 35,
+      "29,9": 35,
+      "29,10": 35,
+      "29,11": 35,
+      "29,12": 35,
+      "29,13": 35,
+      "29,14": 35,
+      "29,15": 35,
+      "29,16": 35,
+      "29,17": 35,
+      "29,18": 35,
+      "29,19": 35,
+      "29,20": 35,
+      "29,21": 35,
+      "29,22": 35,
+      "29,23": 35,
+      "29,24": 35,
+      "29,25": 35,
+      "29,26": 35,
+      "29,27": 35,
+      "29,28": 35,
+      "29,29": 35,
+      "29,30": 35,
+      "29,31": 35,
+      "29,32": 35,
+      "29,33": 35,
+      "29,34": 35,
+      "29,35": 35,
+      "29,36": 35,
+      "29,37": 35,
+      "29,38": 35,
+      "29,39": 35,
+      "29,40": 35,
+      "29,41": 36,
       "29,42": 2,
       "29,43": 2,
-      "30,1": 29,
-      "30,41": 30,
+      "30,1": 37,
+      "30,41": 38,
       "30,42": 2,
       "30,43": 2,
-      "31,1": 29,
-      "31,41": 30,
+      "31,1": 37,
+      "31,41": 38,
       "31,42": 2,
       "31,43": 2,
-      "32,1": 29,
-      "32,41": 30,
+      "32,1": 37,
+      "32,41": 38,
       "32,42": 2,
       "32,43": 2,
-      "33,1": 29,
-      "33,41": 30,
+      "33,1": 37,
+      "33,41": 38,
       "33,42": 2,
       "33,43": 2,
-      "34,1": 29,
-      "34,41": 30,
+      "34,1": 37,
+      "34,41": 38,
       "34,42": 2,
       "34,43": 2,
-      "35,1": 29,
-      "35,41": 30,
+      "35,1": 37,
+      "35,41": 38,
       "35,42": 2,
       "35,43": 2,
-      "36,1": 29,
-      "36,41": 30,
+      "36,1": 37,
+      "36,41": 38,
       "36,42": 2,
       "36,43": 2,
-      "37,1": 29,
-      "37,41": 30,
+      "37,1": 37,
+      "37,41": 38,
       "37,42": 2,
       "37,43": 2,
-      "38,1": 29,
-      "38,41": 30,
+      "38,1": 37,
+      "38,41": 38,
       "38,42": 2,
       "38,43": 2,
-      "39,1": 31,
-      "39,2": 19,
-      "39,3": 19,
-      "39,4": 19,
-      "39,5": 19,
-      "39,6": 19,
-      "39,7": 19,
-      "39,8": 19,
-      "39,9": 19,
-      "39,10": 19,
-      "39,11": 19,
-      "39,12": 19,
-      "39,13": 19,
-      "39,14": 19,
-      "39,15": 19,
-      "39,16": 19,
-      "39,17": 19,
-      "39,18": 19,
-      "39,19": 19,
-      "39,20": 19,
-      "39,21": 19,
-      "39,22": 19,
-      "39,23": 19,
-      "39,24": 19,
-      "39,25": 19,
-      "39,26": 19,
-      "39,27": 19,
-      "39,28": 19,
-      "39,29": 19,
-      "39,30": 19,
-      "39,31": 19,
-      "39,32": 19,
-      "39,33": 19,
-      "39,34": 19,
-      "39,35": 19,
-      "39,36": 19,
-      "39,37": 19,
-      "39,38": 19,
-      "39,39": 19,
-      "39,40": 19,
-      "39,41": 20,
+      "39,1": 39,
+      "39,2": 40,
+      "39,3": 40,
+      "39,4": 40,
+      "39,5": 40,
+      "39,6": 40,
+      "39,7": 40,
+      "39,8": 40,
+      "39,9": 40,
+      "39,10": 40,
+      "39,11": 40,
+      "39,12": 40,
+      "39,13": 40,
+      "39,14": 40,
+      "39,15": 40,
+      "39,16": 40,
+      "39,17": 40,
+      "39,18": 40,
+      "39,19": 40,
+      "39,20": 40,
+      "39,21": 40,
+      "39,22": 40,
+      "39,23": 40,
+      "39,24": 40,
+      "39,25": 40,
+      "39,26": 40,
+      "39,27": 40,
+      "39,28": 40,
+      "39,29": 40,
+      "39,30": 40,
+      "39,31": 40,
+      "39,32": 40,
+      "39,33": 40,
+      "39,34": 40,
+      "39,35": 40,
+      "39,36": 40,
+      "39,37": 40,
+      "39,38": 40,
+      "39,39": 40,
+      "39,40": 40,
+      "39,41": 41,
       "39,42": 2,
       "39,43": 2,
       "40,1": 2,
@@ -2134,7 +3094,7 @@
       "44,43": 2,
       "46,0": 2,
       "46,42": 2,
-      "47,0": 32,
+      "47,0": 42,
       "47,1": 2,
       "47,2": 2,
       "47,3": 2,
@@ -2142,8 +3102,8 @@
       "47,5": 2,
       "47,6": 2,
       "47,42": 2,
-      "48,0": 32,
-      "49,0": 32
+      "48,0": 42,
+      "49,0": 42
     },
     "SheetStyle": {
       "FontFamily": 3
@@ -2155,11 +3115,7 @@
     "5,5,1,6",
     "5,11,1,4",
     "5,15,1,6",
-    "4,1,1,4",
-    "4,5,1,6",
-    "4,11,1,4",
     "3,5,1,16",
-    "4,15,1,6",
     "7,1,2,20",
     "1,13,1,5",
     "43,31,2,5",
@@ -2168,16 +3124,59 @@
     "29,1,11,41",
     "43,37,2,5",
     "2,46,1,7",
-    "11,1,1,17",
-    "10,1,1,17",
-    "11,18,1,6",
-    "10,18,1,6",
-    "11,24,1,8",
-    "10,24,1,8",
-    "11,32,1,6",
-    "10,32,1,6",
+    "3,22,1,4",
+    "4,22,1,4",
+    "5,22,1,4",
+    "3,26,1,6",
+    "4,26,1,6",
+    "3,33,3,6",
+    "8,44,1,4",
+    "9,44,1,4",
+    "10,44,1,4",
+    "11,44,1,4",
+    "12,44,1,4",
+    "13,44,1,4",
+    "14,44,1,4",
+    "8,48,1,6",
+    "9,48,1,6",
+    "10,48,1,6",
+    "11,48,1,6",
+    "12,48,1,6",
+    "13,48,1,6",
+    "14,48,1,6",
+    "16,44,1,4",
+    "16,48,1,6",
+    "18,44,1,4",
+    "18,48,1,6",
+    "19,44,1,4",
+    "19,48,1,6",
+    "20,44,1,4",
+    "20,48,1,6",
+    "21,44,1,4",
+    "21,48,1,6",
+    "22,44,1,4",
+    "22,48,1,6",
+    "23,44,1,4",
+    "23,48,1,6",
+    "5,26,1,6",
+    "11,1,1,15",
+    "10,1,1,15",
+    "11,16,1,4",
+    "10,16,1,4",
+    "11,20,1,6",
+    "10,20,1,6",
+    "11,26,1,4",
+    "10,26,1,4",
+    "11,30,1,4",
+    "10,30,1,4",
+    "11,34,1,4",
+    "10,34,1,4",
     "11,38,1,4",
-    "10,38,1,4"
+    "10,38,1,4",
+    "4,1,1,4",
+    "4,5,1,6",
+    "4,11,1,4",
+    "4,15,1,6"
   ],
   "PageInfo": {
     "$type": "Forguncy.Model.Pages.NormalPage, ServerDesignerCommon",
@@ -2203,4 +3202,4 @@
     "PaperSize": {},
     "Margin": {}
   }
-}//yQqt/FEdudGrTfcjy2/RVghGg4Wct7FSjcIXURJmjHTvUvnyZk9dqsUnkXc2/3mjGpwyRPa7dDCRQKGziOVkWxHjvRdpGSDfhDdNHl8Z17Xi6cCcoILtadMQhLUuYRrpETvexPcPUiTzJayNthlT7D8RPtsFedK346NPzR15oP8dB/UYZqUaNgZ0SjVgbPnxziN6LhCiMRJmFoHXFyPz9fnqOpAkucqZCtbnZjnaYyuI+bQZY4C7WalWP/nmQ35u/sbIv5f5lBC1su7/u87ux/ZNC2LOaIWyhSjj5S1IZkI7t1mQG76gvUv9rue8HXbDE9gHBj/5Y48Ynak2+WTy9s7ITwOMFgAseGgZ7zLL44pIEmWNBBJzj7F8K6VE0Bk820zqLjOAA0PsiP0Z7nOm5N7Lc2/jZkVfchns4HiYkSh1q60aItxs2NBzQ4hJOtonZkhrO5xUk9Y8YIiBwaVTWcExhIvCEJw6jPkVL3zlIM3VwddHOFk+tFnP3gdiMuy8qwownBEuC/gTYpon5s2fY2OQF6jgEA5f+UlQicofkRd39yMA475tO2KnYHRAgsCjD4xwzzFQ2OGiQX9EM5MkMQQgqHyU06+ZZi4SpF46YkpVET2TsB9wNG3t3wrugf50e12izUf/6N37tUfuNwuyqldm5buBmlVm7bHzssOrF+INOrotTdz8NDABW37x3YBNQ5sUnuW3b+7M07gK5gXOMymH+RS3r7Vaevzs6jb+pfHgFfoaaoLg7J1gOHK7Dluxpbmxl/AHOWGlkAuZyJkZSt6mcVvWwLkEWI6mWJw0kazHFZNq7e5sgUW8Gus1yguCoiBx0/Vyw2d7yCB9uEEQ8lOENM8UTn8dcIHJQH3grk2aEfPH5PjNRyVM95wivwuIhCpcbHlmNDE3aC12XvZWCA==|920
+}//adI3sK1DFRDUhhMk7H7pSsaU17CUvBN7EDQYoqIGlLDu9fn2cWlwJaqur5hx2uUrK3ct5Ql8CmJ2CvCoC/oaAueePonDnplLFuzm8YXEg/8n+/9dj59sCDszIgzxFDFFnyH9bY+Q0qE86PbswjP4fBVBpVREt53twojDJY53t/0LvsKOCWX2omQbw1lo0fM6RZZUCL5yevuIq8/urQIKQJhZ3138CSBIKVI1viv2uf9sJjCPKgbO9VltspoxcnYkNM2awNCvcMq84wvv9A0hIXpPZ2A8w7XIrDCqjw6ud1IbIOLkXM1LDRLJQpNx8wlOeGNPKLspHkGKJiJTI3E3YxBlJwZvpAbG7Uq6tXt5pfzavtLuznc+EIf3xU/63kv39hZ509Rti8uYiqwMxAtq5yK7PbOsC6c0v/qLX81LdZOSM/Y/tGeVwWdr3MIvPQKjkBZxJ/pKhbDCZ98ZtCGUo4jGx/pcnaVVfPYVP8L11n7emj8TIel4Usff9MSHGRI9rPTUWRmRUk2K0JnDWuax8FeqVgrqRY1hH/TSGUFCpFjNM+azwvCXCHVlFRxfHr6n85v6f5TmDV+5E2vFMj5xlwBhNgyjOD6qRTA39Jesl6kyPh3q7Fes8oWjYEcEsLuzxptDeWj2GS52sGzHmV3dPYVtEMLVz5l56XQ4XfSJAeSrK/pf5jRGarzuO+xRNXdSenrDtQCWP032656UXHS9ClcCQlqPzLwhIMdza6qGLF9Cv7ib4cCpa4CKNVEUFgITQPGEf4cFkEXQCudy+HN3EXuVApJs72/BZ3QgzGdrh67iJ2h3XeKjS936BD2FAtqcVJ3FAn2Vc/VhQ8cTvlTu2yXNRInB7deRXGjhQjm/3cQKgcLBP/mhn/34Cc4HiFRK0ZaCtvMm1toa3WpdWl3iwQ==|920

@@ -18,7 +18,7 @@
         "CommandList": [
           {
             "$type": "Forguncy.Model.NavigateCommand, ServerDesignerCommon",
-            "PageName": "生産実績入力（バックアップ用）"
+            "PageName": "生産実績入力 ver2"
           }
         ],
         "Text": "生産実績入力",
@@ -60,7 +60,7 @@
         "CommandList": [
           {
             "$type": "Forguncy.Model.NavigateCommand, ServerDesignerCommon",
-            "PageName": "その他有償工事 （バックアップ）"
+            "PageName": "その他有償工事 Ver2"
           }
         ],
         "Text": "その他有償工事実績入力",
@@ -1100,4 +1100,4 @@
     "PaperSize": {},
     "Margin": {}
   }
-}//qBz3m4HhEbn4f7CSx07WgOFlLA5zgMO7serW2a946P/eTThXVFLwjWLdXlsi08pmj6yByCySmaL0g0nlplWz8NommsoneX/qORrdNMNq2x1xQLQLm6kB2NzhSEnQK6QkLrPkFcMc+uimJxFKUmBIatbSoFYKlMLv9G6aAEKlOSUBQOwIC10srJAFikKBlq+p62xGI3EB3mpe9GhU2RrZLK4VY66GN7ZXS5e2v2LzwkAGs54ybWBCwZUFy67b3tjey3fSDRwnwDn8naBPP1Jc37AzEqK2sZt5tJYRYIQPOgMt7cN30znnK9tuyzYTRYHDh1z/qlnuN0k1uRRCz0YiM9DTQ87gf5iBqL+1SWXBGOJIDFHqZNFNtJTDgQik6u+U7pFrpt1B6VJDtK9B1tn9bO3svgR6eSmU4voWg2WJ7jJUEHfKYMpUVTqrEkxP7DFe54/Ymsq3RBc0cHwGCQ2cwGaadlhhKWyfp8ctyAHplzzhJR0/KSKycvOUIq5AY/XPOLqi65QP1/I7VuZyEBBmMY/+OTu8OF1VIEqsMvjs1AiJT6MoRFKl2NlMt7nJhgs58IQhyUs5RV4P7BpbAwIoqudrV1jDeC6t02g8jWFdZ+HUOpc7jJL5u9AcV2yhEi9JPCLt51NiYUHGc+WQgz5kpZGRaR+HdNoJvEvrWaa5soMQHEqLt9lJTzciVLG8flYywHUC/MIfu+Uqqd9hBoQIh1Xz05dPoPfKMDmvL5pDj4W01+9ToxNFUk9PxoBTIaAhkAt7L6Ev8JmnH4GLCG9pVBudn9qKHOUW0LY65rTLPZPIJNI9VQMaFnT0rc7QYl/TuU6VRzPPQnFYCn7roIiH1mdCy1Kf4tNRpjy54NUNsGpJ0g6JnvoBCTphC/AdhZeAf95kv74JwMCXZcJFaoRIuw==|920
+}//RenE/YP+FcigC82A2P0qqYNQSTQazL14sj9CBTDT4bqePNAKpeDOZAonqfkHHgIwisN3l1BtYkiRxfJf3ZvT6Q4F41UHDkveToYz6Id9adC+soontdL0srt2cXLLJ2mDPgK4MF4RhVTQZGf8rGb4VEMczgd42BdTqDum1f2DCLQe3hAt/pChnLMvtDN0uBZQnd+Q4mGw+5wOHcNzNyiplSob/eghxEO28yH2inVU0kpOJRzm++BHB2q6u75EocZkPwyCfng7Baxh4zd9BQHBecBkVVBWGWQcuUi+Mhm/RUkdPwGGZ83jYhXWzUAvz8SqKaFK37JKK2AHOwwKrw+cLo1HpWQXUAV/0q/xrbEKsYUBh8/BWu69lg0Znayl0Ykt16Danq7NHbaYNPXESwTfbPmrcrrl/ucLCekW96H9Vtn2BkThsxtORzTjiP0fukXFHP3umfNlNQkcb+Qs9ELN8o3adBnFtevVb56y4F/U4tRzmavgqPeBQPQZVIhEIPEJ6y7CwcI49jWT/z7J+oA4KQRl5dUrGe16LH50G5f46b+hGZKzEFDt5Rnkn6iofFJyK96VVxMM6wwxohnJh3s+Zcv0sq+WDAZxpXbd+t7Kb3NvwnNaM4WKzHF0MlBSHEG4iOJDqcwJGqIuuSnFWfNZUpBXRMnTSVLaX6jjJSTLTEJ1JcZqEy9zWNJpOLOexp6SE8q9vPBcG+B7iJ/H7zbkzQPtbQ9XaWwTA/Q0vQKkwNU2C67c5D2QvLQURIM1XQ09tojzct7YgjCKuupWdkY3xLbKlQZEMQoq5iBd8ucMmWXBolMM9by+7wNWvEz5QYIjN+lMzXYWqwEd9fMgIxnEcmiNBbhWmlkL+F1ypX/RZG62O5eZW37tZtJizBZbnCwnyhifARK8/Z4d0x7vYB81QQ==|920

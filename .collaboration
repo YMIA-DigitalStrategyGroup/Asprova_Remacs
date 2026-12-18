@@ -41,16 +41,7 @@
   },
   {
     "ModuleName": "Table/ymia_t_seisan_jissekielse",
-    "State": 1,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-12-01T14:37:08.4560962+09:00",
-    "ModuleType": 7,
-    "ToRemoveFiles": [
-      "Tables\\Remacsテーブル(MySQL本番環境)\\作業実績テーブル（Remacs用）\\ymia_t_seisan_jissekielse.json"
-    ]
+    "ModuleType": 7
   },
   {
     "ModuleName": "Table/ymia_t_seisan_jissekikouji",
@@ -70,16 +61,7 @@
   },
   {
     "ModuleName": "Table/ymia_t_seisan_jissekielse_bk",
-    "State": 1,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-12-01T14:37:08.4561047+09:00",
-    "ModuleType": 7,
-    "ToRemoveFiles": [
-      "Tables\\Remacsテーブル(MySQL本番環境)\\バックアップ用テーブル\\ymia_t_seisan_jissekielse_bk.json"
-    ]
+    "ModuleType": 7
   },
   {
     "ModuleName": "Table/ymia_t_seisan_jissekidt_bk",
@@ -159,32 +141,12 @@
   },
   {
     "ModuleName": "TableView/ユーザー情報ビュー",
-    "State": 1,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-11-30T16:09:50.5135593+09:00",
     "ModuleType": 23,
-    "ToRemoveFiles": [
-      "Tables\\ユーザー情報ビュー.json",
-      "ForguncyDB.sqlite3"
-    ],
     "ExclusiveType": 0
   },
   {
     "ModuleName": "Table/T_担当工程マスタ",
-    "State": 1,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-11-30T16:09:50.5135653+09:00",
     "ModuleType": 7,
-    "ToRemoveFiles": [
-      "Tables\\T_担当工程マスタ.json",
-      "ForguncyDB.sqlite3"
-    ],
     "ExclusiveType": 0
   },
   {
@@ -297,17 +259,7 @@
   },
   {
     "ModuleName": "PCPage/目次",
-    "State": 1,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-12-17T15:51:24.9275128+09:00",
-    "ModuleType": 1,
-    "ToRemoveFiles": [
-      "Pages\\目次.json",
-      "Pages\\目次.rd"
-    ]
+    "ModuleType": 1
   },
   {
     "ModuleName": "Pages/★設定確認及び動作確認済み★",
@@ -331,17 +283,7 @@
   },
   {
     "ModuleName": "PCPage/生産実績入力 (Remacs対応)",
-    "State": 4,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-12-17T15:42:22.9516763+09:00",
-    "ModuleType": 1,
-    "ToRemoveFiles": [
-      "Pages\\生産実績情報(舟艇_濾過槽)\\生産実績入力 (Remacs対応).json",
-      "Pages\\生産実績情報(舟艇_濾過槽)\\生産実績入力 (Remacs対応).rd"
-    ]
+    "ModuleType": 1
   },
   {
     "ModuleName": "PCPage/艇種艇番選択 (海洋)",
@@ -417,17 +359,7 @@
   },
   {
     "ModuleName": "MasterPCPage/生産実績入力メニュー",
-    "State": 1,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-12-17T15:47:10.3437696+09:00",
-    "ModuleType": 3,
-    "ToRemoveFiles": [
-      "MasterPages\\生産実績入力メニュー.json",
-      "MasterPages\\生産実績入力メニュー.rd"
-    ]
+    "ModuleType": 3
   },
   {
     "ModuleName": "ServerCommands/※MySQL仕様に変更する必要あり",
@@ -623,31 +555,11 @@
   },
   {
     "ModuleName": "PCPage/生産実績入力 ver2",
-    "State": 1,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-12-17T10:37:43.634362+09:00",
-    "ModuleType": 1,
-    "ToRemoveFiles": [
-      "Pages\\生産実績情報(舟艇_濾過槽)\\生産実績入力 ver2.json",
-      "Pages\\生産実績情報(舟艇_濾過槽)\\生産実績入力 ver2.rd"
-    ]
+    "ModuleType": 1
   },
   {
     "ModuleName": "PCPage/生産実績入力（バックアップ用）",
-    "State": 4,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-12-17T15:42:22.951383+09:00",
-    "ModuleType": 1,
-    "ToRemoveFiles": [
-      "Pages\\生産実績情報(舟艇_濾過槽)\\生産実績入力バックアップ\\生産実績入力（バックアップ用）.json",
-      "Pages\\生産実績情報(舟艇_濾過槽)\\生産実績入力バックアップ\\生産実績入力（バックアップ用）.rd"
-    ]
+    "ModuleType": 1
   },
   {
     "ModuleName": "Pages/海洋実績情報(せんすいくん)※Remacs仕様にする",
@@ -679,17 +591,7 @@
   },
   {
     "ModuleName": "PCPage/生産実績入力 ver2 (バックアップ用)",
-    "State": 4,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-12-17T15:42:22.9510223+09:00",
-    "ModuleType": 1,
-    "ToRemoveFiles": [
-      "Pages\\生産実績情報(舟艇_濾過槽)\\生産実績入力バックアップ\\生産実績入力 ver2 (バックアップ用).json",
-      "Pages\\生産実績情報(舟艇_濾過槽)\\生産実績入力バックアップ\\生産実績入力 ver2 (バックアップ用).rd"
-    ]
+    "ModuleType": 1
   },
   {
     "ModuleName": "PCPage/工程社員マスタ管理 (バックアップ)",
@@ -717,77 +619,23 @@
   },
   {
     "ModuleName": "PCPage/その他作業実績入力 (バックアップ)",
-    "State": 4,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-12-17T15:00:10.8929835+09:00",
-    "ModuleType": 1,
-    "ToRemoveFiles": [
-      "Pages\\その他実績情報(ライン外)\\その他作業実績入力 (バックアップ).json",
-      "Pages\\その他実績情報(ライン外)\\その他作業実績入力 (バックアップ).rd"
-    ]
+    "ModuleType": 1
   },
   {
     "ModuleName": "PCPage/その他作業実績入力 Ver2",
-    "State": 1,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-12-01T16:13:33.4653566+09:00",
-    "ModuleType": 1,
-    "ToRemoveFiles": [
-      "Pages\\その他実績情報(ライン外)\\その他作業実績入力 Ver2.json",
-      "Pages\\その他実績情報(ライン外)\\その他作業実績入力 Ver2.rd"
-    ]
+    "ModuleType": 1
   },
   {
     "ModuleName": "PCPage/その他有償工事 Ver2",
-    "State": 1,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-12-17T14:25:39.6173138+09:00",
-    "ModuleType": 1,
-    "ToRemoveFiles": [
-      "Pages\\その他実績情報(有償工事)\\その他有償工事 Ver2.json",
-      "Pages\\その他実績情報(有償工事)\\その他有償工事 Ver2.rd"
-    ]
+    "ModuleType": 1
   },
   {
     "ModuleName": "PCPage/その他有償工事 （バックアップ）",
-    "State": 4,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-12-17T15:40:25.9573429+09:00",
-    "ModuleType": 1,
-    "ToRemoveFiles": [
-      "Pages\\その他実績情報(有償工事)\\その他有償工事 （バックアップ）.json",
-      "Pages\\その他実績情報(有償工事)\\その他有償工事 （バックアップ）.rd"
-    ]
+    "ModuleType": 1
   },
   {
     "ModuleName": "PCPage/海洋実績入力 (バックアップ)",
     "ModuleType": 1
-  },
-  {
-    "ModuleName": "PCPage/海洋実績入力　Ver2",
-    "State": 2,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-12-17T15:45:51.8431864+09:00",
-    "ModuleType": 1,
-    "ToRemoveFiles": [
-      "Pages\\海洋実績情報(せんすいくん)※Remacs仕様にする\\海洋実績入力　Ver2.json",
-      "Pages\\海洋実績情報(せんすいくん)※Remacs仕様にする\\海洋実績入力　Ver2.rd"
-    ]
   },
   {
     "ModuleName": "Pages/モバイル版実績入力ページ",
@@ -795,17 +643,7 @@
   },
   {
     "ModuleName": "MobilePage/実績入力_モバイル",
-    "State": 1,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-11-30T11:43:12.2024735+09:00",
-    "ModuleType": 2,
-    "ToRemoveFiles": [
-      "Pages\\モバイル版実績入力ページ\\実績入力_モバイル.json",
-      "Pages\\モバイル版実績入力ページ\\実績入力_モバイル.rd"
-    ]
+    "ModuleType": 2
   },
   {
     "ModuleName": "MobilePage/モバイル_生産実績",
@@ -816,30 +654,8 @@
     "ModuleType": 22
   },
   {
-    "ModuleName": "Pages/生産実績情報(舟艇_濾過槽)/生産実績入力バックアップ",
-    "State": 2,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-12-17T15:42:22.9502113+09:00",
-    "ModuleType": 6,
-    "ToRemoveFiles": [
-      "Pages\\生産実績情報(舟艇_濾過槽)\\生産実績入力バックアップ"
-    ]
-  },
-  {
     "ModuleName": "Table/ymia_t_asprova_2remacs2",
-    "State": 1,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-12-01T14:37:08.4560392+09:00",
-    "ModuleType": 7,
-    "ToRemoveFiles": [
-      "Tables\\Remacsテーブル(MySQL本番環境)\\連携テーブル\\ymia_t_asprova_2remacs2.json"
-    ]
+    "ModuleType": 7
   },
   {
     "ModuleName": "MobilePage/モバイル_生産実績 (使わない削除対象)",
@@ -851,17 +667,7 @@
   },
   {
     "ModuleName": "PCPage/QR帳票発行",
-    "State": 1,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-12-17T12:15:40.0393682+09:00",
-    "ModuleType": 1,
-    "ToRemoveFiles": [
-      "Pages\\作業用帳票発行\\QR帳票発行.json",
-      "Pages\\作業用帳票発行\\QR帳票発行.rd"
-    ]
+    "ModuleType": 1
   },
   {
     "ModuleName": "ServerCommands/QR帳票発行",
@@ -894,52 +700,22 @@
   },
   {
     "ModuleName": "MobilePage/モバイル_その他作業",
-    "State": 3,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-11-30T11:42:55.4018615+09:00",
     "ModuleType": 2
   },
   {
     "ModuleName": "Pages/その他実績情報(ライン外)/バックアップ",
-    "State": 3,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-12-17T15:00:10.8930077+09:00",
     "ModuleType": 6
   },
   {
     "ModuleName": "Pages/その他実績情報(有償工事)/バックアップ",
-    "State": 3,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-12-17T15:40:15.8888861+09:00",
     "ModuleType": 6
   },
   {
     "ModuleName": "Pages/生産実績情報(舟艇_濾過槽)/バックアップ",
-    "State": 3,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-12-17T15:42:22.9502155+09:00",
     "ModuleType": 6
   },
   {
     "ModuleName": "PCPage/海洋実績入力　Ver2（作成中...必要なくなるかも）",
-    "State": 3,
-    "LockedBy": {
-      "UserName": "UNITY\\ME023221",
-      "Email": "example@example.com"
-    },
-    "LockDateTime": "2026-12-17T15:47:10.3436208+09:00",
     "ModuleType": 1
   }
 ]

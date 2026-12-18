@@ -88,7 +88,7 @@
                     ]
                   }
                 ],
-                "ID": "f51dfd5a-4180-435e-8a7a-771307afeb7e"
+                "ID": "7bbaf374-7431-42e5-a518-92da4f42fb81"
               },
               {
                 "CommandList": [
@@ -191,7 +191,7 @@
                     ]
                   }
                 ],
-                "ID": "7da151a5-b2bf-4cf2-b831-b4488260fdf8"
+                "ID": "631b64c8-2ac7-42b4-829d-d1865669e31f"
               }
             ]
           }
@@ -276,7 +276,7 @@
         "TemplateKey": "_RS_NewFashionStyle1",
         "Tabs": [
           "モバイル_生産実績",
-          "モバイル_その他作業(使わない)",
+          "モバイル_その他作業",
           "モバイル_特殊工事"
         ],
         "LazyLoading": true,
@@ -368,20 +368,20 @@
   },
   "CustomNames": [
     {
-      "Name": "作業者",
-      "Formula": "実績入力_モバイル!$D$1"
+      "Name": "係数",
+      "Formula": "実績入力_モバイル!$X$2"
     },
     {
       "Name": "工程",
       "Formula": "実績入力_モバイル!$J$1"
     },
     {
-      "Name": "日付",
-      "Formula": "実績入力_モバイル!$R$1"
+      "Name": "作業者",
+      "Formula": "実績入力_モバイル!$D$1"
     },
     {
-      "Name": "係数",
-      "Formula": "実績入力_モバイル!$X$2"
+      "Name": "日付",
+      "Formula": "実績入力_モバイル!$R$1"
     }
   ]
-}//6AcUQ+VqYNSGJO5WBAnZeYlxmaCT3CQPxK6groJfbj9J2+t2ub8SvRvH2r9eBPzw9j8aUujAFblsc4HnYIlxI2PkVILRmOcb+5TXEO8LzP/HZIXgSCgyUY/Uji4oH08Xuu53iEJSgUHhM5r9yEKol55b4kA7UccAzCWM5WrGr/cCugV6aKh7vVuplNZZCy7h7UgZ7+F4InwZ1omHb6UkAB9+p4iTSrFrvg0nAzriKXBszfA2b/E7YeMCQKIj9pG+EvgTQAMYGrSniOAk70dVz+b/R7m+cnSY3yn1Jikx37x8ye1TPri/7GNAZeJCvHrm15Peuz7QgPUz5VWjQhJnatP78Jfq/GJ6UI/MzsAHW724UxNPc4LPeKsDDbB12UBkvfKg1T98HnuuXPLDOcO+uwnImoWW/kmssMk0PZcOooO5uhUL7n7bxxl5N0mwnvl9xC2yyYfOVkUQvwweuaML8cWFzjTAaRkCN5ImmLmTu1pZoyc3YJAZwIhQ8KLP0MRqDm/dGhdqGhfiSKVZSLuSdicaQie4DQH9sOpoHAdFxmo6iLRES0n3fC95ez/Pu+eMflgbfPE4WuIoLcKuvfyukpcLvhLwcqhRhSFfWDRK7/KLtl7v4L4YqQPzgV9cIJB6dMM59cM0Utb1dxx56Qig/3/IYmP6nk07dWY2bucp9ntX16ndCY/9Mj+AolgRShP/1AGQlt8j6mxlsX+RmP2HhNOx1OKdfFiAD3p9eLKxPRBzlIs1e40P854DQDMCFarYTBcAKLvM3LFyrEzBx9POpDsl7eQpu9IrjTEEbWayCOqWT3FmVSLN0dWWX18s88dqUhYgsO6tcvhNszKOYllb3ZmjzmrFgOUHSdAV00DXLhX565jX19le4GVAFyq0qSkyM73kXSugIYxuX/ods1aQwA==|920
+}//ayLDbTZIP/efyMJNfFnANmdjSSbseTbTcQh2yNUNC8g9z0ERZEKQ/7xuxHL4YOTAqZrVVXUybSRMDMhD8Ap2rHNthl682Iq9j75BannU8zIew/G/LRey3pfAEJIQerQ1udJoJtmiC4d73IJG0EPTD7r0VpW2/aD24LZwYu762JEFU9OXMSluhMT6mtrcnTakRkOocHG7nCZa+TpF45tzKBk/qbzsPm2UMQqtPLdZyAS67o0SdeTSus9dggm3fcpp1t6tImX2ilFq50kY6vaQH/Anaiz8e36a+bdiBq6yV5e9G59o280aNVd63UT6ojUJDECHxEYVLGyp2yeCrtIp7r9SoxpCtaii+FslY9IbhZWN4n8ahw5X3VPIjkE3gxx3a0Y5lWnLT7HC+868WO3cvL+DBxZJZi58NKs08pMU9TU2WLROascoXEDwZyUm3z89XfLjndzBxwg7k5AMe+9sTAPHn6QqNhkiEfN6HKTXGXgShV3ODSbV0BOIaJ5c3013DQk2TfWYMYSOrAU+nM+UllzVSLfjzAzzSfOsqXZLJOP+/lLF4z75RnPMO6tnhN1m1VNDoh+Puj1yQvnFxJVudr/AjMF3+BlCi3DcLo87PMwwARH4rfdnQD+Y0taAMahdnSnsHsSg6D/sdjZK/wVFtJGU/kZUOVbwY5KkjIQu/rh08QMayJY4/PSUKAQoGNhe6zUzgByJonFr6eNAzZlmroar6K8HXEjv5kIWaCWC6aUMSYBAjbKCVDhnhnShX8poT0Ekew3XxVbdlwpZWGUe6xTuCnwrWtDFdIGlqKzLKRy/EpD0TPijK54ZPU+0dF68iwlTYxMoLce8C3ZA3/G5uiY3z8YIr1mAUcOnsvWlIRIZoi2eNK3D7N2fepYz40GdEh3I3vYrJTopFy7BMkmmaQ==|920

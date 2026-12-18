@@ -2,11 +2,26 @@
   "Rows": {
     "InLogicalVisibleIndexes": [
       0,
-      1
+      1,
+      42,
+      43,
+      44,
+      45,
+      46
     ],
     "Count": 47
   },
   "Cols": {
+    "InLogicalVisibleIndexes": [
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61
+    ],
     "Count": 62
   },
   "Values": {
@@ -119,7 +134,7 @@
                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                   }
                 ],
-                "ID": "0bc9c3f1-8a99-43a8-ad04-400df2fe9e7c"
+                "ID": "a9dbaf8c-0a7a-491c-b215-303c85680ea1"
               }
             ]
           },
@@ -203,6 +218,15 @@
                       "Value": "C"
                     },
                     {
+                      "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                      "ColumnBindingInfo": {
+                        "TableName": "thatchum",
+                        "ColumnName": "KOTEI_CODE",
+                        "GUID": "d18ede4c-a24d-4cdf-8bfc-2bf89b492f2b"
+                      },
+                      "Value": "X9901"
+                    },
+                    {
                       "$type": "ForguncyDataAccess.TextCESqlCondition, ForguncyDataAccess",
                       "CompareType": 2,
                       "ColumnBindingInfo": {
@@ -227,7 +251,7 @@
                 }
               ]
             },
-            "ID": "980548cf8cbd40308519b8b7bccbc6ed"
+            "ID": "39c94c8281ff45bfbeb2a4e640467aaf"
           },
           {
             "$type": "Forguncy.Model.SetCellPropertyCommand, ServerDesignerCommon",
@@ -362,7 +386,7 @@
                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                   }
                 ],
-                "ID": "cdbb55c1-fffd-4dfe-b694-bdebb1beb278"
+                "ID": "ef07f9d0-8c3c-400d-a058-0f1377bfce32"
               }
             ]
           },
@@ -391,7 +415,7 @@
                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                   }
                 ],
-                "ID": "034882c5-892b-46df-95d6-453327bd25e6"
+                "ID": "f62db68a-4d96-4f1c-be71-998f033b27e6"
               }
             ]
           },
@@ -490,7 +514,7 @@
                     "SideBarPosition": 0
                   }
                 ],
-                "ID": "043578fb-647e-4a1a-9983-42ae0abe3101"
+                "ID": "5bb6d651-55f2-48e7-9f78-92e858a7798c"
               }
             ]
           }
@@ -604,7 +628,7 @@
                     "SideBarPosition": 0
                   }
                 ],
-                "ID": "e30e0e25-6f5c-4263-8dc7-7c26549772f2"
+                "ID": "77018b91-57db-4640-a384-4e148b441849"
               }
             ]
           }
@@ -1083,4 +1107,4 @@
       "Formula": "QR帳票発行!$BG$10"
     }
   ]
-}//3FjkiZDJ6T3rUjyq9EzE6LTpAsfbbJ3xBknWtz77NbfA/Pc1SFJxsVIDyuui3LmpULOJNjfqVGWxCQwB8z4AsgGbt5N0pZ8F1Y9vzHgHD9qDYdz68zfoWRvy2K4GkZHkGcCQFcThl0wb6lo2+wxofAc46hfoNPIpAhAs8dFAV/Y6udk6GVA1Uo2vfrZ2L/HXk45aO2Vw9Mq+iZVu8ZKQ0J3V/5QruEeAF9089Cw3S09mj3rrZ+yG+GqMeH1CqjEZhEfXq5gLTchmaAlp3W5vP2MmjT0Q8k6GbaZb5r1m2b5t20A23Q7TGQkqcf659207gaLJ6minsz3Nn/LYF0DivztZnuHa39yCvvRLC1IcVfe2EQv/uUyP1x6aO5TGcn4rkSj4/tHdZEkDRwKDerGejf7iRFk7RV+Fjdu8WNTVho7CM0hftCoKmfa8GjpSCGjEyzKaRnA948Fslz4toOsRjfNY4EQxE78V+mmAyM/JwybHndOiT33MWyfbfAcrkMST/zPiZSeLYkY60G/eVMBeLWWG7945H8GmgkfeoQNfI1w8XN1podSwyZckibj86c17+t1vuEIPocWYHM1bz7lNnqtYFQjKEfJwNC6OKgxTDuSs3yT0sw/taysYFIq6I2TJTMcaSgXdSt6xwdC9MDkK21Okwhn1ndkCVCW8Bz7piDkm1JLiQbki5nFujfk57LbDoXI17kCchL0N59w5z+r4ZO/rpmraSOPlyWcDFuc81gDICVZ0KrOxjcdsP+G6HW0iA9XiyzYDrloBaYqYyHBNs8zd+rZnDJPtcnutxwYMRn3ghkDwLX6JmHEQM1fT3VlbSdh2bP3lgv6nz+iUOcfXPArNF0ZcX07b3A+POYociP8sQvvgVMoCZS/0p6on0n8+MYRxy44wYA3LLvmpOj7GPA==|920
+}//0AfziGBUQT531K8kCNlXt0ABsnvvfgJBTbkbxQzPFoQui3NTbengAGDQouLd5cZsORpO1b0C9NYiDOo8kzDoh+7SGsQllzq7KaeVFvhNil6hGeCZMc8xSYXvpUPE37jvS3GIdkCO8hEd3eI/HfhugXX3lSMdUK6xwQQAIGYvVrTtMOijM+prHQD9mIsxd/plQqrtJ2zXA2tkPx1AYrhnPrWLtQ+WDpYiuYqAmGICfbki0M6rM0O2rP7nwc5rZxArXfGQUnsd3ujpT0aPKfsJB5yQC4mV1ST0WekOQARxFZZ4/pvdDCZTaBOMYaxK4/6Jh7eGIWoWQ+jMVkiOFeQFpnsK2IEFBG2Yyw/txjQMvjSIdqhAgsk75cB4xW3H/99/2Qc3YTdPmGdhsfY4QtTuDUkoMeg/dUjEcimVYrYzyQ0GbaIavxYmuxZD/SAd5G6hCRAwvcjjPwjVeBlXGEVg3ziOHBZSsGQaJPJZIN5BKDDEsi6mEbUYEdGwJGcbU7wQiPZM33UL0L6euWducUu767jkgT4Je9WqanuEd0qaSeFqioRuUIN2XXXxW2LahLR4KR7jnVweQWbZs/YQ/tA0vAfBOC7ZjGP54udxvmnQFZF36z9PTtyFkl+BB+s5Aik3IW9wgyIDeYqxvY0eWqR73tb2A5z7dw7Je3ZRmUH2vbInt87ZqxJgyHJA7T785PP7J460B4k8P+HHjpG+2554DTWEX2hoW/dxY4dQ7jtoAPyPYxlLBMrROKr+cnay+R2SALnp5fh9V6ERmLGmaM9Kp9L4yTnpE6/bAWT/YVSJQrheRZhM4VeKqNUQ44oPrFRqG+sm+WzusncfhEFkKERSpDefRg1rQ48JweQOhRXTjdqThaGfm9SANnYF4gVmTTIunpN634a4sTbYaFv0FjW0Zg==|920

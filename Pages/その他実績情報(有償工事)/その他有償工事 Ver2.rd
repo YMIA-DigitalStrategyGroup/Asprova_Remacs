@@ -1,7 +1,7 @@
 {
   "PageType": 0,
   "ColumnCount": 144,
-  "RowCount": 118,
+  "RowCount": 58,
   "Formulas": {
     "9,77": "IF(BZ6>0,TRIM(MID(BB5,BZ6+1,20)),\"\")",
     "6,61": "TRIM(BZ8&\" \"&BZ9)",

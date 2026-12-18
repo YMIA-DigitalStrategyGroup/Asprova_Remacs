@@ -34,7 +34,7 @@
     "Count": 36
   },
   "Cols": {
-    "Count": 71
+    "Count": 75
   },
   "AttachInfos": {
     "1,1": {
@@ -77,23 +77,6 @@
               "FGC_Anonymous"
             ],
             "SubItems": [
-              {
-                "Value": "実績入力（モバイル）",
-                "Text": "実績入力（モバイル）",
-                "SelectedIconColor": "Background 1",
-                "SelectedIconColorUseItemColor": true,
-                "IconColorUseItemColor": true,
-                "IsOldMenuPath": false,
-                "CommandList": [
-                  {
-                    "$type": "Forguncy.Model.NavigateCommand, ServerDesignerCommon",
-                    "PageName": "実績入力_モバイル"
-                  }
-                ],
-                "CanVisitRoleList": [
-                  "FGC_Anonymous"
-                ]
-              },
               {
                 "Value": "生産実績入力",
                 "Text": "生産実績入力",
@@ -160,7 +143,7 @@
             "CommandList": [
               {
                 "$type": "Forguncy.Model.NavigateCommand, ServerDesignerCommon",
-                "PageName": "海洋実績入力　Ver2"
+                "PageName": "海洋実績入力 (バックアップ)"
               }
             ],
             "CanVisitRoleList": [
@@ -309,6 +292,23 @@
                 ]
               }
             ]
+          },
+          {
+            "Value": "QR帳票発行",
+            "Text": "QR帳票発行",
+            "SelectedIconColor": "Background 1",
+            "SelectedIconColorUseItemColor": true,
+            "IconColorUseItemColor": true,
+            "IsOldMenuPath": false,
+            "CommandList": [
+              {
+                "$type": "Forguncy.Model.NavigateCommand, ServerDesignerCommon",
+                "PageName": "QR帳票発行"
+              }
+            ],
+            "CanVisitRoleList": [
+              "FGC_Anonymous"
+            ]
           }
         ],
         "Orientation": 0,
@@ -330,7 +330,7 @@
         ]
       }
     },
-    "7,61": {
+    "7,66": {
       "CellType": {
         "$type": "Forguncy.CurrentUserCellType, ServerDesignerCommon",
         "CellCustomValue": "%CurrentUser%",
@@ -356,7 +356,7 @@
       ]
     },
     "CellStyles": {
-      "7,61": 0
+      "7,66": 0
     },
     "SheetStyle": {
       "FontFamily": 0
@@ -364,10 +364,10 @@
   },
   "Spans": [
     "1,1,5,10",
-    "2,54,3,17",
-    "9,0,27,71",
-    "7,61,2,10",
-    "7,0,2,61"
+    "2,54,3,21",
+    "9,0,27,75",
+    "7,0,2,66",
+    "7,66,2,9"
   ],
   "PageInfo": {
     "$type": "Forguncy.Model.Pages.MasterPage, ServerDesignerCommon",
@@ -395,7 +395,7 @@
       "ForguncyPictureName": "PCMasterBanner",
       "ForguncyPictureSourceType": 2,
       "Stretch": 3,
-      "Size": "1420,100"
+      "Size": "1500,100"
     }
   ]
-}//2uKnsMFbHW0SclaDqa3m4BZmiyZUE0O45Z1tTseL9h+WTpgcOTnUlaIXK1gQFNItnN9iaKNw30rKaSvdmBtard/mkG2tVYUYnGtPvH5i5FiaEAi4xTc6xAEkFK9ZedvtxeZ1ZGWh8jmEsqfhMVYXXyA75C4aknsVi/lWL+mKYIMX2K/Qevtoa6Vz+fzArr2ofgV02Rqh85NbjF3WoUajplCGGGJ/P1dkMESSL8iCtFtUSnDhtsJeMcyIb4JtlKryxAITKeDnTEmoLCB4DV8xzUPcvCMQ8iNJTVc9fFvtc0vNUhEPut+ah4XG27I13yDxPowqJQBVl/gLMThqSMRNuW4pmrrfqwrqSIXAH3HZiTZtd7IFPwOhnhsVztw5syUhjJNoCGnNrjsZYFQUlidH9AVeAvqu3kEPCvKAvibuUVOIv074hqy/59yahA0Afn6ab97WmlQrKUt/X1I2Efjg+PodzSe5t+LO9VmlevJIXlG98MB9i8OnN/V9ppbYBS6MfbLuU/Co6HqUXzdSeVr+mpWumdp/2lTREpa/EJ3K49lS/ifbV6+3U7HafMOO5LzoO/Tw7KoryjwCrf0OlPFH+fNetGXmK7Fc9wKzoXpTcOQVJYY3vMzlmWwvFaH3CL830RTh+WLsPURq0/FKH8p/VAqI+8NFmFtCW6j9yx7czYICxm06Ro2RbvvAydXkuS2k9zzzm3uwWYgW0fOawEaPDt0ozORkljrGI6XmNuxGa3CxjghFrj1SXtd5rsDKhijtYSluDEsXhfpn4+dHX1FZDmDB9K1uTzio2WXtOo1mHhLnF+vG5C1cDsnwl8fDvp2uTE11A9BlDlWXY3NnFMhrfS7UR6diOxD8+x3dnlIvaTXPXFDhGQatFQgSmjO9j3zPCDXLbhcTfZRdf9rUK+dJpQ==|920
+}//Xq6kUh3tOzZCsgCqFzeFOathmg6hA4c6TEhGmEUklHyxshg8qcIEtzVL0WlnwYmP/mkTtTMAvvpw0UXwqn53AL05fZutCBo3LsrV12NBOjSGzpbtrYkJ99TF8X2+butyTYjhFS4ivBmZ3NnefmhYvLqp9XTkw6TnMS4XLtsr1NVwvXe6kN4MiULSMi3/te/ON+MR/59TQ5Ce9eFxMOh0lpjbHcV9P0tnDtPL17uPk2lR7ZEqt+7RGCxm9uw+i6+L6ai0rvxNi/LlN0mWhj6HlZ+Q3/blZTQkUAiMZ8Vz6Kdz4Ya9gM1MaoyTWGT61ywq6G2Ymmiy166ykIV+wbXy87nv3y5G/ErHYvxnqZUNFneG5cbHLaAWxbBH0Ae5wj29e6u8d8R48AYmsrQIbGrZ6kIT0EEvYgPPtnKtv0qjKhDkkklJk9cuiJB8/OTAI5v1l3ZoscP18mHadz8RlPNdZ+HMLZdWEGOQFqku9f8n/qIxYPJOBZUjsGJ1cdCZivPwKFuU8Wrd/TodUCTz7XlLJ4dsvAW41c6+8e0n7A7K5pdgsbaRtxRDPjzxOUQjbTVd2aRtWAt8+eszLVq91J3C+kBNV7CCmE4fuKc8JpfnIgLW/uuHc3rPvI5c74IXHrKu3dtxsfDE81TlXtertdT2vpqCmrTaVYRhBopGTBMcE99gEhIZKW+7f2N4iNpKkAFn9hInEb5bK830/Yda1wksW5S87mEuYDSjjoHEBfjwT/VPJXrF5eWfLQnOguvDRZufxuzb4RMUBubBTa+okITtv1qYFnqrjLkP/qPBIrpaaMffrwDyt2UpD/TFjaABfXidAohs355JiHZMOb8eGnTS79vB5hjgdCDwwMH9YT+EiG+AfPUHMtrFAs1yZfviFYFYgkki3gJ6NzovUhIUJdRF5A==|920

@@ -115,7 +115,7 @@
                     "MessageFormula": "データを更新しました！！"
                   }
                 ],
-                "ID": "dff1a438-cd9a-4d05-ab83-7ec647500af2"
+                "ID": "e28185f9-a662-4c63-8fe9-45a69f89defe"
               }
             ]
           }
@@ -1047,7 +1047,7 @@
                     }
                   }
                 ],
-                "ID": "b949dcaf-b814-4d28-a395-9c119e255b29"
+                "ID": "6d7121df-5fc4-4eae-99cb-0ef8099a0dfd"
               },
               {
                 "CommandList": [
@@ -1056,7 +1056,7 @@
                     "MessageFormula": "未入力項目があります！"
                   }
                 ],
-                "ID": "904b61c9-574d-4ae6-a90e-1fd956b90c68"
+                "ID": "764a8fa5-b53d-4c82-8b2f-f16abf100cbb"
               }
             ]
           }
@@ -1201,7 +1201,7 @@
       "BindingInfo": {
         "TableName": "ymia_t_seisan_jissekidt",
         "ColumnName": "社員コード",
-        "GUID": "438d70cc-034c-48cd-adb6-80118f38bc9a"
+        "GUID": "0899cbb8-458a-45b5-a136-9e29830d69c1"
       },
       "CellType": {
         "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
@@ -1302,7 +1302,7 @@
       "BindingInfo": {
         "TableName": "ymia_t_seisan_jissekidt",
         "ColumnName": "工程コード",
-        "GUID": "f65c68dd-7898-4bb1-95db-5dba86c05647"
+        "GUID": "e7e3606a-f8b6-43ac-abf4-1d6e414dd88a"
       },
       "CellType": {
         "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
@@ -1394,7 +1394,7 @@
       "BindingInfo": {
         "TableName": "ymia_t_seisan_jissekidt",
         "ColumnName": "社員コード",
-        "GUID": "6423fb47-7b2b-431a-aec4-2321eeea1240"
+        "GUID": "f5470bdc-dd6c-4b92-a650-6606055a051e"
       },
       "CellType": {
         "$type": "Forguncy.UserCellType, ServerDesignerCommon",
@@ -1410,7 +1410,7 @@
       "BindingInfo": {
         "TableName": "ymia_t_seisan_jissekidt",
         "ColumnName": "工程コード",
-        "GUID": "c74893d3-7141-414f-8773-00f3fd2136f6"
+        "GUID": "30f75b18-533b-4b1b-9351-7fa202022a28"
       },
       "CellType": {
         "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
@@ -1750,7 +1750,7 @@
                     "PageName": "目次"
                   }
                 ],
-                "ID": "64c13088-916b-4342-bd43-4643139ea2c8"
+                "ID": "c95ee867-c64b-4af3-8976-e6cd68faa7c9"
               },
               {
                 "CommandList": [
@@ -1758,7 +1758,7 @@
                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                   }
                 ],
-                "ID": "8cb60e07-55cc-485a-b43d-41ad524d93ae"
+                "ID": "5c40aa22-7457-4513-9b12-1f8ba24400b3"
               }
             ]
           }
@@ -1826,7 +1826,7 @@
                     ]
                   }
                 ],
-                "ID": "df7ad395-32d2-464d-aa39-d0f8daf92690"
+                "ID": "88fd1e58-f95e-4c8f-8522-fcd41b1ae69f"
               }
             ]
           }
@@ -3247,7 +3247,6 @@
   ],
   "PageInfo": {
     "$type": "Forguncy.Model.Pages.NormalPage, ServerDesignerCommon",
-    "MasterPageName": "生産実績入力メニュー",
     "PageLoadedCommandList": [
       {
         "$type": "Forguncy.Model.SetCellPropertyCommand, ServerDesignerCommon",
@@ -3472,4 +3471,4 @@
     "PaperSize": {},
     "Margin": {}
   }
-}//z5RFKyc/PtZ3n0kkP40flq4dAgwlK0OhCSiXHajQD5tEyiH1ZcflYUXCzQ4hgvHzEpVrl7iQARVat60ZZ/hYtQ03Y4z90C7uFBUdUhkH9RzYmdD00rYW1gyVsZ0HN4CjQ/VbpEkife5diKd+EkhswQC0MvON7xZizNnb7Ws+RsfGHutFpLhLe1tcmp0MkEnZg27FVr//lDuYJyEZY+s86YeYdrB1P68bNyH3CyBIQkj2knfV15xOXoihME/14WngRIXFWMA3gYqtBgSMiOEgCe0Cxz5+LzSQsASYsIUC9hRJRX5e66zqo2IgvGDc6jqdPHLr3fN2evOvLqqIbQa12//ssjJrtZkMMAdZk7rvXspK/vJSoMeSCMt4lfeAma4K2cpy9qT/KYh6gzIFvH1Yv4NhPzzsXZ0qgpaop7dpCJ0xunF5KS3M4bLxB0G9EwXMdMyMz0irFWRQtv1rzHaVcorat5S/tP0rScI3o0s1VaqkeAkDrQ09/xJ7EvSs+d7EPNQ/9YwuEPVLB3bZezBxKUeZZenV0+1ZTvSbcowPTca/dtx5UPGlE3nxNjEy5kcQvf/hrO/KHP9NkJ5hmKdce+smx+3viWUxB/yIt9tscrdAEWZPO7/+UCGYNm42UVp4PLFHPhIZhglnLGWgVBlIsOuPu24V0gyXavzptwxnF26znaLaWw+/qc+jns4DdbDx+eNYveJGak25zofeZAVaC7+KxgQVKiwANirlpMyb1iVu5ypk8Vq9LbzTAmHsGy7uOMXR9VALBlysDqLz2Uyl85UH8pTz9haWy8Be6pzGDF+FSlIW0XmjUWch8ZX/iB4OzLf6/3z+7rbsLi2LyFgko2Rz8mpb4tk0ZqX9dkLKzfGU8cp5n5ts0W/PbE0uk2lwCPGiF+dDFV//kHkVBL/DxQ==|920
+}//zcc195yH9kvU/tpF4OVfhIltsLWYDO42x+mc39GtTTjyrATAHVlDcmj6DTlkrxRqRSguqj1oBiXGbpk/lVfMTEv1BnX9EYSw9Y8MiL+LsPe6VXu+QGPM1H2Vlp/5+8nE8qPj07To8ivG/vnG//d+7We7AFqFOKxsA13A2ahDd/fTgwOuF8PIcHJPlc7YWj8dS1wzwsib9jnR38LWmAyjFWFZWJdsu81pqopKsnSK9tmD0ZscMXBncHx8ZLhpu6uYKGk8zxJKqMnVax0lEXQqaSPgXQZAZYXsmeX2IiKttFmXbsCgahBh64el+9MseBIpJ8WQwf8ZFfRXiqw1yQnOC+IatVeVbK9EuocUrvroGhZJpp52ceq5x4uEireTDNV8yBtutKKW8yYH/NI8hu9c6dY1/Ylx83uWVkcaMul9mw1cVTstswXxnYHqOe8kjoJ0SS+oOV8uMErXpZP/Av5pWJxO1Hgf2J8S9Yz9MxA8MTHnTt8JYwBGpdl5LIap6u8fseLR+PmJI6NeyUoGEY1DV25lMatp73ch0UANtvVg9w59CEH2Cl6lkhyQJ84+uYn1ZSpjuiOOSifRUmhHMdzJCcZ4ISWRsLcgDOVVhyVCdB+DxS7jjxN2FJLm6dHXkkHlU0FrAwqNQSRGx1rONc5bDgGPFgozouicR7VYAhm4GDaX3LkFX6hP3FtgLvCR0ZZ9XWSZdw/txkmkN27+NPquTkTWW3zAjxCKAc07gKqh/lFbm7DznbHWp+VPZwXJ56C6vd4uEfMTmwRN/RC9B5LQNec2ohe3qnkABri6p6NBAIa+qt4YEu0eFZET3Lh0NWn0V4GQD2r8OxFPw+Fxb9qE+1zm/a7AhXuNntezuddn7kgeFf8HslVfSw4Lf/MEwfUM8yz4096QMkYEqutg5MJj/Q==|920

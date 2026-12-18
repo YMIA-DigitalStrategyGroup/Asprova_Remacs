@@ -128,7 +128,7 @@
                     "MessageFormula": "データを更新しました！！"
                   }
                 ],
-                "ID": "fc5c30e3-38d6-45c7-b4c5-5bcc966da5dd"
+                "ID": "2e359902-06ad-418b-9565-ded3362ab874"
               }
             ]
           }
@@ -786,7 +786,7 @@
                     "UpdateType": 3
                   }
                 ],
-                "ID": "fd46612e-1c5d-4029-9237-004de9c062e3"
+                "ID": "2d64f0c3-3a68-4bcd-b65a-5a01fb31ffe3"
               },
               {
                 "CommandList": [
@@ -795,7 +795,7 @@
                     "MessageFormula": "未入力項目があります！"
                   }
                 ],
-                "ID": "6a5cfe33-e007-4954-af0b-ffc328f7f5b7"
+                "ID": "2476a2fc-2025-4443-87f8-3fbc44f4fc76"
               }
             ]
           }
@@ -884,7 +884,7 @@
       "BindingInfo": {
         "TableName": "ymia_t_seisan_jissekikouji",
         "ColumnName": "工程コード",
-        "GUID": "d9d96bd8-dad6-4757-9334-5de01355b331"
+        "GUID": "1a216354-974d-4290-a951-badea0697aaa"
       },
       "CellType": {
         "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
@@ -931,7 +931,7 @@
       "BindingInfo": {
         "TableName": "ymia_t_seisan_jissekikouji",
         "ColumnName": "社員コード",
-        "GUID": "420dea63-a216-4d17-a9d5-dbd9bfc4164c"
+        "GUID": "c395f602-7be7-48a6-9cb2-85a5e29c6894"
       },
       "CellType": {
         "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
@@ -1304,7 +1304,7 @@
       "BindingInfo": {
         "TableName": "v_艇種集計用",
         "ColumnName": "社員コード",
-        "GUID": "700f6418-e73b-4e29-8069-6a4f8718ecac"
+        "GUID": "a826ff11-7be9-4d39-901a-a5b1e0b0ac4e"
       },
       "CellType": {
         "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
@@ -1404,7 +1404,7 @@
       "BindingInfo": {
         "TableName": "v_艇種集計用",
         "ColumnName": "工程コード",
-        "GUID": "0cc60640-43e7-4ca1-b82c-58601cfd3b0b"
+        "GUID": "65b4e4b7-c83d-458f-ba76-a302bf3e3f30"
       },
       "CellType": {
         "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
@@ -1726,7 +1726,7 @@
       "BindingInfo": {
         "TableName": "v_工事集計用",
         "ColumnName": "社員コード",
-        "GUID": "22c130dd-6270-4c0e-acbe-2a64ba0a839a"
+        "GUID": "8f928de1-bd87-4686-8a00-e2a7e7b85a15"
       },
       "CellType": {
         "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
@@ -1826,7 +1826,7 @@
       "BindingInfo": {
         "TableName": "v_工事集計用",
         "ColumnName": "工程コード",
-        "GUID": "daa5c1de-2984-4ca0-8e9a-42ffd57bc1a4"
+        "GUID": "d5582f9c-9838-4042-aaea-3e3344a76fe6"
       },
       "CellType": {
         "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
@@ -1921,7 +1921,7 @@
                     "PageName": "目次"
                   }
                 ],
-                "ID": "488e6eb0-b2b8-42ae-8ec7-3012b0c0f5b4"
+                "ID": "c27c7272-a001-4ad1-a900-b573533a7b85"
               },
               {
                 "CommandList": [
@@ -1929,7 +1929,7 @@
                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                   }
                 ],
-                "ID": "2d961c8e-ff7c-4fa2-bfaf-3ed15b33958b"
+                "ID": "1d5fc003-440f-4fc0-9e54-c54372ba32e8"
               }
             ]
           }
@@ -2025,7 +2025,7 @@
                     ]
                   }
                 ],
-                "ID": "02a8183e-b0e7-4a3b-a0ed-0195ddc6997c"
+                "ID": "69ca0974-4cc2-4591-b495-72441a4b200e"
               }
             ]
           }
@@ -7029,7 +7029,6 @@
   ],
   "PageInfo": {
     "$type": "Forguncy.Model.Pages.NormalPage, ServerDesignerCommon",
-    "MasterPageName": "生産実績入力メニュー",
     "PermissionData": {
       "$type": "Forguncy.RbacPermission.Core.Impl.Page.PagePermissionData, Forguncy.RbacPermission.Core",
       "permissionResource": {
@@ -7051,4 +7050,4 @@
     "PaperSize": {},
     "Margin": {}
   }
-}//lhuvrQI8HAaedv5YsBo7voOEShFL42ghQ2UOD4cerWXqj8QLSlBZjwr0bN1c9b04i20/pGiEXzOMu6aJb4vrj398MfdgSMGQbxg4zwBWrWkUVgWNiyf2zdDr7JQth9LW/R/jftAylNjrUKRPgv6ocr3jO6IIBJfNPI4rupLFDMQ1608eqGL2POnBNu6WJCcSHmpk3bfKvkf4K6fNQYGdlC8ZhoNy6F/5SVtNugvumHgcfM4DM1+nbh6H3dHfC+5VW8VA4yOJ7w1iUrhHQFU6ioCeoeGzrLL14XBJSVOCpW4BuIH6c9Fe/YE9sPx52O1Y/SDKZv4JK5RM8pDqRMVzB+46MImJ0sd5ZKl8JQV5zOzFu5XuWNWt8Dqxy4q0CPWyMdS7VJpTbaxTZyZna8kJdLH+VaJQeCo/y41vIdmk+ZbqqN7SdQ4ciwqDgba5Xr0UwKY751BTp5QovPVHSAx7rpOfyrVQbqDE2VSnl0Dpu9Rhz7o+x0tiISYqeDgQioBDwmWxsrIt8NwskFHuqLnuVpVv0vLKobYLZQSRSS6UerKMF9i/M67qWnNNDhBXQNB0QXr3Lfyt7IhBVZRUB40OcF1Ur7iPy69W/K/S+m7Byzc0Td4oJHOgRnihG7CCvM/01I6FoVXQBZJ6DkBmMPfVNOJNQXxQ1C3up1pG8qJmBTtHbAnc8ylB3j7jg1gWLDUlZOt1NT12IjLGH+JUZrtSE0R9p09CkSJRnoo/eHiPSoqtSnPpG+Zn0BkyLGRmotj1oigw6+eDXa25RitjsN6SO/sstI3RpNjN6OYZT7ym9FRYWz6AcdCmmf0naoODjqteCvpeCqPWWg0f5UGkrbWUH5YjsqaCKqBLBZD7JIORpndg4onlqMpB7TQQT5zsosDOsE9e6BLIhNXjflJYB3v+WQ==|920
+}//00OkmvHdbKl6Y3n2K3RN11046W6ux1zJoCfMnAaNi9JfcsPmJUqBsGtQvODmrkaVYmHiz8AeO6HqnG9cLVPSxP1ajgkhRrOI42PT6Pe8OjoN3+9ww85zhA2CCBHtJKwBPPL3auq5Rz/Hpa2v5K6mQaoyob8lH5zdFbU1r7FS3Tz4s9YYe5Nk/WMS5RLK4Z17GgKOw+uJ7pmuNQbJlWSA3/MaXFEG5hpnC+U6aaA53+N5xYxpKc1GJ4es8yCMTFk2/a95ZrZkLqDJnmC99chXcCk94k9yzAHcPyr9ISisKUbDlXLRVKEvJC6KZ9aGYlZD+bM0VQxb/MKy7AEqqwWsdSttkKzCaZ7u4zT3/O/fXuFLPiAxcchj5FVBjMksX8+Xp/b1ppeqVPJHxa92VU/Ks1i1dFHfd5lkD1uSxIwoxfKlaPIaiqIhaOVxejHAIsp22lHWrKY4sKC/jQCQvzu/erTdgrv8un15KoncahZcj7+Aew0j/y8k14JapKIRDEosh0g70zFNC6WxdKVEijzINMtNPODPHBMy4CqEBpyoFwrblo+GjvvpUFP5avaHPlUZUL6Z21B9jWnlYNqHQNWJufYWFUy9nHBwlUB01HrjagALnhI5MOggqENuysmV0kY/HIVO250aV0YL0QuRGnCG2B+SUD6kKFsVVbqbEOIaMLqHSGpjvnq1WvkIx02NjMj5NKn1lYltNfXXVEZFyT4JRQrsORvTiTZrw50dY2LkeA8ZUvNGlh7iUtcWpQGLYVyKTe1nKdzqf8GbQXP/SOkI7DicoZIcoGPFx22SlHn93TBmiSN7r8jLIn/DKrpYzmRiEErYuF74sUygWSoypKXKhRCxuQdxloejPNX/Al7CxqF8ddH4gF7Djm0Yqm8Q/mwBzAfQUcmkB/0X945Qif6ygA==|920
