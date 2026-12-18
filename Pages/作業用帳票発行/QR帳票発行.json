@@ -28,6 +28,7 @@
     "3,2": "　製番",
     "3,20": "工程CD",
     "3,30": "検索",
+    "3,37": "戻る",
     "3,54": "製番_前",
     "4,54": "製番_後",
     "5,54": "艇番ありの行数",
@@ -134,7 +135,7 @@
                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                   }
                 ],
-                "ID": "a9dbaf8c-0a7a-491c-b215-303c85680ea1"
+                "ID": "126300bd-107e-447c-841f-7129d4318078"
               }
             ]
           },
@@ -273,6 +274,19 @@
         "TemplateKey": "_RS_Normal_Style2"
       }
     },
+    "3,37": {
+      "CellType": {
+        "$type": "Forguncy.ButtonCellType, ServerDesignerCommon",
+        "CommandList": [
+          {
+            "$type": "Forguncy.Model.NavigateCommand, ServerDesignerCommon",
+            "PageName": "目次"
+          }
+        ],
+        "Text": "戻る",
+        "TemplateKey": "_RS_Normal_Style2"
+      }
+    },
     "6,1": {
       "ListViewInfo": {
         "Name": "発行帳票一覧",
@@ -386,7 +400,7 @@
                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                   }
                 ],
-                "ID": "ef07f9d0-8c3c-400d-a058-0f1377bfce32"
+                "ID": "8f3fc8bf-1d70-4275-beaf-e160d722bb36"
               }
             ]
           },
@@ -415,7 +429,7 @@
                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                   }
                 ],
-                "ID": "f62db68a-4d96-4f1c-be71-998f033b27e6"
+                "ID": "e94368e9-fcaf-4d25-b972-b0cb63261066"
               }
             ]
           },
@@ -514,7 +528,7 @@
                     "SideBarPosition": 0
                   }
                 ],
-                "ID": "5bb6d651-55f2-48e7-9f78-92e858a7798c"
+                "ID": "c55ba275-8f3b-4dd8-b4e9-9be268b12545"
               }
             ]
           }
@@ -628,7 +642,7 @@
                     "SideBarPosition": 0
                   }
                 ],
-                "ID": "77018b91-57db-4640-a384-4e148b441849"
+                "ID": "be1e6b18-d4ae-41de-8d52-0ca311e72800"
               }
             ]
           }
@@ -1076,7 +1090,8 @@
     "7,48,1,4",
     "6,48,1,4",
     "9,54,1,4",
-    "9,58,1,4"
+    "9,58,1,4",
+    "3,37,2,6"
   ],
   "PageInfo": {
     "$type": "Forguncy.Model.Pages.NormalPage, ServerDesignerCommon",
@@ -1107,4 +1122,4 @@
       "Formula": "QR帳票発行!$BG$10"
     }
   ]
-}//0AfziGBUQT531K8kCNlXt0ABsnvvfgJBTbkbxQzPFoQui3NTbengAGDQouLd5cZsORpO1b0C9NYiDOo8kzDoh+7SGsQllzq7KaeVFvhNil6hGeCZMc8xSYXvpUPE37jvS3GIdkCO8hEd3eI/HfhugXX3lSMdUK6xwQQAIGYvVrTtMOijM+prHQD9mIsxd/plQqrtJ2zXA2tkPx1AYrhnPrWLtQ+WDpYiuYqAmGICfbki0M6rM0O2rP7nwc5rZxArXfGQUnsd3ujpT0aPKfsJB5yQC4mV1ST0WekOQARxFZZ4/pvdDCZTaBOMYaxK4/6Jh7eGIWoWQ+jMVkiOFeQFpnsK2IEFBG2Yyw/txjQMvjSIdqhAgsk75cB4xW3H/99/2Qc3YTdPmGdhsfY4QtTuDUkoMeg/dUjEcimVYrYzyQ0GbaIavxYmuxZD/SAd5G6hCRAwvcjjPwjVeBlXGEVg3ziOHBZSsGQaJPJZIN5BKDDEsi6mEbUYEdGwJGcbU7wQiPZM33UL0L6euWducUu767jkgT4Je9WqanuEd0qaSeFqioRuUIN2XXXxW2LahLR4KR7jnVweQWbZs/YQ/tA0vAfBOC7ZjGP54udxvmnQFZF36z9PTtyFkl+BB+s5Aik3IW9wgyIDeYqxvY0eWqR73tb2A5z7dw7Je3ZRmUH2vbInt87ZqxJgyHJA7T785PP7J460B4k8P+HHjpG+2554DTWEX2hoW/dxY4dQ7jtoAPyPYxlLBMrROKr+cnay+R2SALnp5fh9V6ERmLGmaM9Kp9L4yTnpE6/bAWT/YVSJQrheRZhM4VeKqNUQ44oPrFRqG+sm+WzusncfhEFkKERSpDefRg1rQ48JweQOhRXTjdqThaGfm9SANnYF4gVmTTIunpN634a4sTbYaFv0FjW0Zg==|920
+}//zLpFx1p2ODZn33MZNrgAc7fCgJ2VNvqqrJAG1naJHO0258v+3U1tVI7JLV+mfTZIsQ8ful/o3iwDLStqB315I+UKcQ8QC5Pyji3McCQjW6s4gFV7e5rd4NUSsdUeiICzWidc0VP/s7aEcmiXjP4q0NfWNY1FZairA/UCLu7NBoq/YE/G7X/rUVSycsCUsoVFp/g1YZLPkXBfqv0mDSpT63legm6k8HRP3VEm5cIRIA2N2rHIgmAgTDfx3mmxidULBtcNO9oP56xMSC1O5UDfwMcFKHGZnFRDf4EYIiPL8Wuus9M7Mdq1nxKGx2hTTAy87jwJ18LQVOEZYWwpOcJczLIQRNJwIAmWLeGSoC84btMBtnCbTsPXJhnOM0W8yLSboSzAp9X5pPWyu7swbFOISY9A1cTbkoFAxNS5bevwSf6B/D7peFcAjsx5KBLAHzBH+nmd/KhZwnZZ+/8Mpb1brn7MJFkuGfhWTNgIB+PXzSdaZIT3Q9nGltowv6YDyLheUtCgh59Ckwdx1UzH+uT4PNQgFrV7JlUelj6RMtGHEqJhGKVVGiF/7XFEF0C5W2IpwaifWXCTG49GACRFk4qgsF+S6IqEpQffUr6UPA7GLnpNkb2o1JVDlFmUBQD28pYieY9W+EcG9sHJCTReNIpF+eTbumxGrRNJF21Sv+/zI0CpUJ99nfg2H+NiW2zpYflMOeKtRxUAxVesfYyC0EXcaOaUILMnt1OL22khCdL4L/oZZp9pfBSi0RTZ2r+NSWtNhzbOsdztQViwTGPSDCO7DmN/CHC8jImECvVzNQxNf9t0KZrNi+opHXWtaEX4eumNeNyRG/7kzeZoOwML5R/3MY9hKdBgo/MueJz9cMziGwb78L8Al4cLg1FfrVVKT0jcd2x1Zc5VVOqIGMLxDW2s0w==|920
