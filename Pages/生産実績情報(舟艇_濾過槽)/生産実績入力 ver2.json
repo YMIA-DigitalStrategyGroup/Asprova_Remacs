@@ -154,7 +154,7 @@
                     "MessageFormula": "データを更新しました！！"
                   }
                 ],
-                "ID": "1e406533-5cc5-40de-8a20-889b4a655a87"
+                "ID": "434c1153-5425-4e15-a9db-c161a329d53c"
               }
             ]
           }
@@ -848,7 +848,7 @@
                     ]
                   }
                 ],
-                "ID": "e6640e31-fcce-4d35-a746-89d98a2a6395"
+                "ID": "0c027440-7ace-49f4-b4f6-a3faf122e6e2"
               },
               {
                 "CommandList": [
@@ -857,7 +857,7 @@
                     "MessageFormula": "QRコードを正しく読み取れませんでした"
                   }
                 ],
-                "ID": "d5414f45-953e-45f7-b816-89da366120e5"
+                "ID": "7fb76200-fa6b-4dc4-b223-274ff2f93d6e"
               }
             ],
             "Comments": "手動テストの際に使用した条件分岐。手動に戻す時はこの中のコマンドはこのコマンド以外を無効化にして、AL5の全コマンド無効化にする。",
@@ -1329,7 +1329,7 @@
                             ]
                           }
                         ],
-                        "ID": "6d31b112-a57e-4efe-85ba-0c72f595ded7"
+                        "ID": "4fe6a62a-a801-4771-bc54-9854cf416255"
                       },
                       {
                         "CommandList": [
@@ -1386,7 +1386,7 @@
                                     ]
                                   }
                                 ],
-                                "ID": "177b58ad-cffd-4ad7-9cf5-29aa6f780cda"
+                                "ID": "2a4b818f-ae89-4475-bf06-3b6c960fb628"
                               },
                               {
                                 "Condition": {
@@ -1436,7 +1436,7 @@
                                     "MessageFormula": "この伝票番号には製番がありません。"
                                   }
                                 ],
-                                "ID": "dc13322d-7a07-4014-8d3c-1d96b36ae1a4"
+                                "ID": "1798eb9a-2bb9-4e34-a08c-224a1532796b"
                               },
                               {
                                 "Condition": {
@@ -1486,7 +1486,7 @@
                                     ]
                                   }
                                 ],
-                                "ID": "057894f4-5c71-4a7a-863a-b5e9685f7e26"
+                                "ID": "1d0ca6ad-93bb-42c8-a318-563dc045b9ba"
                               },
                               {
                                 "Condition": {
@@ -1536,7 +1536,7 @@
                                     ]
                                   }
                                 ],
-                                "ID": "0dbf025e-bb8c-49c0-ab1a-452d5c7106f2"
+                                "ID": "94b6d2c7-4f32-4905-9aea-26c74b2e0c45"
                               },
                               {
                                 "Condition": {
@@ -1586,17 +1586,17 @@
                                     ]
                                   }
                                 ],
-                                "ID": "be5e94a3-c425-480b-b124-ed512dd53e7d"
+                                "ID": "82f3e20e-c676-42a0-ae8f-0592fbb04b34"
                               }
                             ]
                           }
                         ],
-                        "ID": "c308b403-5f3c-4f99-8e79-641351c55dc4"
+                        "ID": "57653ae9-e8bf-4107-9b8d-7c3ba3edf6af"
                       }
                     ]
                   }
                 ],
-                "ID": "956b8614-5cd1-4be8-b415-7c53b7698e7a"
+                "ID": "b3931311-5fe3-4ac0-a0d1-ca8b00378d16"
               }
             ]
           }
@@ -1677,7 +1677,7 @@
                     ]
                   }
                 ],
-                "ID": "00098557-5e19-4c75-93ce-620ddb417a6e"
+                "ID": "12e12e6e-a0ab-42cb-a555-c101b35149f7"
               },
               {
                 "Condition": {
@@ -1737,7 +1737,7 @@
                     "MessageFormula": "このQRには製番がありません。"
                   }
                 ],
-                "ID": "091a6662-1fd8-4422-b9c8-c793a09afdea"
+                "ID": "057bb2ac-0b33-4ab4-bf31-cf40d642c005"
               },
               {
                 "Condition": {
@@ -1758,7 +1758,7 @@
                     "MessageFormula": "入力するページを間違えていませんか？"
                   }
                 ],
-                "ID": "7639d715-885a-4438-9172-7aba6e183d97"
+                "ID": "498a720a-9cfc-40dd-9bd2-b24b42c5b318"
               },
               {
                 "Condition": {
@@ -1779,7 +1779,7 @@
                     "MessageFormula": "QRコードを正しく読み取れませんでした。\r\nQRラベルの中身に誤りがある可能性が高い為、読み取って表示されるQRデータを確認してください。\r\n※分からない場合は職制に確認してください※"
                   }
                 ],
-                "ID": "077e4a80-d528-4fda-a264-a1a071ade9fb"
+                "ID": "bf7c81fe-4f62-434d-bda4-947b1c1dbc11"
               },
               {
                 "Condition": {
@@ -1800,7 +1800,7 @@
                     "MessageFormula": "このQRは工程コード X9901 の伝票です。\r\nX9901 はその他作業実績入力のページで入力してください。"
                   }
                 ],
-                "ID": "0f77e915-39cd-464a-9c0a-b4335df8dcc3"
+                "ID": "89d97824-0922-41cd-b2ce-d95c05f2f654"
               }
             ]
           }
@@ -2023,7 +2023,7 @@
                     }
                   }
                 ],
-                "ID": "3f221111-fc13-47d7-bf91-d8cac798dad3"
+                "ID": "4a48d589-8379-4d62-87b8-4a2b39aa3580"
               },
               {
                 "CommandList": [
@@ -2032,7 +2032,184 @@
                     "MessageFormula": "未入力項目があります！\r\n艇種・艇番・作業時間・Remacs情報を入力してください。"
                   }
                 ],
-                "ID": "dfc06fb7-cba0-4507-b019-f95739b3ea4f"
+                "ID": "29130dd1-d93f-4c46-8149-83ccffeb8957"
+              }
+            ],
+            "Comments": "QRが使えるようになったらこっちを有効化して使う。",
+            "Disabled": true
+          },
+          {
+            "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+            "ConditionAndCommandPairList": [
+              {
+                "Condition": {
+                  "$type": "ForguncyDataAccess.RelationSqlCondition, ForguncyDataAccess",
+                  "SubConditions": [
+                    {
+                      "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                      "param": {
+                        "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                        "cellLocations": [
+                          {
+                            "SerializeProperty": "='生産実績入力 ver2'!F4"
+                          }
+                        ]
+                      },
+                      "compareType": 1
+                    },
+                    {
+                      "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                      "param": {
+                        "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                        "cellLocations": [
+                          {
+                            "SerializeProperty": "='生産実績入力 ver2'!P4"
+                          }
+                        ]
+                      },
+                      "compareType": 1
+                    },
+                    {
+                      "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                      "param": {
+                        "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                        "cellLocations": [
+                          {
+                            "SerializeProperty": "='生産実績入力 ver2'!Z5"
+                          }
+                        ]
+                      },
+                      "compareType": 1
+                    }
+                  ]
+                },
+                "CommandList": [
+                  {
+                    "$type": "Forguncy.Model.UpdateListviewCommand, ServerDesignerCommon",
+                    "ListviewName": "生産実績一覧表",
+                    "UpdateType": 1,
+                    "UpdateValues": [
+                      {
+                        "Column": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='生産実績入力 ver2'!B11"
+                        },
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='生産実績入力 ver2'!F4"
+                        }
+                      },
+                      {
+                        "Column": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='生産実績入力 ver2'!F11"
+                        },
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='生産実績入力 ver2'!P4"
+                        }
+                      },
+                      {
+                        "Column": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='生産実績入力 ver2'!I11"
+                        },
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='生産実績入力 ver2'!Z4"
+                        }
+                      },
+                      {
+                        "Column": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='生産実績入力 ver2'!N11"
+                        },
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='生産実績入力 ver2'!F5"
+                        }
+                      },
+                      {
+                        "Column": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='生産実績入力 ver2'!X11"
+                        },
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='生産実績入力 ver2'!Z5"
+                        }
+                      },
+                      {
+                        "Column": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='生産実績入力 ver2'!S11"
+                        },
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='生産実績入力 ver2'!P5"
+                        }
+                      },
+                      {
+                        "Column": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='生産実績入力 ver2'!AB11"
+                        },
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='生産実績入力 ver2'!BV5"
+                        }
+                      },
+                      {
+                        "Column": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='生産実績入力 ver2'!AF11"
+                        },
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "=IF('生産実績入力 ver2'!AF5=\"\",0,'生産実績入力 ver2'!AF5)"
+                        }
+                      },
+                      {
+                        "Column": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "='生産実績入力 ver2'!AE11"
+                        },
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "=IF('生産実績入力 ver2'!AT5=\"\",\"-\",'生産実績入力 ver2'!AT5)"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "$type": "Forguncy.Model.UpdateListviewCommand, ServerDesignerCommon",
+                    "ListviewName": "生産実績一覧表",
+                    "UpdateType": 3
+                  },
+                  {
+                    "$type": "Forguncy.Model.UpdateListviewCommand, ServerDesignerCommon",
+                    "ListviewName": "生産実績一覧表",
+                    "UpdateType": 6,
+                    "UpdateListviewCommandRunTimeMethodSetting": {
+                      "MethodName": "Reload",
+                      "ParameterValues": {
+                        "clearFilter": false,
+                        "clearSort": false,
+                        "clearRuntimeQueryConditions": false
+                      }
+                    }
+                  }
+                ],
+                "ID": "f3645c83-2989-4c80-8082-cdc8d54cb3e0"
+              },
+              {
+                "CommandList": [
+                  {
+                    "$type": "Forguncy.Model.ShowMessageCommand, ServerDesignerCommon",
+                    "MessageFormula": "未入力項目があります！艇種・艇番・作業時間を入力してください。"
+                  }
+                ],
+                "ID": "eeeb1650-d5aa-4924-a0ef-d1b3559a5695"
               }
             ]
           }
@@ -2166,7 +2343,7 @@
       "BindingInfo": {
         "TableName": "ymia_t_seisan_jissekidt",
         "ColumnName": "社員コード",
-        "GUID": "d60b4808-81d5-4ba4-a79f-a007e5371e59"
+        "GUID": "d56a74f2-3750-483b-a061-6a1f8cd12bbf"
       },
       "CellType": {
         "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
@@ -2323,7 +2500,7 @@
       "BindingInfo": {
         "TableName": "ymia_t_seisan_jissekidt",
         "ColumnName": "工程コード",
-        "GUID": "f4d3074b-cccc-4dfa-b51a-c904ae23dc1d"
+        "GUID": "3d47fb49-a5ef-49c1-a0b4-cc451cfe0258"
       },
       "CellType": {
         "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
@@ -2484,7 +2661,7 @@
       "BindingInfo": {
         "TableName": "ymia_t_seisan_jissekidt",
         "ColumnName": "社員コード",
-        "GUID": "87986ead-a218-42c8-bfd8-a1c2ff1fcd30"
+        "GUID": "5d4e9069-d979-41b6-bf4c-854ef2eff0fa"
       },
       "CellType": {
         "$type": "Forguncy.UserCellType, ServerDesignerCommon",
@@ -2500,7 +2677,7 @@
       "BindingInfo": {
         "TableName": "ymia_t_seisan_jissekidt",
         "ColumnName": "工程コード",
-        "GUID": "1ca10520-2bcb-4470-8b2d-997189426685"
+        "GUID": "a385f4a0-f305-4202-b168-f5d316fa0249"
       },
       "CellType": {
         "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
@@ -2878,7 +3055,7 @@
                     "PageName": "目次"
                   }
                 ],
-                "ID": "09a16bb4-b319-4cf6-84fd-8e84fc4dcb1a"
+                "ID": "371e273d-119c-4416-82ed-6390335a1fe0"
               },
               {
                 "CommandList": [
@@ -2886,7 +3063,7 @@
                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                   }
                 ],
-                "ID": "15d88b0e-2697-4524-8c31-7f3ee18ebb8d"
+                "ID": "f935423c-db31-4039-bfbf-1aa37eb60a22"
               }
             ]
           }
@@ -2967,7 +3144,7 @@
                     "SuccessMessage": "Excelファイルのインポートが正常に完了しました。"
                   }
                 ],
-                "ID": "f310de85-b20d-46e5-9090-90a5df7235fd"
+                "ID": "f0179a33-2e9a-4ee4-8fc6-190f6b98e541"
               }
             ]
           }
@@ -4848,4 +5025,4 @@
     "PaperSize": {},
     "Margin": {}
   }
-}///VrgcbpbOL8pnZk7dvc12ha5Py20f0Dn9BCRA43/BQQNgmoNJiplD+iPhey+n/SiugqmJXDsnmpQ5/dgZHN0n6tQ9fJKqCg4RmQ8YZ8SnsmOxVZJnz4cMuu9/6hfNRe6aji0JIRGtm3Pu+5Su9GkFFv/T/a2/PVXDrMHTk9hUV1Fu78F9nGi8qvixdUstrHqTR1kK7jggPEI15HPgzhyS8Jj8SdA/meXls2zRfI6dq/HgLHOsouVHwaQSGJwsuwuMJmrtZIqHf3hTXi5n6DET8HwEHC2+NoLtNu2aC05PoAZhXXE55kz2CCZBbMrwseCsy0I9mjPxl6C9EpBHPjb46dg40JFXgn9zYt6VMf5/LBl/MrnFUowQPUzW+WooX9sqpX+twMe1R+6pgvXXSdiTeb5YZm4yVWSJU4LjMJWcmBNdcXooYXdf7KtrAn53I26iIdRNBdO3e98akjFH79h3BXsWqoMdmPPKmA/lfesAftaRfggvT33WmdeOsbeceVGJ2cleyHlr27YecKGF13+i87BRm6QoNHhUdA+3rxJ/EVCH2Agf1JJcrXALPwrIHC8egT3KA+GbSH3oA+dZsmexT6VxzEKTnLOOCdaSnagLo33vuzFfVyo0o4v5J8hY+X6gm5JMYC3dcpyrYGHX/zh2sJBEtGkwL4BTfGjF5fZr/A/Ac+IwFC8qcKNe1AHIwmVspcikicqUWUmYluNlE+r8OWN5tTx8Opqq2vQDpmxlrgLPl/w+X8pF9jOocOBmksk0kMO2MfJ7tF/+RixVnl+yEkj2eGj7CMsJ+fs4q3uPZ6W8FLY1Seim3YlegJWgb0JN+cxvRp5QSxAPwnLSpgQltcNbvqt+HmmQNKYg+32U18iIkl+i/TZkfmX1qGFshbheGCDhoVxxyDSyrZ1xoobFA==|920
+}//o23ywUezLADWUvemEH1ka9i0SVSBce9PqrWNg5d7v0JbYLI9FPd0QLBrzeYer0IwlESPZvi8Yko49omDs3sMnLyA9mUoxYQ/exj//lgmk7F/WLJdeY15cfTRD6RH6rGSKH9uN8ooLmkb4CfhVT8jUH9QdlE8ncn0TytH6eILWnHHZ9qUtrJ6MOEjPFY78RYLeojGathTeeE+IMo7Lye0X1jHtVXUB9Qgo1ax2/aoFfIeASXRk+qAktjPTIV4EepvowL9PlZphcRS7fKwwxcde7LgunMwpskAgghaY3qf0wvC1ZUr/K3fh4c0gK3PyQE6GgXhnKLTPa1KtXfaTGPJKGGmliSEeYHWDMOg6lgHUfxro8SWrNOSWuTVRdjNYnjxQ7vO11tr+18Vbm4HNKuJJO0N0JdR1tqMdHOnXCCoUgqE0m8a6Yap4cugDU1A3043K9bSU7NZlox7ovRA1j4n6nXuwz3wALqTgPnxMhfyW0Sktn5SKtrpOTOc2Jg1wUFOb4NjPdaJ/woLPzGpsPkPoJW1WADBoXj9pf0eTtOPvIzaHTQ4V7nPrJJsZz/N006tRY7k+hEqVM5cvFhLlJ3PAlQAUGRf00MNu3DUAynKB2tTMKsV2GvBpyN8AIgmBinRM4L0IjxJIl7t3I7ZHhqTWz726XhOpgPzT5uBoXwZHjyQooeOmihC3EWgRj7APnOObYTnnUMhk/1+90ygAyz8/JdZSC3ioAllEXo8BvLurgFE6/tiBGk8DVZjHh9R8IDRPzwJU6WBgrt1VmL+Lq9FQTZd/4UfHbpryX02krO3aVdCLdo6JSz1z4NCKyFL3yYs+91csPwDBYPZLD23eQwJzq/lBU4pvdyibS9KlmWeIHWS7fHIWJti/2iOanpduFrrrfJLbJsFf1RcbpOH1jOyQA==|920
