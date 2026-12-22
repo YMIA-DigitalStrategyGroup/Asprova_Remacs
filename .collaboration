@@ -403,7 +403,16 @@
   },
   {
     "ModuleName": "TaskScheduler/実績情報連携処理",
-    "ModuleType": 16
+    "State": 1,
+    "LockedBy": {
+      "UserName": "UNITY\\ME023221",
+      "Email": "example@example.com"
+    },
+    "LockDateTime": "2026-12-22T14:07:19.9473349+09:00",
+    "ModuleType": 16,
+    "ToRemoveFiles": [
+      "SchedulerTasks\\生産実績連携\\実績情報連携処理.json"
+    ]
   },
   {
     "ModuleName": "TaskScheduler/生産計画連携処理",
