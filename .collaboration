@@ -424,7 +424,20 @@
   },
   {
     "ModuleName": "Theme",
-    "ModuleType": 9
+    "State": 1,
+    "LockedBy": {
+      "UserName": "UNITY\\ME023221",
+      "Email": "example@example.com"
+    },
+    "LockDateTime": "2026-12-24T10:04:34.5618745+09:00",
+    "ModuleType": 9,
+    "ToRemoveFiles": [
+      "Theme\\CellTypeStyles",
+      "Theme\\ListViewStyles",
+      "Theme\\StyleDefaultNames",
+      "Theme\\ThemeConfig",
+      "Reports\\DefaultTheme.rdlx-theme"
+    ]
   },
   {
     "ModuleName": "image/組み込み画像",
@@ -647,7 +660,7 @@
       "UserName": "UNITY\\ME023221",
       "Email": "example@example.com"
     },
-    "LockDateTime": "2026-12-21T08:42:36.0600513+09:00",
+    "LockDateTime": "2026-12-24T10:04:34.5626386+09:00",
     "ModuleType": 1,
     "ToRemoveFiles": [
       "Pages\\その他実績情報(ライン外)\\その他作業実績入力 Ver2.json",
