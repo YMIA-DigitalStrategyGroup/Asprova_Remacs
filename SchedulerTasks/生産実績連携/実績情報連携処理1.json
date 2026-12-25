@@ -1,0 +1,255 @@
+{
+  "Name": "実績情報連携処理1",
+  "Enabled": true,
+  "Triggers": [
+    {
+      "$type": "Forguncy.SaveLoad.DailyScheduleTriggerSaveData, ServerDesignerCommon",
+      "StartDateTime": 46051.9375,
+      "ScheduleRunInDebugServer": false
+    }
+  ],
+  "Commands": [
+    {
+      "$type": "ServerDesignerCommon.Command.ExecuteSqlCommand, ServerDesignerCommon",
+      "ConnStrId": "MySql本番環境",
+      "Params": {},
+      "SqlStatement": "DELETE FROM ymia_t_asprova_2remacs",
+      "ID": "2cedfbbf1d5e49a9917e045f4b3cdca4",
+      "Comments": "Remacsに送信すべき情報の内容を一度全部削除する"
+    },
+    {
+      "$type": "ServerDesignerCommon.Command.ExecuteSqlCommand, ServerDesignerCommon",
+      "ConnStrId": "MySql本番環境",
+      "Params": {},
+      "SqlStatement": "INSERT INTO ymia_t_asprova_jisseki_new (機種, 機番, 工程コード, 開始日, 終了日)\r\nSELECT \r\n    機種, \r\n    機番, \r\n    'X9900' AS 工程コード, \r\n    開始日, \r\n    終了日\r\nFROM \r\n    ymia_t_asprova_jisseki_new\r\nWHERE \r\n    工程コード = 'D0300'",
+      "ID": "3b20ca08913f4bd2bc8aa7c335c4a287"
+    },
+    {
+      "$type": "ServerDesignerCommon.Command.ExecuteSqlCommand, ServerDesignerCommon",
+      "ConnStrId": "MySql本番環境",
+      "Params": {},
+      "SqlStatement": "INSERT INTO ymia_t_asprova_jisseki_remacs (\r\n    日付,\r\n    機種,\r\n    機番,\r\n    伝票No,\r\n    工程コード,\r\n    開始,\r\n    終了,\r\n    送信フラグ,\r\n    数量\r\n)\r\nSELECT \r\n    new_t.終了日 AS 日付,\r\n    new_t.機種,\r\n    new_t.機番,\r\n    source.DENPYO_NBR AS 伝票No,\r\n    new_t.工程コード,\r\n    1 AS 開始,\r\n    1 AS 終了,\r\n    0 AS 送信フラグ,\r\n    source.SURYO AS 数量\r\nFROM \r\n    ymia_t_asprova_jisseki_new AS new_t\r\nINNER JOIN \r\n    thatchum AS source\r\n    ON REPLACE(source.SEIBAN, ' ', '') = CONCAT(new_t.機種, new_t.機番)\r\n   AND source.KOTEI_CODE = new_t.工程コード\r\nWHERE \r\n    new_t.開始日 IS NOT NULL \r\n    AND new_t.終了日 IS NOT NULL\r\n    AND new_t.開始日 <= new_t.終了日\r\n    AND NOT EXISTS (\r\n        SELECT 1 \r\n        FROM ymia_t_asprova_jisseki_remacs AS remacs_t\r\n        WHERE remacs_t.機種 = new_t.機種\r\n          AND remacs_t.機番 = new_t.機番\r\n          AND remacs_t.工程コード = new_t.工程コード\r\n          AND remacs_t.伝票No = source.DENPYO_NBR -- ★伝票番号での絞り込み\r\n          AND remacs_t.送信フラグ = 1\r\n    )",
+      "ID": "2971bc7caef34257b4c360afa24173c3",
+      "Comments": "ymia_t_asprova_jisseki に存在していて、\nymia_t_asprova_jisseki_remacs にはまだ存在しない実績データだけを追加する（この際　まだ送信フラグは０になっている）\r\n＝重複登録防止付きの差分INSART"
+    },
+    {
+      "$type": "ServerDesignerCommon.Command.ExecuteSqlCommand, ServerDesignerCommon",
+      "ConnStrId": "MySql本番環境",
+      "Params": {},
+      "SqlStatement": "insert into ymia_t_asprova_2remacs\r\nselect 日付, '9998', 伝票No, '', 終了, 0, 0, 開始, 終了, 0\r\nfrom ymia_t_asprova_jisseki_remacs where 送信フラグ = 0\r\n",
+      "ID": "0eb57567e28c46dc87624008b1c91428",
+      "Comments": "ymia_t_asprova_jisseki_remacs のうち、\nまだ送信していない（送信フラグ = 0）実績だけを、\nymia_t_asprova_2remacs に登録する（ただし未送信のもののみ設定）\r\n＝Remacs送信用データ作成"
+    },
+    {
+      "$type": "ServerDesignerCommon.Command.ExecuteSqlCommand, ServerDesignerCommon",
+      "ConnStrId": "MySql本番環境",
+      "Params": {},
+      "SqlStatement": "insert into ymia_t_asprova_2remacs\r\nselect 日付, 社員コード, 伝票番号, '', 0, 0, 作業時間, 0, 0, 0 from ymia_t_seisan_jissekidt\r\nwhere 連携フラグ = 0\r\n",
+      "ID": "585f68799dc844a4a391006148a7a499",
+      "Comments": "ymia_t_seisan_jissekidt のうち、\nまだ Remacs と連携していない（連携フラグ = 0）作業実績だけを、\nymia_t_asprova_2remacs に追加する\r\n＝人作業実績のRemacs送信用データ作成"
+    },
+    {
+      "$type": "Forguncy.Model.Commands.ServerImportExportCSVCommand, ServerDesignerCommon",
+      "CSVOperation": 1,
+      "FilePath": "F:\\Remacs\\Data\\SEISAN_JISSEKI.csv",
+      "TableName": "ymia_t_asprova_2remacs2",
+      "Columns": [
+        {
+          "BindingColumn": {
+            "TableName": "ymia_t_asprova_2remacs2",
+            "ColumnName": "日付",
+            "GUID": "d33989ca-45f0-4068-91d1-636671613c0c"
+          },
+          "CSVColumnNameOrIndex": "日付",
+          "Formatter": "yyyy/MM/dd"
+        },
+        {
+          "BindingColumn": {
+            "TableName": "ymia_t_asprova_2remacs2",
+            "ColumnName": "社員コード",
+            "GUID": "d2c76181-3d63-4a94-98ac-4de59a8e165d"
+          },
+          "CSVColumnNameOrIndex": "社員コード"
+        },
+        {
+          "BindingColumn": {
+            "TableName": "ymia_t_asprova_2remacs2",
+            "ColumnName": "伝票番号",
+            "GUID": "2379e336-a479-4250-be58-a3b293278b6d"
+          },
+          "CSVColumnNameOrIndex": "伝票No"
+        },
+        {
+          "BindingColumn": {
+            "TableName": "ymia_t_asprova_2remacs2",
+            "ColumnName": "棚番号",
+            "GUID": "17d651d5-ce98-4aa4-941a-d94301d72bed"
+          },
+          "CSVColumnNameOrIndex": "棚番"
+        },
+        {
+          "BindingColumn": {
+            "TableName": "ymia_t_asprova_2remacs2",
+            "ColumnName": "良品数",
+            "GUID": "0278e290-c36c-4d73-82b1-7dde7b574e6f"
+          },
+          "CSVColumnNameOrIndex": "良品数"
+        },
+        {
+          "BindingColumn": {
+            "TableName": "ymia_t_asprova_2remacs2",
+            "ColumnName": "不良品数",
+            "GUID": "3c630339-de78-4d16-a0cf-7c76e4fba8f7"
+          },
+          "CSVColumnNameOrIndex": "不良品数"
+        },
+        {
+          "BindingColumn": {
+            "TableName": "ymia_t_asprova_2remacs2",
+            "ColumnName": "作業時間",
+            "GUID": "4b9941bf-70ba-4c31-987e-eec410e4b3f4"
+          },
+          "CSVColumnNameOrIndex": "作業時間"
+        },
+        {
+          "BindingColumn": {
+            "TableName": "ymia_t_asprova_2remacs2",
+            "ColumnName": "着手",
+            "GUID": "6917ffa2-a221-48e4-a23a-f0c4a6803693"
+          },
+          "CSVColumnNameOrIndex": "着手"
+        },
+        {
+          "BindingColumn": {
+            "TableName": "ymia_t_asprova_2remacs2",
+            "ColumnName": "完了",
+            "GUID": "8f1c0c9f-3a3a-4534-99a0-fcdcbb0fba3b"
+          },
+          "CSVColumnNameOrIndex": "完了"
+        },
+        {
+          "BindingColumn": {
+            "TableName": "ymia_t_asprova_2remacs2",
+            "ColumnName": "削除",
+            "GUID": "d0d88122-6a6a-4826-bd16-3eac17ca7a4d"
+          },
+          "CSVColumnNameOrIndex": "削除"
+        }
+      ]
+    },
+    {
+      "$type": "Forguncy.Model.Commands.ServerImportExportCSVCommand, ServerDesignerCommon",
+      "CSVOperation": 1,
+      "FilePath": "F:\\Remacs\\Data\\SEISAN_JISSEKI.csv",
+      "TableName": "ymia_t_asprova_2remacs",
+      "Columns": [
+        {
+          "BindingColumn": {
+            "TableName": "ymia_t_asprova_2remacs",
+            "ColumnName": "日付",
+            "GUID": "f3a7991a-bb9f-461e-9c2f-848ee503149b"
+          },
+          "CSVColumnNameOrIndex": "日付",
+          "Formatter": "yyyy/mm/dd"
+        },
+        {
+          "BindingColumn": {
+            "TableName": "ymia_t_asprova_2remacs",
+            "ColumnName": "社員コード",
+            "GUID": "6a5b0ecf-9945-498c-a1a2-645139604ae3"
+          },
+          "CSVColumnNameOrIndex": "社員コード"
+        },
+        {
+          "BindingColumn": {
+            "TableName": "ymia_t_asprova_2remacs",
+            "ColumnName": "伝票番号",
+            "GUID": "ddb72b83-c770-4ce2-8787-79e7f96e4f13"
+          },
+          "CSVColumnNameOrIndex": "伝票No"
+        },
+        {
+          "BindingColumn": {
+            "TableName": "ymia_t_asprova_2remacs",
+            "ColumnName": "棚番号",
+            "GUID": "cb7f23c5-1e7a-43b6-8454-30fcc1ca4179"
+          },
+          "CSVColumnNameOrIndex": "棚番"
+        },
+        {
+          "BindingColumn": {
+            "TableName": "ymia_t_asprova_2remacs",
+            "ColumnName": "良品数",
+            "GUID": "2609ade8-a10e-4efb-b113-cae39d5e66fa"
+          },
+          "CSVColumnNameOrIndex": "良品数"
+        },
+        {
+          "BindingColumn": {
+            "TableName": "ymia_t_asprova_2remacs",
+            "ColumnName": "不良品数",
+            "GUID": "984ceef3-5ee7-46c8-b94b-103174682b1e"
+          },
+          "CSVColumnNameOrIndex": "不良品数"
+        },
+        {
+          "BindingColumn": {
+            "TableName": "ymia_t_asprova_2remacs",
+            "ColumnName": "作業時間",
+            "GUID": "4b1e1200-499c-4c89-9bf4-12bb7b976c99"
+          },
+          "CSVColumnNameOrIndex": "作業時間"
+        },
+        {
+          "BindingColumn": {
+            "TableName": "ymia_t_asprova_2remacs",
+            "ColumnName": "着手",
+            "GUID": "a296ef0e-f5cd-4d82-bf19-2c2e32e4677d"
+          },
+          "CSVColumnNameOrIndex": "着手"
+        },
+        {
+          "BindingColumn": {
+            "TableName": "ymia_t_asprova_2remacs",
+            "ColumnName": "完了",
+            "GUID": "fa69fc92-8566-42e9-abdf-82a4ae753c60"
+          },
+          "CSVColumnNameOrIndex": "完了"
+        },
+        {
+          "BindingColumn": {
+            "TableName": "ymia_t_asprova_2remacs",
+            "ColumnName": "削除",
+            "GUID": "c876fd59-bb9a-41d5-88dc-74b351e31e82"
+          },
+          "CSVColumnNameOrIndex": "削除"
+        }
+      ],
+      "Disabled": true
+    },
+    {
+      "$type": "ServerDesignerCommon.Command.ExecuteSqlCommand, ServerDesignerCommon",
+      "ConnStrId": "MySql本番環境",
+      "Params": {},
+      "SqlStatement": "UPDATE `ymia_t_asprova_jisseki_remacs` SET `送信フラグ` = 1 where `送信フラグ` = 0",
+      "ID": "c1b3380b4687497e96c184e4d9241fad",
+      "Comments": "ymia_t_asprova_jisseki_remacs にある\n未送信（送信フラグ = 0）の実績データを、\nすべて「送信済み（1）」に変更する"
+    },
+    {
+      "$type": "ServerDesignerCommon.Command.ExecuteSqlCommand, ServerDesignerCommon",
+      "ConnStrId": "MySql本番環境",
+      "Params": {},
+      "SqlStatement": "UPDATE `ymia_t_seisan_jissekidt` set `連携フラグ` = 1 where `連携フラグ` = 0",
+      "ID": "571f0b21e2f641e0a994934961188935",
+      "Comments": "ymia_t_seisan_jissekidt にある\n未連携（連携フラグ = 0）の作業実績を、\nすべて「連携済み（1）」に変更する"
+    },
+    {
+      "$type": "Forguncy.Model.BatchProgramCommand, ServerDesignerCommon",
+      "Path": "cmd.exe",
+      "Arguments": "/c F:\\Remacs\\App\\SeisanJissekiCopy.bat",
+      "WorkingDirectory": "F:\\Remacs\\App",
+      "Comments": "AWSで対応する※9月23日の打合せで無効化にした",
+      "Disabled": true
+    }
+  ]
+}

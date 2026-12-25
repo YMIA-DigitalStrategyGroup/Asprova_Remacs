@@ -44,7 +44,7 @@
       "$type": "ServerDesignerCommon.Command.ExecuteSqlCommand, ServerDesignerCommon",
       "ConnStrId": "MySql本番環境",
       "Params": {},
-      "SqlStatement": "insert into ymia_t_asprova_2remacs\r\nselect 日付, 社員コード, 伝票番号, '', 0, 0, 作業時間, 0, 0, 0 from ymia_t_seisan_jissekidt\r\nwhere 連携フラグ = 0\r\n",
+      "SqlStatement": "insert into ymia_t_asprova_2remacs\r\nselect 日付, 社員コード, 伝票番号, '', 0, 0, 作業時間, 0, 0, 0 from ymia_t_seisan_jissekidt\r\nwhere 連携フラグ = 0 and 伝票番号 > 0 \r\n",
       "ID": "6f238e2329ef4199a7281eb59886a9ca",
       "Comments": "ymia_t_seisan_jissekidt のうち、\nまだ Remacs と連携していない（連携フラグ = 0）作業実績だけを、\nymia_t_asprova_2remacs に追加する\r\n＝人作業実績のRemacs送信用データ作成"
     },
