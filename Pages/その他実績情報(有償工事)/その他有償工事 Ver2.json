@@ -129,6 +129,8 @@
   "Values": {
     "1,1": "特殊工事実績入力画面",
     "1,12": "更新",
+    "1,72": "絞り込み工程",
+    "2,35": "全員表示",
     "2,134": "⇧工程自動入力に必要な箱",
     "3,1": "工事番号",
     "3,11": "艇種",
@@ -212,7 +214,7 @@
                     "MessageFormula": "データを更新しました！！"
                   }
                 ],
-                "ID": "46d6a63f-9e03-40d0-8164-a9b893c5bf00"
+                "ID": "78484da4-b4d8-4485-8b59-2972145ea2b4"
               }
             ]
           }
@@ -225,6 +227,26 @@
           "Color": "Background 1",
           "UseCellTypeForeColor": true
         }
+      }
+    },
+    "2,35": {
+      "CellType": {
+        "$type": "Forguncy.ButtonCellType, ServerDesignerCommon",
+        "CommandList": [
+          {
+            "$type": "Forguncy.Model.SetCellPropertyCommand, ServerDesignerCommon",
+            "PropertyItemsList": [
+              {
+                "TargetCells": {
+                  "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                  "SerializeProperty": "='その他有償工事 Ver2'!BZ2"
+                }
+              }
+            ]
+          }
+        ],
+        "Text": "全員表示",
+        "TemplateKey": "スタイル1"
       }
     },
     "3,5": {
@@ -474,6 +496,19 @@
             "DisplayColumn": "氏名"
           }
         },
+        "ItemsQuery": {
+          "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+          "ColumnBindingInfo": {
+            "TableName": "ymia_m_seisan_kouteishain_new",
+            "ColumnName": "工程コード",
+            "GUID": "03a4cd90-3df1-4552-ae21-584e2222b44e"
+          },
+          "Value": {
+            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+            "SerializeProperty": "='その他有償工事 Ver2'!BZ2"
+          }
+        },
+        "NullFormulaValueQueryPolicy": 1,
         "ItemsSort": {
           "OrderByColumns": [
             {
@@ -535,7 +570,7 @@
               "TableValueType": 0,
               "BindingInfos": [
                 {
-                  "GUID": "bdec45fc-3510-48b6-8ff6-e501690b6292",
+                  "GUID": "5702059a-f77c-4950-a9d8-fbca4f106c68",
                   "BindingInfo": {
                     "TableName": "ymia_m_seisan_keisu",
                     "ColumnName": "係数",
@@ -557,7 +592,7 @@
                 }
               }
             },
-            "ID": "9b8a688b16de49c38574f2f44c4fc7fa",
+            "ID": "aa30b196697e4a298eca9453f5a3a007",
             "Disabled": true
           },
           {
@@ -617,6 +652,16 @@
                 "TargetCells": {
                   "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
                   "SerializeProperty": "='その他有償工事 Ver2'!AT4"
+                },
+                "Value": {
+                  "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                  "SerializeProperty": "='その他有償工事 Ver2'!主工程"
+                }
+              },
+              {
+                "TargetCells": {
+                  "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                  "SerializeProperty": "='その他有償工事 Ver2'!BZ2"
                 },
                 "Value": {
                   "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -1072,7 +1117,7 @@
                             "MessageFormula": "削除フラグが1のデータです。\r\nこのデータ自体取り消されている可能性が高い為、職制へ確認してください。"
                           }
                         ],
-                        "ID": "68c36f7e-aaa6-48f9-91c2-be56fe788fa8"
+                        "ID": "5b0cbf0a-6266-4eb1-b783-db5c7686af20"
                       },
                       {
                         "CommandList": [
@@ -1133,7 +1178,7 @@
                                     ]
                                   }
                                 ],
-                                "ID": "dd661c00-bb4d-428a-b953-7555ea587828"
+                                "ID": "8fbc3c02-c112-4667-b238-8fd25bb532e9"
                               },
                               {
                                 "Condition": {
@@ -1190,7 +1235,7 @@
                                     "MessageFormula": "この伝票番号には製番がありません。"
                                   }
                                 ],
-                                "ID": "048820e6-918e-4df6-bd41-45f037a10769"
+                                "ID": "cb0c3e7f-10c0-4408-8b04-ce3d7862db43"
                               },
                               {
                                 "Condition": {
@@ -1211,7 +1256,7 @@
                                     "MessageFormula": "入力するページを間違えていませんか？"
                                   }
                                 ],
-                                "ID": "be8f56c0-57dc-4657-9665-2cb9b52863ac"
+                                "ID": "e36d2835-07fa-480a-b786-681eba12015d"
                               },
                               {
                                 "Condition": {
@@ -1232,17 +1277,17 @@
                                     "MessageFormula": "この伝票番号は見つかりませんでした。入力した伝票番号に誤りがないか確認してください。\r\n※分からない場合は職制に確認してください※"
                                   }
                                 ],
-                                "ID": "1b84f025-54eb-4cdb-95b0-86c0e90bcc3b"
+                                "ID": "41834e72-585a-48b0-b687-25df084bb5ab"
                               }
                             ]
                           }
                         ],
-                        "ID": "38fb5364-f795-41f0-99e3-f92e43fc256b"
+                        "ID": "4ab303d9-d365-4ada-8316-d7da89396c2b"
                       }
                     ]
                   }
                 ],
-                "ID": "3e60e87d-e863-4cd2-ba07-0f9b881e5fb5"
+                "ID": "91ad8260-70d2-4199-9309-eb5cfa759d92"
               }
             ]
           }
@@ -1327,7 +1372,7 @@
                     ]
                   }
                 ],
-                "ID": "398caee9-48f9-4766-a99d-b124555b7b84"
+                "ID": "c00e86c5-d6c2-48f9-bb9a-ec63828e147b"
               },
               {
                 "Condition": {
@@ -1394,7 +1439,7 @@
                     "MessageFormula": "このQRには製番がありません"
                   }
                 ],
-                "ID": "7d21659d-61bc-4b5b-b443-4e2ccb4b7f07"
+                "ID": "f5218ae5-6c85-4d72-ab03-38ebe97a8d3d"
               },
               {
                 "Condition": {
@@ -1415,7 +1460,7 @@
                     "MessageFormula": "入力するページを間違えていませんか？"
                   }
                 ],
-                "ID": "eaaceb38-a0da-4673-b2af-b7d6b2de6107"
+                "ID": "85ecc223-b349-4ba2-8d98-b5cbf3cb8919"
               },
               {
                 "Condition": {
@@ -1436,7 +1481,7 @@
                     "MessageFormula": "QRコードを正しく読み取れませんでした。\r\nQRラベルの中身に誤りがある可能性が高い為、読み取って表示されるQRデータを確認してください。\r\n※分からない場合は職制に確認してください※"
                   }
                 ],
-                "ID": "1b22065a-d67b-49ea-ae6c-f5b88669bf98"
+                "ID": "8b2cb61f-bc1d-4cac-858b-5923b7cdcdd0"
               }
             ]
           }
@@ -1618,7 +1663,7 @@
                     "UpdateType": 3
                   }
                 ],
-                "ID": "a2667074-496e-4c81-9c66-88c5cb2f2027"
+                "ID": "958c8e22-8e33-43f8-87a0-ce5d50693f9a"
               },
               {
                 "CommandList": [
@@ -1627,9 +1672,10 @@
                     "MessageFormula": "未入力項目があります！"
                   }
                 ],
-                "ID": "12700101-e024-4ed4-984a-6a02bf498a07"
+                "ID": "e8acfae8-58e4-4128-99a6-88adfd51ab18"
               }
             ],
+            "Comments": "QRが使えるようになったらこっちを有効化して使う。",
             "Disabled": true
           },
           {
@@ -1791,7 +1837,7 @@
                     "UpdateType": 3
                   }
                 ],
-                "ID": "775633ba-07b5-4f35-8188-3df726c153c7"
+                "ID": "5427108b-9d66-400d-a709-fa9cb9423ed4"
               },
               {
                 "CommandList": [
@@ -1800,7 +1846,7 @@
                     "MessageFormula": "未入力項目があります！"
                   }
                 ],
-                "ID": "5fe32140-623a-40e2-bc99-195b1b1820b5"
+                "ID": "2805604c-571f-4aba-bc7b-5cfd92896849"
               }
             ]
           }
@@ -1828,7 +1874,7 @@
           "ColumnBindingInfo": {
             "TableName": "ymia_t_seisan_jissekikouji",
             "ColumnName": "日付",
-            "GUID": "b4735387-647b-4714-a73d-c1f373b344e3"
+            "GUID": "a5b7b9d6-5a1e-4e1c-a29c-80ba12afb716"
           },
           "Value": {
             "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -1903,7 +1949,7 @@
       "BindingInfo": {
         "TableName": "ymia_t_seisan_jissekikouji",
         "ColumnName": "工程コード",
-        "GUID": "c854be89-25e8-4f4b-95de-7463626c4cd4"
+        "GUID": "63d1899d-9b4f-45be-a9d5-6bfbba65656e"
       },
       "CellType": {
         "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
@@ -1953,7 +1999,7 @@
       "BindingInfo": {
         "TableName": "ymia_t_seisan_jissekikouji",
         "ColumnName": "社員コード",
-        "GUID": "32c8c003-8420-4b4e-8668-acebae0c88ab"
+        "GUID": "576f9d2a-846c-40cf-9b0e-f133b5b7c789"
       },
       "CellType": {
         "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
@@ -2289,7 +2335,7 @@
           "ColumnBindingInfo": {
             "TableName": "v_艇種集計用",
             "ColumnName": "日付",
-            "GUID": "5e881f33-04c7-43b0-84cd-092d75ce57a0"
+            "GUID": "04d9f152-c555-465a-b74e-033163cfcbe5"
           },
           "Value": {
             "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -2333,7 +2379,7 @@
       "BindingInfo": {
         "TableName": "v_艇種集計用",
         "ColumnName": "社員コード",
-        "GUID": "270962a6-07f6-4254-ab84-10957c19fb86"
+        "GUID": "ab982bbf-345b-4db9-b3f8-93f780c6c1ff"
       },
       "CellType": {
         "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
@@ -2417,7 +2463,7 @@
       "BindingInfo": {
         "TableName": "v_艇種集計用",
         "ColumnName": "工程コード",
-        "GUID": "310d3fd3-e9d2-44ae-8260-ecfdc7b2e9d1"
+        "GUID": "4c42883e-3111-4022-b898-c65f9ea54991"
       },
       "CellType": {
         "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
@@ -2695,7 +2741,7 @@
           "ColumnBindingInfo": {
             "TableName": "v_工事集計用",
             "ColumnName": "日付",
-            "GUID": "97483bdd-565c-4aad-b6ff-6ee7cca7d4b9"
+            "GUID": "25a4bf67-6a83-421e-80d5-c20eeca0e3c4"
           },
           "Value": {
             "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -2739,7 +2785,7 @@
       "BindingInfo": {
         "TableName": "v_工事集計用",
         "ColumnName": "社員コード",
-        "GUID": "066764a8-1bd7-4b02-98d8-b01b0e1e7367"
+        "GUID": "0295fdbe-f1c2-4652-a61b-7dfedf4c97e1"
       },
       "CellType": {
         "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
@@ -2823,7 +2869,7 @@
       "BindingInfo": {
         "TableName": "v_工事集計用",
         "ColumnName": "工程コード",
-        "GUID": "6f08f490-a866-4972-bd20-113513e97dcb"
+        "GUID": "215b8e48-6ea1-4f5d-aa6c-6e41cdd2d9f5"
       },
       "CellType": {
         "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
@@ -2918,7 +2964,7 @@
                     "PageName": "目次"
                   }
                 ],
-                "ID": "d233acf4-5ec2-40e6-b0a2-c388cffaec9b"
+                "ID": "06f3a127-7cfa-4886-9df7-bb1f93f37214"
               },
               {
                 "CommandList": [
@@ -2926,7 +2972,7 @@
                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                   }
                 ],
-                "ID": "164ed02c-8c6b-4fb2-b8ec-45cfdefe0e28"
+                "ID": "ac76aade-8154-47c7-a35c-26b20fedafaa"
               }
             ]
           }
@@ -3022,7 +3068,7 @@
                     ]
                   }
                 ],
-                "ID": "6975dceb-49a4-4348-8263-24e0fee717ca"
+                "ID": "48ece7a2-afae-4ddd-8000-11bddc4d8137"
               }
             ]
           }
@@ -3411,6 +3457,17 @@
       "1,10": 3,
       "1,12": 1,
       "1,17": 1,
+      "1,72": 1,
+      "1,73": 1,
+      "1,74": 1,
+      "1,75": 1,
+      "1,76": 1,
+      "1,77": 1,
+      "1,78": 1,
+      "1,79": 1,
+      "1,80": 1,
+      "1,81": 1,
+      "1,82": 1,
       "1,83": 0,
       "1,84": 1,
       "1,85": 1,
@@ -8474,7 +8531,10 @@
     "10,20,1,5",
     "11,1,15,51",
     "30,83,12,59",
-    "45,83,12,59"
+    "45,83,12,59",
+    "1,72,1,5",
+    "1,77,1,6",
+    "2,35,1,6"
   ],
   "PageInfo": {
     "$type": "Forguncy.Model.Pages.NormalPage, ServerDesignerCommon",
@@ -8500,4 +8560,4 @@
     "PaperSize": {},
     "Margin": {}
   }
-}//8qZciwydXNLCLaYZCOc3uBQ+F9WkrINbChuFQcwqAX5eQa+fYe01YSenRYYcft33XYpMkqbZhi5Q3CH9uXTpzutQDerZeC62JbfHSkkeBS+Pa0TQ96QEwryRHZ69DZEuydtyx1C9uM1Q13eZyOurBdt/YpTsE7lNl6bzrOSJ3m7PRwufsu1EU9K34xvh83JicVfGsWUQlsDegANI87cz0j/B8Q75DVEUpKLqVu6LaheSvxUgFb+ka4P9z1C2GlsdgQ8pQ0xA9shFAYDqL7wUrLoQpEmNj/jtT9qS1omTDFmhURCGC9xWOr45omc0TY5Ic4mtqFpUc/+6JYPOZN88Ed1PPCM8OQyTbyXrj8YGCZTL3B+2Lj++C5nVk77DIdfMg09RVMLwerQTTASNCoCR0ENKMYg0PWWsnl5ukcfMcf4AT9cUDmM41txVDAnxM3v+e9jiaVMOg8T5H01BsQI2khVI0yWayK6FmKbcFfNhEabCJi7Rj6ni8cBcePRs5oN9GTluztEWnj/KvKe7bdWKcswzy3TDAHNQ0UQep7BoeKm4GRW+MeUb2KstSYr34Vv6rs8UMocNWqKdYISHCVTT8mEMbFVf8mJEAmTzjoeW1fYmQrnS8328LNu54nMgia6A8Y8/SmUEYFzLMXcLH+t16kS25J8rVwJ5GzjRvAoxgayKTxjWW8T++WsMB9XGGrguXuIL6pbsMVQaL3UKuh5biGXSCHOr3OH+lLSJIYsa/1rNNU36gKKoeO1O0VNzG1eqor2D7ydZnZY+1mFNfAyYhDHLFAxcO4ApOLHVo+wt47bXHJCz0itKoP5WsDqB6S+hVHlrthWVl+5kgs374cGC5xJkP51V4XNH6OlZ+X+v8OVTyyuzVYwfmjhBwccd9bMTrH0oZUvnoPYVYnNqdjYJKA==|920
+}//v39xmekSqVr3+tUOtPj+6eRo9DjaKfk3rXGkOmclgnkSemBeUPpqnUVFAaUtbiMuSfUdtLp27X1CjbOcDKNU1i8ScBLuffC3LAvImtZaDgsCr0LiMk2Lqn1vAKoKQhb7epY0fPYZeKrnWQzV7yDoyyQu1kmfFYWpw6BWbnGFUOvp4cz/R05xSnIHRbBIFgvAxjZyrJjQ/R5RdkjR9u5bU6CM2pvLZajgv64euLFBjH3G7PaURZgx6KAiB7wP6oeDCYoeVKxsAbm+zYJXbNxSOCd+kuh9RrF+qoE5JEmwY5KGtghystRWjsOJeqgqPlDjtCX/BWY1cTEkHIENy9jbfy8n2M2DbHY1blI5NGdfx+vwasQZK+E0g2jK9sx9Pk3YCV5xqcNEg0RZOjpsSqp8tfXZZfa4RAQxlwu4frHPwOZ6civCxmmakDIk8IPg9SwY5S2ctHj/dfrcUP8fXLPt3F5uoWVtRnoEZc5x/EfRV8EvaVGnXwlrvkEK30ADS/zvIOxSec4J3BrcfNgavPLcKRj6s50ClnSS5vDw7otIe3hKmdoH4IF02ZpsCYeQom8RZRqK/UID+Xcm9APRrgUUoxa25qJX54Y9EYXWczp7q99aYN2zcpBYATyPJEOiWBY1gjezq4AkO5Q4Uu000N46HKwksJpMQ5lXIAwklG3IFnST+aNNSFH4NbBWNvcgDkl1jQ64ksuY+dsWOroVOSGBhmnEdI6MIZwuNnGqN+8T1+zgken+XHIoUuSnUFjdGaQ92xJpJB+H1jVBgSr6qLhUeSDHmnnJlLtF+kY2FQnSYcMXIPV3avfaL9AntY2ofJ8rMB8W+82SWe6WSfHDjFwmxglvSvk9KZD9RntF1OcE3PAj7xRCADDXAewT3J7agE+DgEpvghc0sm4sUoKL+8sIIg==|920

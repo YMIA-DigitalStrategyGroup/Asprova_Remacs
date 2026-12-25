@@ -3,8 +3,8 @@
   "Enabled": true,
   "Triggers": [
     {
-      "$type": "Forguncy.SaveLoad.OneTimeScheduleTriggerSaveData, ServerDesignerCommon",
-      "StartDateTime": 46051.0,
+      "$type": "Forguncy.SaveLoad.DailyScheduleTriggerSaveData, ServerDesignerCommon",
+      "StartDateTime": 46051.9375,
       "ScheduleRunInDebugServer": false
     }
   ],

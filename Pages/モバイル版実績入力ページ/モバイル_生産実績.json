@@ -85,8 +85,8 @@
     "8,31": "IF(AF6>0,LEFT(QRデータ_生産,AF6-1),\"\")",
     "6,31": "IF(AF6=0,0,IFERROR(FIND(\",\",QRデータ_生産,AF6+1),0))",
     "7,31": "IF(AF7=0,0,IFERROR(FIND(\",\",QRデータ_生産,AF7+1),0))",
-    "12,31": "IF(QRデータ_生産=\"\",\"\",IF(OR(AF8=0,IFERROR(FIND(\",\",QRデータ_生産,AF8+1),0)>0),\"形式エラー\",IF(AND(TRIM(AF10)<>\"\",TRIM(AF11)<>\"\"),\"生産実績\",IF(AND(TRIM(AF10)<>\"\",TRIM(AF11)=\"\"),\"特殊工事\",IF(AND(TRIM(AF10)=\"\",TRIM(AF11)=\"\"),\"製番なし\",\"形式エラー\")))))",
-    "19,31": "IF(OR(F4=\"\",F4=AF9),\"\",IF(IFERROR(AF16,\"\")=\"\",\"見つからない\",IF(TRIM(AF17)=\"\",\"製番なし\",IF(ISNUMBER(FIND(\" \",TRIM(AF17))),\"生産実績\",\"特殊工事\"))))",
+    "12,31": "IF(QRデータ_生産=\"\",\"\",IF(OR(AF8=0,IFERROR(FIND(\",\",QRデータ_生産,AF8+1),0)>0),\"形式エラー\",IF(TRIM(AF12)=\"X9901\",\"X9901\",IF(AND(TRIM(AF10)<>\"\",TRIM(AF11)<>\"\"),\"生産実績\",IF(AND(TRIM(AF10)<>\"\",TRIM(AF11)=\"\"),\"特殊工事\",IF(AND(TRIM(AF10)=\"\",TRIM(AF11)=\"\"),\"製番なし\",\"形式エラー\"))))))",
+    "19,31": "IF(OR(F4=\"\",F4=AF9),\"\",IF(IFERROR(AF16,\"\")=\"\",\"見つからない\",IF(TRIM(AF18)=\"X9901\",\"X9901\",IF(TRIM(AF17)=\"\",\"製番なし\",IF(ISNUMBER(FIND(\" \",TRIM(AF17))),\"生産実績\",\"特殊工事\")))))",
     "20,31": "IF(OR(F4=\"\",F4=AF9),\"\",IFERROR(IF(OR(UPPER(AF19&\"\")=\"TRUE\",AF19&\"\"=\"1\"),\"削除あり\",\"\"),\"\"))",
     "21,31": "IF(AF20=\"生産実績\",TRIM(LEFT(TRIM(AF17),FIND(\" \",TRIM(AF17))-1)),\"\")",
     "22,31": "IF(AF20=\"生産実績\",TRIM(MID(TRIM(AF17),FIND(\" \",TRIM(AF17))+1,20)),\"\")"
@@ -187,7 +187,7 @@
                     ]
                   }
                 ],
-                "ID": "b90cb091-d421-4424-97cb-ab4a0dfab9fc"
+                "ID": "4b3f3782-b011-4877-a2aa-373970c12c44"
               },
               {
                 "Condition": {
@@ -247,7 +247,7 @@
                     "MessageFormula": "このQRには製番がありません。"
                   }
                 ],
-                "ID": "625d4564-c3d0-4560-b9c7-3840f4dea67a"
+                "ID": "986a1246-37c7-4b2f-b59c-2b366d9b7443"
               },
               {
                 "Condition": {
@@ -268,7 +268,7 @@
                     "MessageFormula": "入力するページを間違えていませんか？"
                   }
                 ],
-                "ID": "25e8b6ef-73d5-45c3-b2bb-f380c7241527"
+                "ID": "21cec0b8-ea69-49a0-81c3-bf3fa4cd51d4"
               },
               {
                 "Condition": {
@@ -289,7 +289,28 @@
                     "MessageFormula": "QRコードを正しく読み取れませんでした。\r\nQRラベルの中身に誤りがある可能性が高い為、読み取って表示されるQRデータを確認してください。\r\n※分からない場合は職制に確認してください※"
                   }
                 ],
-                "ID": "ad380142-59f0-402a-abc2-a8d5f33f331c"
+                "ID": "d78054d5-e62d-4a88-b698-5052ccfc2884"
+              },
+              {
+                "Condition": {
+                  "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                  "param": {
+                    "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                    "cellLocations": [
+                      {
+                        "SerializeProperty": "=モバイル_生産実績!AF13"
+                      }
+                    ]
+                  },
+                  "value": "X9901"
+                },
+                "CommandList": [
+                  {
+                    "$type": "Forguncy.Model.ShowMessageCommand, ServerDesignerCommon",
+                    "MessageFormula": "このQRは工程コード X9901 の伝票です。\r\nX9901 はその他作業実績入力のページで入力してください。"
+                  }
+                ],
+                "ID": "4998cc7f-f2d5-46bb-94bf-e446c2202b7b"
               }
             ]
           }
@@ -581,7 +602,7 @@
                             ]
                           }
                         ],
-                        "ID": "f704f870-6b35-4672-bbcf-451ae0da82b1"
+                        "ID": "65253b42-cbd2-4557-ac91-94bdea70ab7b"
                       },
                       {
                         "CommandList": [
@@ -638,7 +659,7 @@
                                     ]
                                   }
                                 ],
-                                "ID": "91114a7a-3752-41fe-bf20-05341e28bccf"
+                                "ID": "540e0681-0612-4477-9621-e68e4a6265f2"
                               },
                               {
                                 "Condition": {
@@ -688,7 +709,7 @@
                                     "MessageFormula": "この伝票番号には製番がありません。"
                                   }
                                 ],
-                                "ID": "f176495f-4b85-4441-9e61-d083440a05c1"
+                                "ID": "f1543910-8e04-40c6-9482-439a63db876a"
                               },
                               {
                                 "Condition": {
@@ -738,7 +759,7 @@
                                     ]
                                   }
                                 ],
-                                "ID": "41a4787f-7b37-41cd-b0ff-c25a3938cd4c"
+                                "ID": "38d2d365-b047-454a-8c37-a979eab753b3"
                               },
                               {
                                 "Condition": {
@@ -788,17 +809,67 @@
                                     ]
                                   }
                                 ],
-                                "ID": "d054023d-4028-4fad-a692-21a989021a0a"
+                                "ID": "d7f5089f-48eb-4a37-ab89-1f3dcac1226f"
+                              },
+                              {
+                                "Condition": {
+                                  "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                                  "param": {
+                                    "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                                    "cellLocations": [
+                                      {
+                                        "SerializeProperty": "=モバイル_生産実績!AF20"
+                                      }
+                                    ]
+                                  },
+                                  "value": "X9901"
+                                },
+                                "CommandList": [
+                                  {
+                                    "$type": "Forguncy.Model.ShowMessageCommand, ServerDesignerCommon",
+                                    "MessageFormula": "この伝票番号は工程コード X9901 の伝票です。\r\nX9901 はその他作業実績入力のページで入力してください。"
+                                  },
+                                  {
+                                    "$type": "Forguncy.Model.SetCellPropertyCommand, ServerDesignerCommon",
+                                    "PropertyItemsList": [
+                                      {
+                                        "TargetCells": {
+                                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                                          "SerializeProperty": "=モバイル_生産実績!F1"
+                                        }
+                                      },
+                                      {
+                                        "TargetCells": {
+                                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                                          "SerializeProperty": "=モバイル_生産実績!F2"
+                                        }
+                                      },
+                                      {
+                                        "TargetCells": {
+                                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                                          "SerializeProperty": "=モバイル_生産実績!工程コード_生産"
+                                        }
+                                      },
+                                      {
+                                        "TargetCells": {
+                                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                                          "SerializeProperty": "=モバイル_生産実績!F4"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "ID": "0dbe0239-e6cc-475a-ab79-e50fba1a7a41"
                               }
                             ]
                           }
                         ],
-                        "ID": "65e4de3e-179f-4abe-bdb8-f3886060c068"
+                        "ID": "a59b32d2-b23e-400c-b92f-84bdee18809c"
                       }
                     ]
                   }
                 ],
-                "ID": "860ba83c-3d1b-46eb-99f3-c1979461dea2"
+                "ID": "62cfa9fe-3941-4769-a0e4-8e58a87b04fc"
               }
             ]
           }
@@ -1171,7 +1242,7 @@
                     "Disabled": true
                   }
                 ],
-                "ID": "1411cefd-db9a-4e2b-9ab2-892e3dc0945c"
+                "ID": "eaab7948-a8f6-4157-abdb-e97020dc1f6e"
               },
               {
                 "CommandList": [
@@ -1180,7 +1251,7 @@
                     "MessageFormula": "未入力項目があります！\r\n艇種・艇番・作業時間・Remacs情報を入力してください。"
                   }
                 ],
-                "ID": "a3eb1a31-04d1-46a2-b001-d29d65ddd01f"
+                "ID": "94b88540-f9bf-4e31-8d21-a4c519651923"
               }
             ]
           }
@@ -1228,7 +1299,7 @@
                     "MessageFormula": "データを更新しました！！"
                   }
                 ],
-                "ID": "56ff0266-1752-4e6e-ad66-395b77c8eadf"
+                "ID": "6c5e637c-f831-4a18-8f28-a47096532d67"
               }
             ]
           }
@@ -1305,7 +1376,7 @@
       "BindingInfo": {
         "TableName": "ymia_t_seisan_jissekidt",
         "ColumnName": "工程コード",
-        "GUID": "939a7798-5074-4833-820d-9ea179a846e2"
+        "GUID": "06a8aec9-8d57-4511-b4cb-e7d4ac8d6579"
       },
       "CellType": {
         "$type": "Forguncy.DropDownListCellType, ServerDesignerCommon",
@@ -2553,4 +2624,4 @@
       "Formula": "モバイル_生産実績!$AF$14"
     }
   ]
-}//aBeu8Xtt8EcCETFSINPqajbVihjzdXWAnls+3NR3QyErAPjwKIRsvxuxPqKcgSeYM6cnvFw4WEMNnEEBTSOPTLJiwP/wUGC+ZcS3PIRUSe2f7ZJpp060kBtkS5h4RUQoFeaGNQbAAApJIvGEO+m+dAWeQr2AfOJ1pHiqlqr1l1EZn0PCeGR9blRSpiktmuQBfieopsAoWM21D5s8j8YmG+L29NuotV5R3rpyRaLEQVYZ0ScZRhiq0CRgff5P/YjTgk76RbA2svKn4upBUrH0gNeFvH4nozW//VMpdqAgc6A4B4zpBdW82HE5kEywdt4dTMLbKsJlTO98A/yjovPBkklO3UdLhQxOUNHQQphEMVHaL9MhhpuR23NaRZygH5vt9Yn2U2k/GKOaiILdNegJoAuFNztTLe7a9yh8n1RlqB4VxVioCyt4grdqbdSz2hmR5rcpV9okynszh14VslziAi8cDMYvZJmyjBl82wNIY1XL8Z1S+rma7D7VqvzspciuOPDeUWDDq79yjby+4S50JEPM2mXhMGMg/geXpj3EjE8uvnoJKW8EOc0PDSSCEMPErIluuwUrKKR/cv1aytX//hBbgBJT+QwuUiHHwUAgmP/jyVx6SGQoGKuizsOH8jHjrK4CmbQcwOJCvChIPvgNJ4ZlQ46TB0APrs85I3edMbu5td3zFceEt4Z3WlvANC8hlaIqWDPxk8EItpIZOuI74Ht2OG8UUPmlS9Vi7JoEddJRI4UUOmzIX0VSwMXFuGUBN3lvaCwB2aWKbbu7ijLzMjylnnnnMUO+IRyFyObulmv6XUoQAtHCjuQmgmmaYSUEAwd/RoU/yT92cu5HLPHj6w8slFO2GhwGpIp9xIRI9Aoc40jL8A1ogzlucdsBqUTEmgHcQ7a2w1c0XWwP9lwhfQ==|920
+}//GMo5eSgc+UaY6QM1XCYGMrxFHSQCExUxdNxLxFerHzr+WKrp/n9PNly6QugCcOH5GC/jc4hY9SG9AHYMIjmKJhFrat66KAQ0575CFBH9HMbB0ftQ/TshYfcV2DZnyzviQUnALB46uLLPdEU4wdHAL6tPpAjV5EsXVTy9+xNj9tALpUbhMk8y2H/DfT/ZzVQ5/KhKqeV6CytvFEX87MjiNj9Zs3QmFXR0vvNKtcPrJ04+Gtj9wbAn88ZvaakOBanYkfXAnG26JAW4AsY+ADES3bEN8fc/13gNtboyhtsNhx7Pl+/lZg2ryMek79MpjFazydMIDAyiSyDVxYsA93CNFiL3rpDJ9YrjexuS+yemAgoV6djp+vGgWvT/KqjWqNAS4TjWvwPhEAaCdkJEa9x3ZnV121KIN4/EdasNOBH6EeCww2ec3cJNTdaqPF7TN8XmAhf1rtedd8eCiDTPxJeIXvRuf/J8TJXyu5u4YSx69fzdXEVqWTS62w5PF7AxupfuVJdlpHC4JDZK/ucoN9lhHj5fzEa3coP4/31aLYLNdyvbgwjK31ApX09kwen4BAeNVE12Ysd2WbCUkviEWE8aBuMMgVVBE5W+/OYdM0dDyNvtDHBnwJNppN9fnxexr+ipcsgu2kmazw8t8/H+lfpNyhPS7kHdyyfRc405lbXUYGMDMbsKw4z9K3WBWqTnGECyxE1eJ+EQ48vAoVESw8dONkXpZ2drPLCNFwb+c/rmWnRZNIZn5dkZIlwP4NRPUx23r4lWDpPXoJ4HxOrp0q2hrnlH9kAU3etd3QASey40XQr2Cx49+OWuE2MstrRTzEen8+0HyUHW+4lCMyqahznYJfsavgl5TKoXku/aDyKsxftWWtmGYVz3TjAYYiUA7Fnvaubzh2dGWTZj+vFlnPDBaA==|920
