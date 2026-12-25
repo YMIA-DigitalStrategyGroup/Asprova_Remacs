@@ -1,13 +1,13 @@
 [
   {
     "Name": "サーバーへ発行1",
-    "ApplicationUrl": "http://YMIADIGITALSV01/Remacs生産実績管理",
+    "ApplicationUrl": "http://YMIADIGITALSV01/remacs_seisanjisseki",
     "PublishSettings": {
       "IsPrivateServer": true,
       "ServerName": "YMIADIGITALSV01",
       "UserName": "ME023221",
       "SitePort": 80,
-      "AppName": "Remacs生産実績管理",
+      "AppName": "remacs_seisanjisseki",
       "AppStartPage": "",
       "TakeServeronline": true
     }
